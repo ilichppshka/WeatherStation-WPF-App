@@ -1,23 +1,26 @@
-﻿using System.Text;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+﻿using System.Windows;
+using WeatherStation.Settings.Presentation;
+using WeatherStation.Shell;
+using Wpf.Ui.Controls;
 
 namespace WeatherStation;
 
-/// <summary>
-/// Interaction logic for MainWindow.xaml
-/// </summary>
-public partial class MainWindow : Window
+public partial class MainWindow : FluentWindow
 {
-    public MainWindow()
+    public MainWindow(IServiceProvider services)
     {
         InitializeComponent();
+        Navigation.SetServiceProvider(services);
+    }
+
+    private void OnNavigationLoaded(object sender, RoutedEventArgs e)
+    {
+        Navigation.Loaded -= OnNavigationLoaded;
+        Navigation.Navigate(typeof(SettingsPage));
+    }
+
+    private void OnAboutClick(object sender, RoutedEventArgs e)
+    {
+        new AboutWindow { Owner = this }.ShowDialog();
     }
 }
