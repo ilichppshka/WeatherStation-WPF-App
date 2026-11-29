@@ -1,6 +1,7 @@
 ﻿using System.Windows;
-using WeatherStation.Settings.Presentation;
+using WeatherStation.Cities.Presentation;
 using WeatherStation.Shell;
+using WeatherStation.Weather.Presentation;
 using Wpf.Ui.Controls;
 
 namespace WeatherStation;
@@ -16,8 +17,12 @@ public partial class MainWindow : FluentWindow
     private void OnNavigationLoaded(object sender, RoutedEventArgs e)
     {
         Navigation.Loaded -= OnNavigationLoaded;
-        Navigation.Navigate(typeof(SettingsPage));
+        ShowWeather();
     }
+
+    internal void ShowCities() => Navigation.Navigate(typeof(CitiesPage));
+
+    internal void ShowWeather() => Navigation.Navigate(typeof(WeatherPage));
 
     private void OnAboutClick(object sender, RoutedEventArgs e)
     {

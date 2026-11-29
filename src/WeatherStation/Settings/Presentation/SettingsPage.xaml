@@ -18,16 +18,7 @@
                 <StackPanel>
                     <TextBlock Text="Тема" FontWeight="SemiBold"
                                Foreground="{DynamicResource WeatherStationTextBrush}" />
-                    <StackPanel Margin="0,12,0,0" Orientation="Horizontal">
-                        <StackPanel.Style>
-                            <Style TargetType="StackPanel">
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding ChangeThemeCommand.IsRunning}" Value="True">
-                                        <Setter Property="IsEnabled" Value="False" />
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </StackPanel.Style>
+                    <StackPanel Margin="0,12,0,0" Orientation="Horizontal" IsEnabled="{Binding CanChangeSettings}">
                         <RadioButton Content="Светлая" GroupName="ApplicationTheme"
                                      IsChecked="{Binding IsLightTheme, Mode=OneWay}"
                                      Tag="{x:Static application:AppTheme.Light}" Checked="OnThemeChecked"
@@ -37,12 +28,21 @@
                                      Tag="{x:Static application:AppTheme.Dark}" Checked="OnThemeChecked"
                                      Foreground="{DynamicResource WeatherStationTextBrush}" />
                     </StackPanel>
-                    <TextBlock Margin="0,12,0,0" Text="{Binding SaveError}" TextWrapping="Wrap"
-                               Visibility="{Binding HasSaveError, Converter={StaticResource BooleanToVisibility}}"
-                               AutomationProperties.LiveSetting="Polite"
-                               Foreground="{DynamicResource WeatherStationErrorBrush}" />
                 </StackPanel>
             </Border>
+            <Border Margin="0,12,0,0" Style="{StaticResource WeatherStationCard}">
+                <StackPanel>
+                    <CheckBox Content="Обновлять погоду автоматически"
+                              IsEnabled="{Binding CanChangeSettings}" IsChecked="{Binding IsAutoRefreshEnabled, Mode=OneWay}"
+                              Click="OnAutoRefreshClick" Foreground="{DynamicResource WeatherStationTextBrush}" />
+                    <TextBlock Margin="0,6,0,0" Text="Каждые 30 минут после выбора города" TextWrapping="Wrap"
+                               Opacity="0.8" Foreground="{DynamicResource WeatherStationTextBrush}" />
+                </StackPanel>
+            </Border>
+            <TextBlock Margin="0,12,0,0" Text="{Binding SaveError}" TextWrapping="Wrap"
+                       Visibility="{Binding HasSaveError, Converter={StaticResource BooleanToVisibility}}"
+                       AutomationProperties.LiveSetting="Polite"
+                       Foreground="{DynamicResource WeatherStationErrorBrush}" />
         </StackPanel>
     </ScrollViewer>
 </Page>

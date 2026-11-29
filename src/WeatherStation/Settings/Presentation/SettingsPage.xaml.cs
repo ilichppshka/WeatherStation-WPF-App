@@ -17,9 +17,18 @@ internal partial class SettingsPage : Page
         if (DataContext is SettingsViewModel viewModel
             && ((RadioButton)sender).Tag is AppTheme theme
             && theme != viewModel.Theme
+            && viewModel.CanChangeSettings
             && viewModel.ChangeThemeCommand.CanExecute(theme))
         {
             viewModel.ChangeThemeCommand.Execute(theme);
+        }
+    }
+
+    private void OnAutoRefreshClick(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is SettingsViewModel { CanChangeSettings: true } viewModel)
+        {
+            viewModel.ChangeAutoRefreshCommand.Execute(((CheckBox)sender).IsChecked == true);
         }
     }
 }

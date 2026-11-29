@@ -5,22 +5,26 @@ using Xunit;
 
 namespace WeatherStation.Tests;
 
-public sealed class JsonThemeSettingsStoreTests : IDisposable
+public sealed class JsonSettingsStoreTests : IDisposable
 {
     private readonly DirectoryInfo _directory = Directory.CreateTempSubdirectory("weatherstation-tests-");
     private string SettingsPath => Path.Combine(_directory.FullName, "settings.json");
 
     [Fact]
-    public async Task SavedThemeCanBeReadAndReplaced()
+    public async Task OldThemeAndBothNewSettingsCanBeReadAndReplaced()
     {
         var path = SettingsPath;
-        var store = new JsonThemeSettingsStore(path);
+        await File.WriteAllTextAsync(path, """{"Theme":"Dark"}""", TestContext.Current.CancellationToken);
+        var store = new JsonSettingsStore(path);
+        Assert.Equal(new AppSettings(AppTheme.Dark, false), await store.LoadAsync());
 
-        await store.SaveAsync(AppTheme.Dark);
-        Assert.Equal(AppTheme.Dark, await new JsonThemeSettingsStore(path).LoadAsync());
+        var enabled = new AppSettings(AppTheme.Dark, true);
+        await store.SaveAsync(enabled);
+        Assert.Equal(enabled, await new JsonSettingsStore(path).LoadAsync());
 
-        await store.SaveAsync(AppTheme.Light);
-        Assert.Equal(AppTheme.Light, await new JsonThemeSettingsStore(path).LoadAsync());
+        var newTheme = enabled with { Theme = AppTheme.Light };
+        await store.SaveAsync(newTheme);
+        Assert.Equal(newTheme, await new JsonSettingsStore(path).LoadAsync());
         Assert.Single(_directory.EnumerateFiles());
     }
 
@@ -36,7 +40,7 @@ public sealed class JsonThemeSettingsStoreTests : IDisposable
             await File.WriteAllTextAsync(path, json, TestContext.Current.CancellationToken);
         }
 
-        Assert.Equal(AppTheme.Light, await new JsonThemeSettingsStore(path).LoadAsync());
+        Assert.Equal(new AppSettings(), await new JsonSettingsStore(path).LoadAsync());
     }
 
     public void Dispose()

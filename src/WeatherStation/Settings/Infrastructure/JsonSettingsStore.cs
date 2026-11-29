@@ -4,23 +4,24 @@ using WeatherStation.Settings.Application;
 
 namespace WeatherStation.Settings.Infrastructure;
 
-internal sealed class JsonThemeSettingsStore(string path) : IThemeSettingsStore
+internal sealed class JsonSettingsStore(string path) : ISettingsStore
 {
-    public async Task<AppTheme> LoadAsync()
+    public async Task<AppSettings> LoadAsync()
     {
         try
         {
             var json = await File.ReadAllTextAsync(path).ConfigureAwait(false);
-            var settings = JsonSerializer.Deserialize<ThemeSettings>(json);
-            return settings?.Theme == nameof(AppTheme.Dark) ? AppTheme.Dark : AppTheme.Light;
+            var settings = JsonSerializer.Deserialize<SettingsFile>(json);
+            var theme = settings?.Theme == nameof(AppTheme.Dark) ? AppTheme.Dark : AppTheme.Light;
+            return new AppSettings(theme, settings?.AutoRefreshWeather == true);
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or JsonException)
         {
-            return AppTheme.Light;
+            return new AppSettings();
         }
     }
 
-    public Task SaveAsync(AppTheme theme) => Task.Run(async () =>
+    public Task SaveAsync(AppSettings settings) => Task.Run(async () =>
     {
         var directory = Path.GetDirectoryName(path)!;
         Directory.CreateDirectory(directory);
@@ -28,7 +29,7 @@ internal sealed class JsonThemeSettingsStore(string path) : IThemeSettingsStore
 
         try
         {
-            var json = JsonSerializer.Serialize(new ThemeSettings(theme.ToString()));
+            var json = JsonSerializer.Serialize(new SettingsFile(settings.Theme.ToString(), settings.AutoRefreshWeather));
             await File.WriteAllTextAsync(temporaryPath, json).ConfigureAwait(false);
             File.Move(temporaryPath, path, overwrite: true);
         }
@@ -51,5 +52,5 @@ internal sealed class JsonThemeSettingsStore(string path) : IThemeSettingsStore
         }
     }
 
-    private sealed record ThemeSettings(string Theme);
+    private sealed record SettingsFile(string? Theme, bool AutoRefreshWeather = false);
 }

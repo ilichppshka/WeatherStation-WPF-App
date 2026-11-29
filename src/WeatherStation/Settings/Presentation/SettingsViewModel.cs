@@ -3,55 +3,81 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using WeatherStation.Settings.Application;
 using WeatherStation.Shared.Themes;
+using WeatherStation.Weather.Application;
 
 namespace WeatherStation.Settings.Presentation;
 
-internal sealed partial class SettingsViewModel(IThemeSettingsStore store, ThemeService themeService) : ObservableObject
+internal sealed partial class SettingsViewModel(ISettingsStore store, ThemeService themeService, WeatherSession weather) : ObservableObject
 {
+    private AppSettings _settings = new();
+
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasSaveError))]
     public partial string? SaveError { get; private set; }
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanChangeSettings))]
+    public partial bool IsSaving { get; private set; }
+
     public bool HasSaveError => SaveError is not null;
     public bool IsLightTheme => Theme == AppTheme.Light;
     public bool IsDarkTheme => Theme == AppTheme.Dark;
-    internal AppTheme Theme { get; private set; }
+    public bool IsAutoRefreshEnabled => _settings.AutoRefreshWeather;
+    public bool CanChangeSettings => !IsSaving;
+    internal AppTheme Theme => _settings.Theme;
 
-    internal async Task InitializeAsync() => ApplyTheme(await store.LoadAsync());
+    internal async Task InitializeAsync()
+    {
+        _settings = await store.LoadAsync();
+        themeService.Apply(Theme);
+        weather.SetAutoRefresh(IsAutoRefreshEnabled);
+        NotifySettingsChanged();
+    }
 
     [RelayCommand]
-    private async Task ChangeThemeAsync(AppTheme theme)
+    private Task ChangeThemeAsync(AppTheme theme) => SaveAsync(_settings with { Theme = theme }, "Не удалось сохранить тему.");
+
+    [RelayCommand]
+    private Task ChangeAutoRefreshAsync(bool enabled) =>
+        SaveAsync(_settings with { AutoRefreshWeather = enabled }, "Не удалось сохранить настройку автообновления.");
+
+    private async Task SaveAsync(AppSettings settings, string errorMessage)
     {
-        if (theme == Theme)
+        if (IsSaving || settings == _settings)
         {
+            NotifySettingsChanged();
             return;
         }
 
+        IsSaving = true;
         SaveError = null;
         try
         {
-            await store.SaveAsync(theme);
+            await store.SaveAsync(settings);
+            var themeChanged = settings.Theme != Theme;
+            _settings = settings;
+            if (themeChanged)
+            {
+                themeService.Apply(Theme);
+            }
+
+            weather.SetAutoRefresh(IsAutoRefreshEnabled);
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {
-            SaveError = $"Не удалось сохранить тему. {exception.Message}";
-            NotifyThemeSelectionChanged();
-            return;
+            SaveError = $"{errorMessage} {exception.Message}";
         }
-
-        ApplyTheme(theme);
+        finally
+        {
+            NotifySettingsChanged();
+            IsSaving = false;
+        }
     }
 
-    private void ApplyTheme(AppTheme theme)
-    {
-        themeService.Apply(theme);
-        Theme = theme;
-        NotifyThemeSelectionChanged();
-    }
-
-    private void NotifyThemeSelectionChanged()
+    private void NotifySettingsChanged()
     {
         OnPropertyChanged(nameof(IsLightTheme));
         OnPropertyChanged(nameof(IsDarkTheme));
+        OnPropertyChanged(nameof(IsAutoRefreshEnabled));
     }
 }

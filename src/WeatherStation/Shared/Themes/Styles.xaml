@@ -5,4 +5,11 @@
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Foreground" Value="{DynamicResource WeatherStationTextBrush}" />
     </Style>
+    <Style x:Key="WeatherStationCard" TargetType="Border">
+        <Setter Property="Padding" Value="14" />
+        <Setter Property="Background" Value="{DynamicResource WeatherStationSurfaceBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource WeatherStationBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="8" />
+    </Style>
 </ResourceDictionary>
