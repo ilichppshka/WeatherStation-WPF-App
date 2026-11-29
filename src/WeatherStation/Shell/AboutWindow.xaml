@@ -1,0 +1,29 @@
+<ui:FluentWindow x:Class="WeatherStation.Shell.AboutWindow"
+                 x:ClassModifier="internal"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                 xml:lang="ru-RU"
+                 Title="О программе"
+                 Width="420" SizeToContent="Height"
+                 ResizeMode="NoResize" ShowInTaskbar="False"
+                 WindowStartupLocation="CenterOwner"
+                 ExtendsContentIntoTitleBar="True">
+    <DockPanel Background="{DynamicResource WeatherStationWindowBrush}">
+        <ui:TitleBar DockPanel.Dock="Top"
+                     Title="О программе"
+                     ShowMinimize="False" ShowMaximize="False" />
+        <StackPanel Margin="28,16,28,24">
+            <TextBlock Text="WeatherStation" Style="{StaticResource WeatherStationHeading}" />
+            <TextBlock Margin="0,4,0,16"
+                       Foreground="{DynamicResource WeatherStationSecondaryTextBrush}"
+                       Text="{Binding DisplayVersion, RelativeSource={RelativeSource AncestorType=Window}, StringFormat='Версия {0}'}" />
+            <TextBlock Text="Текущая погода, прогноз и личный журнал наблюдений."
+                       TextWrapping="Wrap"
+                       Foreground="{DynamicResource WeatherStationTextBrush}" />
+            <ui:Button Content="Закрыть" IsCancel="True" IsDefault="True"
+                       Click="OnCloseClick" Margin="0,24,0,0"
+                       HorizontalAlignment="Right" />
+        </StackPanel>
+    </DockPanel>
+</ui:FluentWindow>

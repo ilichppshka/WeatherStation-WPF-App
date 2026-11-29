@@ -1,0 +1,9 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="WeatherStationWindowBrush" Color="#F6F8FB" />
+    <SolidColorBrush x:Key="WeatherStationSurfaceBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="WeatherStationBorderBrush" Color="#D8E1EC" />
+    <SolidColorBrush x:Key="WeatherStationTextBrush" Color="#182233" />
+    <SolidColorBrush x:Key="WeatherStationSecondaryTextBrush" Color="#536278" />
+    <SolidColorBrush x:Key="WeatherStationErrorBrush" Color="#A92B2B" />
+</ResourceDictionary>
