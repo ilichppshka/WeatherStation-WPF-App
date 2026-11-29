@@ -1,0 +1,63 @@
+<Page x:Class="WeatherStation.Cities.Presentation.CitiesPage"
+      x:ClassModifier="internal"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      Title="Города" Loaded="OnLoaded"
+      ScrollViewer.CanContentScroll="False"
+      Background="{DynamicResource WeatherStationWindowBrush}">
+    <Page.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibility" />
+    </Page.Resources>
+    <Grid Margin="24,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <TextBlock Text="Города" Style="{StaticResource WeatherStationHeading}" />
+        <ui:TextBox Grid.Row="1" Margin="0,14,0,6" PlaceholderText="Поиск по названию"
+                    AutomationProperties.Name="Поиск по названию"
+                    Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
+        <TextBlock Grid.Row="2" Margin="0,0,0,4" Text="{Binding SearchStatus}"
+                   Foreground="{DynamicResource WeatherStationTextBrush}"
+                   TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+        <ListBox Grid.Row="3" ItemsSource="{Binding Cities}" SelectedItem="{Binding SelectedCity}"
+                 AutomationProperties.Name="Справочник городов"
+                 ScrollViewer.VerticalScrollBarVisibility="Auto"
+                 Background="{DynamicResource WeatherStationSurfaceBrush}">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Margin="6,3">
+                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource WeatherStationTextBrush}" />
+                        <TextBlock Text="{Binding Region}" Opacity="0.8" FontSize="12"
+                                   Foreground="{DynamicResource WeatherStationTextBrush}" />
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+        <WrapPanel Grid.Row="4" Margin="0,12,0,0">
+            <ui:Button Content="Показать погоду" Margin="0,0,8,4" Appearance="Primary"
+                       IsEnabled="{Binding HasSelectedCity}" Click="OnShowWeather" />
+            <ui:Button Content="Импорт из Википедии" Margin="0,0,8,4" Command="{Binding ImportCommand}" />
+            <ui:Button Content="Отменить импорт" Margin="0,0,0,4" Command="{Binding ImportCancelCommand}"
+                       Visibility="{Binding ImportCommand.IsRunning, Converter={StaticResource BooleanToVisibility}}" />
+        </WrapPanel>
+        <StackPanel Grid.Row="5">
+            <StackPanel Margin="0,6,0,0" Visibility="{Binding ImportCommand.IsRunning, Converter={StaticResource BooleanToVisibility}}">
+                <TextBlock Text="{Binding ImportProgress}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"
+                           Foreground="{DynamicResource WeatherStationTextBrush}" />
+                <ProgressBar Margin="0,4,0,0" IsIndeterminate="True" Height="4" />
+            </StackPanel>
+            <ScrollViewer Margin="0,6,0,0" MaxHeight="86" VerticalScrollBarVisibility="Auto"
+                          Visibility="{Binding HasImportReport, Converter={StaticResource BooleanToVisibility}}">
+                <TextBlock Text="{Binding ImportReport}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"
+                           Foreground="{DynamicResource WeatherStationTextBrush}" />
+            </ScrollViewer>
+        </StackPanel>
+    </Grid>
+</Page>

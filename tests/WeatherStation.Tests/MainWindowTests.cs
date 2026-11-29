@@ -6,9 +6,14 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using System.Windows.Threading;
+using Microsoft.Extensions.DependencyInjection;
+using WeatherStation.Cities.Domain;
+using WeatherStation.Cities.Presentation;
 using WeatherStation.Settings.Application;
 using WeatherStation.Settings.Presentation;
 using WeatherStation.Shell;
+using WeatherStation.Weather.Application;
+using WeatherStation.Weather.Presentation;
 using Xunit;
 using NavigationView = Wpf.Ui.Controls.NavigationView;
 using NavigationViewItem = Wpf.Ui.Controls.NavigationViewItem;
@@ -28,14 +33,21 @@ public class MainWindowTests
 
         try
         {
-            using var firstHost = Program.CreateHost([], path);
+            using var firstHost = Program.CreateHost([], path, services => services.AddSingleton<IWeatherClient, TestWeatherClient>());
             var firstWindow = await Program.ShowMainWindowAsync(app, firstHost.Services);
+            await CheckCitySelectionAsync(firstWindow);
             var settings = await GetSettingsAsync(firstWindow);
             var light = AssertTheme(firstWindow, settings, AppTheme.Light);
+            firstWindow.ShowWeather();
+            var restoredPage = await GetPageAsync<WeatherPage>(firstWindow);
+            Assert.StartsWith("Казань", Assert.IsType<WeatherViewModel>(restoredPage.DataContext).CityName);
+            settings = await GetSettingsAsync(firstWindow);
 
             await ChooseThemeAsync(settings, AppTheme.Dark);
             var dark = AssertTheme(firstWindow, settings, AppTheme.Dark);
             Assert.NotEqual(light, dark);
+            await ChooseAutoRefreshAsync(settings, true);
+            Assert.True(GetAutoRefreshOption(settings).IsChecked);
             await CheckAboutWindowAsync(firstWindow, settings, dark);
             firstWindow.Close();
 
@@ -43,9 +55,15 @@ public class MainWindowTests
             var secondWindow = await Program.ShowMainWindowAsync(app, secondHost.Services);
             settings = await GetSettingsAsync(secondWindow);
             Assert.Equal(dark, AssertTheme(secondWindow, settings, AppTheme.Dark));
+            Assert.True(GetAutoRefreshOption(settings).IsChecked);
 
             using (File.Open(path, FileMode.Open, FileAccess.Read, FileShare.Read))
             {
+                await ChooseAutoRefreshAsync(settings, false);
+                Assert.True(GetAutoRefreshOption(settings).IsChecked);
+                Assert.Contains(Descendants(settings).OfType<TextBlock>(),
+                    text => text.IsVisible && text.Text.StartsWith("Не удалось сохранить настройку автообновления.", StringComparison.Ordinal));
+
                 await ChooseThemeAsync(settings, AppTheme.Light);
                 AssertTheme(secondWindow, settings, AppTheme.Dark);
                 Assert.Contains(Descendants(settings).OfType<TextBlock>(),
@@ -66,14 +84,54 @@ public class MainWindowTests
         {
             app.Shutdown();
             File.Delete(path);
+            File.Delete(Path.Combine(directory.FullName, "weatherstation.db"));
             directory.Delete();
         }
     }
 
+    private static async Task CheckCitySelectionAsync(MainWindow window)
+    {
+        var weatherPage = await GetPageAsync<WeatherPage>(window);
+        var chooseCity = Assert.Single(Descendants(weatherPage).OfType<Button>(), button =>
+            button.IsVisible && Equals(button.Content, "Выбрать город"));
+        chooseCity.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+
+        var citiesPage = await GetPageAsync<CitiesPage>(window);
+        var citiesViewModel = Assert.IsType<CitiesViewModel>(citiesPage.DataContext);
+        await citiesViewModel.SearchAsync();
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        var import = Assert.Single(Descendants(citiesPage).OfType<Button>(), button => Equals(button.Content, "Импорт из Википедии"));
+        Assert.InRange(import.TranslatePoint(new Point(0, import.ActualHeight), window).Y, 0, window.ActualHeight);
+
+        citiesViewModel.SearchText = "КАЗАН";
+        await citiesViewModel.SearchAsync();
+        var city = Assert.Single(citiesViewModel.Cities);
+        Assert.Equal("Республика Татарстан", city.Region);
+        Assert.Single(Descendants(citiesPage).OfType<ListBox>()).SelectedItem = city;
+        var showWeather = Assert.Single(Descendants(citiesPage).OfType<Button>(), button => Equals(button.Content, "Показать погоду"));
+        showWeather.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+
+        weatherPage = await GetPageAsync<WeatherPage>(window);
+        var weather = Assert.IsType<WeatherViewModel>(weatherPage.DataContext);
+        Assert.Equal(city.DisplayName, weather.CityName);
+        Assert.Equal("10 °C", weather.Temperature);
+        Assert.Equal(7, weather.Days.Count);
+    }
+
     private static async Task<SettingsPage> GetSettingsAsync(MainWindow window)
     {
+        if (!Descendants(window).OfType<SettingsPage>().Any())
+        {
+            Assert.Single(Descendants(window).OfType<NavigationView>()).Navigate(typeof(SettingsPage));
+        }
+
+        return await GetPageAsync<SettingsPage>(window);
+    }
+
+    private static async Task<T> GetPageAsync<T>(MainWindow window) where T : Page
+    {
         await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
-        return Assert.Single(Descendants(window).OfType<SettingsPage>());
+        return Assert.Single(Descendants(window).OfType<T>());
     }
 
     private static async Task ChooseThemeAsync(SettingsPage page, AppTheme theme)
@@ -82,6 +140,18 @@ public class MainWindowTests
         ((ISelectionItemProvider)new RadioButtonAutomationPeer(option)).Select();
         var viewModel = Assert.IsType<SettingsViewModel>(page.DataContext);
         await Assert.IsAssignableFrom<Task>(viewModel.ChangeThemeCommand.ExecutionTask);
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+    }
+
+    private static CheckBox GetAutoRefreshOption(SettingsPage page) => Assert.Single(Descendants(page).OfType<CheckBox>());
+
+    private static async Task ChooseAutoRefreshAsync(SettingsPage page, bool enabled)
+    {
+        var option = GetAutoRefreshOption(page);
+        option.SetCurrentValue(ToggleButton.IsCheckedProperty, enabled);
+        option.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+        var viewModel = Assert.IsType<SettingsViewModel>(page.DataContext);
+        await Assert.IsAssignableFrom<Task>(viewModel.ChangeAutoRefreshCommand.ExecutionTask);
         await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
     }
 
@@ -135,6 +205,16 @@ public class MainWindowTests
             {
                 yield return descendant;
             }
+        }
+    }
+
+    private sealed class TestWeatherClient : IWeatherClient
+    {
+        public Task<WeatherForecast> LoadAsync(City city, CancellationToken cancellationToken)
+        {
+            var forecast = new WeatherForecast(DateTimeOffset.UnixEpoch, "Europe/Moscow", 10, 60, 2, "Ясно",
+                [.. Enumerable.Range(1, 7).Select(day => new ForecastDay(new DateOnly(2026, 11, day), 5, 10, "Ясно", 0))]);
+            return Task.FromResult(forecast);
         }
     }
 }

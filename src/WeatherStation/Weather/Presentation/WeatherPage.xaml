@@ -1,0 +1,117 @@
+<Page x:Class="WeatherStation.Weather.Presentation.WeatherPage"
+      x:ClassModifier="internal"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      Title="Погода" Background="{DynamicResource WeatherStationWindowBrush}">
+    <Page.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibility" />
+        <Style x:Key="WeatherText" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource WeatherStationTextBrush}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+    </Page.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24,20">
+            <TextBlock Text="Погода" Style="{StaticResource WeatherStationHeading}" />
+            <Border Margin="0,16,0,0" Style="{StaticResource WeatherStationCard}"
+                    Visibility="{Binding NeedsCity, Converter={StaticResource BooleanToVisibility}}">
+                <StackPanel>
+                    <TextBlock Text="Выбери город, чтобы посмотреть текущую погоду и прогноз."
+                               Style="{StaticResource WeatherText}" />
+                    <ui:Button Content="Выбрать город" Margin="0,12,0,0" Appearance="Primary" Click="OnChooseCity" />
+                </StackPanel>
+            </Border>
+            <StackPanel Margin="0,16,0,0" Visibility="{Binding HasCity, Converter={StaticResource BooleanToVisibility}}">
+                <TextBlock Text="{Binding CityName}" FontSize="20" FontWeight="SemiBold" Style="{StaticResource WeatherText}" />
+                <WrapPanel Margin="0,10,0,0">
+                    <ui:Button Content="Обновить" Command="{Binding RefreshCommand}" />
+                    <ui:Button Content="Выбрать город" Margin="8,0,0,0" Click="OnChooseCity" />
+                </WrapPanel>
+                <StackPanel Margin="0,12,0,0" Visibility="{Binding IsLoading, Converter={StaticResource BooleanToVisibility}}">
+                    <DockPanel Margin="0,0,0,6">
+                        <ui:Button DockPanel.Dock="Right" Content="Отменить" Command="{Binding CancelCommand}" />
+                        <TextBlock Text="Загрузка погоды…" VerticalAlignment="Center"
+                                   Style="{StaticResource WeatherText}" AutomationProperties.LiveSetting="Polite" />
+                    </DockPanel>
+                    <ProgressBar IsIndeterminate="True" Height="4" />
+                </StackPanel>
+                <TextBlock Margin="0,12,0,0" Text="{Binding Error}" TextWrapping="Wrap"
+                           Foreground="{DynamicResource WeatherStationErrorBrush}" AutomationProperties.LiveSetting="Polite"
+                           Visibility="{Binding HasError, Converter={StaticResource BooleanToVisibility}}" />
+                <StackPanel Visibility="{Binding HasWeather, Converter={StaticResource BooleanToVisibility}}">
+                    <Border Margin="0,14,0,0" Style="{StaticResource WeatherStationCard}">
+                        <StackPanel>
+                            <TextBlock Text="{Binding Conditions}" Style="{StaticResource WeatherText}" FontWeight="SemiBold" />
+                            <UniformGrid Columns="3" Margin="0,12,0,0">
+                                <StackPanel Margin="0,0,8,0">
+                                    <TextBlock Text="Температура" Style="{StaticResource WeatherText}" />
+                                    <TextBlock Text="{Binding Temperature}" FontSize="20" Style="{StaticResource WeatherText}" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,8,0">
+                                    <TextBlock Text="Влажность" Style="{StaticResource WeatherText}" />
+                                    <TextBlock Text="{Binding Humidity}" FontSize="20" Style="{StaticResource WeatherText}" />
+                                </StackPanel>
+                                <StackPanel>
+                                    <TextBlock Text="Ветер" Style="{StaticResource WeatherText}" />
+                                    <TextBlock Text="{Binding WindSpeed}" FontSize="20" Style="{StaticResource WeatherText}" />
+                                </StackPanel>
+                            </UniformGrid>
+                            <TextBlock Text="{Binding UpdatedAt}" Margin="0,12,0,0" Opacity="0.8"
+                                       Style="{StaticResource WeatherText}" />
+                        </StackPanel>
+                    </Border>
+                    <TextBlock Text="Прогноз на 7 дней" FontSize="18" FontWeight="SemiBold" Margin="0,18,0,8"
+                               Style="{StaticResource WeatherText}" />
+                    <Border Style="{StaticResource WeatherStationCard}">
+                        <Grid Grid.IsSharedSizeScope="True">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,5" TextElement.FontWeight="SemiBold">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="Date" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="Min" />
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="Max" />
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="Rain" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="День" Margin="0,0,8,0" Style="{StaticResource WeatherText}" />
+                                    <TextBlock Grid.Column="1" Text="Условия" Margin="0,0,8,0" Style="{StaticResource WeatherText}" />
+                                    <TextBlock Grid.Column="2" Text="Мин." Margin="0,0,8,0" Style="{StaticResource WeatherText}" />
+                                    <TextBlock Grid.Column="3" Text="Макс." Margin="0,0,8,0" Style="{StaticResource WeatherText}" />
+                                    <TextBlock Grid.Column="4" Text="Осадки" Style="{StaticResource WeatherText}"
+                                               ToolTip="Максимальная вероятность осадков за день" />
+                                </Grid>
+                                <ItemsControl ItemsSource="{Binding Days}" AutomationProperties.Name="Прогноз на семь дней">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border BorderBrush="{DynamicResource WeatherStationBorderBrush}" BorderThickness="0,1,0,0"
+                                                    Padding="0,7">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto" SharedSizeGroup="Date" />
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" SharedSizeGroup="Min" />
+                                                        <ColumnDefinition Width="Auto" SharedSizeGroup="Max" />
+                                                        <ColumnDefinition Width="Auto" SharedSizeGroup="Rain" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="{Binding Date}" Margin="0,0,8,0" Style="{StaticResource WeatherText}" />
+                                                    <TextBlock Grid.Column="1" Text="{Binding Conditions}" Margin="0,0,8,0" Style="{StaticResource WeatherText}" />
+                                                    <TextBlock Grid.Column="2" Text="{Binding Minimum}" Margin="0,0,8,0" Style="{StaticResource WeatherText}" />
+                                                    <TextBlock Grid.Column="3" Text="{Binding Maximum}" Margin="0,0,8,0" Style="{StaticResource WeatherText}" />
+                                                    <TextBlock Grid.Column="4" Text="{Binding Precipitation}" Style="{StaticResource WeatherText}" />
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                    <TextBlock Margin="0,10,0,0" Style="{StaticResource WeatherText}">
+                        Источник прогноза — <Hyperlink NavigateUri="https://open-meteo.com/" RequestNavigate="OnOpenSource" Foreground="{DynamicResource WeatherStationTextBrush}">Open-Meteo</Hyperlink>
+                    </TextBlock>
+                </StackPanel>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

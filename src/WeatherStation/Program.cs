@@ -1,10 +1,17 @@
 using System.IO;
+using System.Net.Http;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using WeatherStation.Cities.Application;
+using WeatherStation.Cities.Infrastructure;
+using WeatherStation.Cities.Presentation;
 using WeatherStation.Settings.Application;
 using WeatherStation.Settings.Infrastructure;
 using WeatherStation.Settings.Presentation;
 using WeatherStation.Shared.Themes;
+using WeatherStation.Weather.Application;
+using WeatherStation.Weather.Infrastructure;
+using WeatherStation.Weather.Presentation;
 
 namespace WeatherStation;
 
@@ -38,18 +45,29 @@ internal static class Program
         return window;
     }
 
-    internal static IHost CreateHost(string[] args, string? settingsPath = null)
+    internal static IHost CreateHost(string[] args, string? settingsPath = null, Action<IServiceCollection>? configure = null)
     {
+        var settingsFile = Path.GetFullPath(settingsPath ?? Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "WeatherStation", "settings.json"));
+        var databaseFile = Path.Combine(Path.GetDirectoryName(settingsFile)!, "weatherstation.db");
         var builder = Host.CreateApplicationBuilder(args);
         builder.Services.AddSingleton<MainWindow>();
+        builder.Services.AddTransient<CitiesPage>();
+        builder.Services.AddTransient<WeatherPage>();
         builder.Services.AddTransient<SettingsPage>();
+        builder.Services.AddSingleton<CitiesViewModel>();
+        builder.Services.AddSingleton<WeatherViewModel>();
         builder.Services.AddSingleton<SettingsViewModel>();
         builder.Services.AddSingleton<ThemeService>();
-        builder.Services.AddSingleton<IThemeSettingsStore>(_ =>
-            new JsonThemeSettingsStore(settingsPath ?? Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-                "WeatherStation",
-                "settings.json")));
+        builder.Services.AddSingleton<ISettingsStore>(_ => new JsonSettingsStore(settingsFile));
+        builder.Services.AddSingleton<ICityCatalog>(_ => new SqliteCityCatalog(databaseFile));
+        builder.Services.AddSingleton<ICityImportSource, WikipediaCitySource>();
+        builder.Services.AddSingleton<CityImporter>();
+        builder.Services.AddSingleton(_ => new HttpClient { Timeout = TimeSpan.FromSeconds(15) });
+        builder.Services.AddSingleton<IWeatherClient, OpenMeteoClient>();
+        builder.Services.AddSingleton(TimeProvider.System);
+        builder.Services.AddSingleton<WeatherSession>();
+        configure?.Invoke(builder.Services);
         return builder.Build();
     }
 }
