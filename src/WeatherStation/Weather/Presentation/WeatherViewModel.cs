@@ -1,6 +1,8 @@
 using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using WeatherStation.Observations.Application;
+using WeatherStation.Observations.Domain;
 using WeatherStation.Weather.Application;
 
 namespace WeatherStation.Weather.Presentation;
@@ -8,10 +10,12 @@ namespace WeatherStation.Weather.Presentation;
 internal sealed partial class WeatherViewModel : ObservableObject
 {
     private readonly WeatherSession _session;
+    private readonly ObservationJournal _journal;
 
-    public WeatherViewModel(WeatherSession session)
+    public WeatherViewModel(WeatherSession session, ObservationJournal journal)
     {
         _session = session;
+        _journal = journal;
         _session.Changed += OnWeatherChanged;
     }
 
@@ -33,11 +37,49 @@ internal sealed partial class WeatherViewModel : ObservableObject
         ? $"Обновлено в {snapshot.UpdatedAt.ToOffset(snapshot.Forecast.ObservedAt.Offset).ToString("dd.MM HH:mm", RussianCulture)} (время города)"
         : null;
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasObservationStatus))]
+    public partial string? ObservationStatus { get; private set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasObservationError))]
+    public partial string? ObservationError { get; private set; }
+
+    public bool HasObservationStatus => ObservationStatus is not null;
+    public bool HasObservationError => ObservationError is not null;
+
     [RelayCommand(AllowConcurrentExecutions = true, CanExecute = nameof(CanRefresh))]
     private Task RefreshAsync() => _session.RefreshAsync();
 
     [RelayCommand(CanExecute = nameof(IsLoading))]
     private void Cancel() => _session.Cancel();
+
+    [RelayCommand(CanExecute = nameof(CanSaveObservation))]
+    private async Task SaveObservationAsync()
+    {
+        if (_session.City is not { } city || _session.Snapshot?.Forecast is not { } forecast
+            || GetMeasurements(forecast) is not { HasValue: true } measurements)
+        {
+            return;
+        }
+
+        ObservationStatus = null;
+        ObservationError = null;
+        try
+        {
+            await _journal.SaveWeatherAsync(city.Id, forecast.ObservedAt, measurements);
+            ObservationStatus = $"Наблюдение сохранено · {city.Name}";
+        }
+        catch (ObservationException exception)
+        {
+            ObservationError = exception.Message;
+        }
+    }
+
+    private bool CanSaveObservation() => _session.Snapshot?.Forecast is { } forecast && GetMeasurements(forecast).HasValue;
+
+    private static WeatherMeasurements GetMeasurements(WeatherForecast forecast) =>
+        new(forecast.Temperature, forecast.Humidity, forecast.WindSpeed);
 
     private bool CanRefresh() => HasCity && !IsLoading;
 
@@ -46,6 +88,7 @@ internal sealed partial class WeatherViewModel : ObservableObject
         OnPropertyChanged(string.Empty);
         RefreshCommand.NotifyCanExecuteChanged();
         CancelCommand.NotifyCanExecuteChanged();
+        SaveObservationCommand.NotifyCanExecuteChanged();
     }
 
     internal static CultureInfo RussianCulture { get; } = CultureInfo.GetCultureInfo("ru-RU");

@@ -1,9 +1,9 @@
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 
-namespace WeatherStation.Cities.Infrastructure.Migrations;
+namespace WeatherStation.Core.Persistence.Migrations;
 
-[DbContext(typeof(CityDatabase))]
+[DbContext(typeof(WeatherStationDatabase))]
 [Migration("20261129000000_InitialCities")]
 internal sealed class InitialCities : Migration
 {

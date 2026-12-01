@@ -59,6 +59,14 @@
                             </UniformGrid>
                             <TextBlock Text="{Binding UpdatedAt}" Margin="0,12,0,0" Opacity="0.8"
                                        Style="{StaticResource WeatherText}" />
+                            <ui:Button Content="Сохранить наблюдение" Margin="0,10,0,0" Command="{Binding SaveObservationCommand}" />
+                            <TextBlock Text="{Binding ObservationStatus}" Style="{StaticResource WeatherText}" Margin="0,6,0,0"
+                                       Visibility="{Binding HasObservationStatus, Converter={StaticResource BooleanToVisibility}}"
+                                       AutomationProperties.LiveSetting="Polite" />
+                            <TextBlock Text="{Binding ObservationError}" TextWrapping="Wrap" Margin="0,6,0,0"
+                                       Foreground="{DynamicResource WeatherStationErrorBrush}"
+                                       Visibility="{Binding HasObservationError, Converter={StaticResource BooleanToVisibility}}"
+                                       AutomationProperties.LiveSetting="Polite" />
                         </StackPanel>
                     </Border>
                     <TextBlock Text="Прогноз на 7 дней" FontSize="18" FontWeight="SemiBold" Margin="0,18,0,8"
