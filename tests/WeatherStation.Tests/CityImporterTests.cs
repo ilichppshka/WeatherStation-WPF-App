@@ -1,6 +1,7 @@
 using System.IO;
 using WeatherStation.Cities.Application;
 using WeatherStation.Cities.Infrastructure;
+using WeatherStation.Core.Persistence;
 using Xunit;
 
 namespace WeatherStation.Tests;
@@ -13,7 +14,8 @@ public sealed class CityImporterTests : IDisposable
     public async Task RepeatedImportSkipsDuplicatesAndReportsFailureOfOnePage()
     {
         var token = TestContext.Current.CancellationToken;
-        using var catalog = NewCatalog();
+        using var databases = NewDatabaseFactory();
+        var catalog = new SqliteCityCatalog(databases);
         var source = new TestSource((page, _) => page.Article == "first"
             ? Task.FromException<CitySourceResult>(new CityImportSourceException("Таблица не найдена."))
             : Task.FromResult(new CitySourceResult([new("Иннополис", page.Region, 55.75, 48.75)], ["Нет координат."])));
@@ -38,7 +40,8 @@ public sealed class CityImporterTests : IDisposable
     {
         var token = TestContext.Current.CancellationToken;
         using var cancellation = CancellationTokenSource.CreateLinkedTokenSource(token);
-        using var catalog = NewCatalog();
+        using var databases = NewDatabaseFactory();
+        var catalog = new SqliteCityCatalog(databases);
         var source = new TestSource((page, pageToken) =>
         {
             if (page.Article == "second")
@@ -59,7 +62,7 @@ public sealed class CityImporterTests : IDisposable
 
     public void Dispose() => _directory.Delete(recursive: true);
 
-    private SqliteCityCatalog NewCatalog() => new(Path.Combine(_directory.FullName, "cities.db"));
+    private DatabaseFactory NewDatabaseFactory() => new(Path.Combine(_directory.FullName, "cities.db"));
 
     private sealed class TestSource(Func<CityImportPage, CancellationToken, Task<CitySourceResult>> load) : ICityImportSource
     {

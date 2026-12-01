@@ -9,6 +9,8 @@ using System.Windows.Threading;
 using Microsoft.Extensions.DependencyInjection;
 using WeatherStation.Cities.Domain;
 using WeatherStation.Cities.Presentation;
+using WeatherStation.Observations.Application;
+using WeatherStation.Observations.Presentation;
 using WeatherStation.Settings.Application;
 using WeatherStation.Settings.Presentation;
 using WeatherStation.Shell;
@@ -36,6 +38,8 @@ public class MainWindowTests
             using var firstHost = Program.CreateHost([], path, services => services.AddSingleton<IWeatherClient, TestWeatherClient>());
             var firstWindow = await Program.ShowMainWindowAsync(app, firstHost.Services);
             await CheckCitySelectionAsync(firstWindow);
+            await CheckJournalNavigationAsync(firstWindow, firstHost.Services.GetRequiredService<ObservationJournal>(),
+                firstHost.Services.GetRequiredService<IObservationStore>());
             var settings = await GetSettingsAsync(firstWindow);
             var light = AssertTheme(firstWindow, settings, AppTheme.Light);
             firstWindow.ShowWeather();
@@ -126,6 +130,63 @@ public class MainWindowTests
         }
 
         return await GetPageAsync<SettingsPage>(window);
+    }
+
+    private static async Task CheckJournalNavigationAsync(MainWindow window, ObservationJournal journal, IObservationStore store)
+    {
+        var token = TestContext.Current.CancellationToken;
+        var observedAt = DateTimeOffset.UnixEpoch.ToOffset(TimeSpan.FromHours(10));
+        await journal.AddManualAsync(new(5, observedAt, new(null, 60, null), "Вечер", []), token);
+        await journal.SaveWeatherAsync(3, observedAt.AddMinutes(10), new(10, null, 2), token);
+
+        var navigation = Assert.Single(Descendants(window).OfType<NavigationView>());
+        var journalItem = Assert.Single(navigation.MenuItems.OfType<NavigationViewItem>(),
+            item => Equals(item.Content, "Журнал наблюдений"));
+        Assert.Same(typeof(JournalPage), journalItem.TargetPageType);
+        Assert.True(navigation.Navigate(typeof(JournalPage)));
+        var page = await GetPageAsync<JournalPage>(window);
+        var viewModel = Assert.IsType<JournalViewModel>(page.DataContext);
+        await page.Loading;
+        Assert.Equal(2, viewModel.Entries.Count);
+        viewModel.Selected = Assert.Single(viewModel.Entries, row => row.Source == "Ручной замер");
+        var id = viewModel.Selected.Observation.Id;
+        var dismiss = window.Dispatcher.InvokeAsync(() =>
+        {
+            var dialog = Assert.Single(Application.Current.Windows.OfType<Wpf.Ui.Controls.MessageBox>());
+            try
+            {
+                Assert.Equal("Отмена", dialog.CloseButtonText);
+                Assert.Same(window, dialog.Owner);
+            }
+            finally
+            {
+                dialog.TemplateButtonCommand.Execute(Wpf.Ui.Controls.MessageBoxButton.Close);
+            }
+        }, DispatcherPriority.ApplicationIdle);
+        Assert.Single(Descendants(page).OfType<Button>(), button => Equals(button.Content, "Удалить"))
+            .RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+        await dismiss;
+        Assert.NotNull(await store.FindAsync(id, token));
+
+        foreach (var source in new[] { "Ручной замер", "Open-Meteo" })
+        {
+            page = await GetPageAsync<JournalPage>(window);
+            await page.Loading;
+            viewModel.Selected = Assert.Single(viewModel.Entries, row => row.Source == source);
+            Assert.Single(Descendants(page).OfType<Button>(), button => Equals(button.Content, "Подробнее"))
+                .RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+            var details = await GetPageAsync<ObservationDetailsPage>(window);
+            var text = Descendants(details).OfType<TextBlock>().Select(block => block.Text).ToArray();
+            Assert.Contains($"Источник — {source}", text);
+            Assert.Contains(text, line => line.EndsWith("UTC+10:00", StringComparison.Ordinal));
+            Assert.Contains(text, line => line.Contains("Нет данных", StringComparison.Ordinal));
+            Assert.Single(Descendants(details).OfType<Button>(), button => Equals(button.Content, "К журналу"))
+                .RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+        }
+
+        window.ShowWeather();
+        var weather = await GetPageAsync<WeatherPage>(window);
+        Assert.StartsWith("Казань", Assert.IsType<WeatherViewModel>(weather.DataContext).CityName);
     }
 
     private static async Task<T> GetPageAsync<T>(MainWindow window) where T : Page

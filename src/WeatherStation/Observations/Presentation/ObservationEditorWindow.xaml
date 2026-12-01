@@ -1,0 +1,96 @@
+<ui:FluentWindow x:Class="WeatherStation.Observations.Presentation.ObservationEditorWindow"
+                 x:ClassModifier="internal"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                 xml:lang="ru-RU" Title="{Binding Title}"
+                 Width="510" Height="550" MinHeight="300" MinWidth="400"
+                 ShowInTaskbar="False" WindowStartupLocation="CenterOwner" ExtendsContentIntoTitleBar="True"
+                 Loaded="OnLoaded" Closing="OnClosing">
+    <ui:FluentWindow.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibility" />
+    </ui:FluentWindow.Resources>
+    <DockPanel Background="{DynamicResource WeatherStationWindowBrush}">
+        <ui:TitleBar DockPanel.Dock="Top" Title="{Binding Title}" ShowMinimize="False" ShowMaximize="False" />
+        <StackPanel DockPanel.Dock="Bottom" Margin="20,6,20,16">
+            <TextBlock Text="{Binding Error}" TextWrapping="Wrap" Margin="0,0,0,8"
+                       Foreground="{DynamicResource WeatherStationErrorBrush}" AutomationProperties.LiveSetting="Polite" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <ui:Button Content="Отмена" Margin="0,0,8,0" IsCancel="True" IsEnabled="{Binding CanClose}" />
+                <ui:Button Content="Сохранить" Appearance="Primary" IsDefault="True" Command="{Binding SaveCommand}" />
+            </StackPanel>
+        </StackPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="20,12" IsEnabled="{Binding CanEdit}" TextElement.Foreground="{DynamicResource WeatherStationTextBrush}">
+                <StackPanel Visibility="{Binding CanChangeMeasurement, Converter={StaticResource BooleanToVisibility}}">
+                    <TextBlock Text="Город" />
+                    <ComboBox ItemsSource="{Binding Cities}" SelectedItem="{Binding SelectedCity}"
+                              DisplayMemberPath="DisplayName" TextSearch.TextPath="Name"
+                              Margin="0,4,0,12" AutomationProperties.Name="Город" />
+                    <TextBlock Text="Дата и время (часовой пояс компьютера)" TextWrapping="Wrap" />
+                    <UniformGrid Columns="2" Margin="0,4,0,12">
+                        <ui:TextBox Text="{Binding DateText, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,6,0"
+                                    PlaceholderText="ДД.ММ.ГГГГ" AutomationProperties.Name="Дата наблюдения" />
+                        <ui:TextBox Text="{Binding TimeText, UpdateSourceTrigger=PropertyChanged}" Margin="6,0,0,0"
+                                    PlaceholderText="ЧЧ:ММ" AutomationProperties.Name="Время наблюдения" />
+                    </UniformGrid>
+                    <TextBlock Text="Погодные показатели (хотя бы один)" TextWrapping="Wrap" />
+                    <UniformGrid Columns="3" Margin="0,4,0,12">
+                        <StackPanel Margin="0,0,6,0">
+                            <TextBlock Text="Температура, °C" TextWrapping="Wrap" />
+                            <ui:TextBox Text="{Binding Temperature, UpdateSourceTrigger=PropertyChanged}"
+                                        AutomationProperties.Name="Температура" />
+                        </StackPanel>
+                        <StackPanel Margin="3,0">
+                            <TextBlock Text="Влажность, %" TextWrapping="Wrap" />
+                            <ui:TextBox Text="{Binding Humidity, UpdateSourceTrigger=PropertyChanged}"
+                                        AutomationProperties.Name="Влажность" />
+                        </StackPanel>
+                        <StackPanel Margin="6,0,0,0">
+                            <TextBlock Text="Ветер, м/с" TextWrapping="Wrap" />
+                            <ui:TextBox Text="{Binding WindSpeed, UpdateSourceTrigger=PropertyChanged}"
+                                        AutomationProperties.Name="Скорость ветра" />
+                        </StackPanel>
+                    </UniformGrid>
+                </StackPanel>
+                <Border Style="{StaticResource WeatherStationCard}" Margin="0,0,0,12"
+                        Visibility="{Binding HasOriginalMeasurement, Converter={StaticResource BooleanToVisibility}}">
+                    <StackPanel DataContext="{Binding Entry}">
+                        <TextBlock Text="{Binding City}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding OriginalTime}" />
+                        <TextBlock Text="{Binding Source, StringFormat='Источник — {0}'}" />
+                        <TextBlock Text="{Binding Temperature, StringFormat='Температура — {0}'}" />
+                        <TextBlock Text="{Binding Humidity, StringFormat='Влажность — {0}'}" />
+                        <TextBlock Text="{Binding WindSpeed, StringFormat='Скорость ветра — {0}'}" />
+                    </StackPanel>
+                </Border>
+                <TextBlock Text="Заметка" />
+                <ui:TextBox Text="{Binding Note, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0"
+                            MinHeight="60" AcceptsReturn="True" TextWrapping="Wrap"
+                            VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Заметка" />
+                <TextBlock Text="Теги" Margin="0,12,0,0" />
+                <DockPanel Margin="0,4,0,0">
+                    <ui:Button DockPanel.Dock="Right" Content="Добавить тег" Margin="8,0,0,0"
+                               Command="{Binding AddTagCommand}" />
+                    <ComboBox IsEditable="True" Text="{Binding TagText, UpdateSourceTrigger=PropertyChanged}"
+                              ItemsSource="{Binding AvailableTags}" AutomationProperties.Name="Название тега" />
+                </DockPanel>
+                <ItemsControl ItemsSource="{Binding Tags}" Margin="0,6,0,0">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <ui:Button Margin="0,0,6,6" ToolTip="Убрать тег"
+                                       AutomationProperties.Name="{Binding StringFormat='Убрать тег {0}'}"
+                                       Command="{Binding DataContext.RemoveTagCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                       CommandParameter="{Binding}">
+                                <TextBlock Text="{Binding StringFormat='{}{0} ×'}" />
+                            </ui:Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</ui:FluentWindow>
