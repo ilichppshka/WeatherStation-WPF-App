@@ -8,8 +8,10 @@ using System.Windows.Media;
 using System.Windows.Threading;
 using LiveChartsCore.Defaults;
 using LiveChartsCore.Kernel;
+using LiveChartsCore.Kernel.Sketches;
 using LiveChartsCore.Measure;
 using LiveChartsCore.SkiaSharpView;
+using LiveChartsCore.SkiaSharpView.Drawing;
 using LiveChartsCore.SkiaSharpView.Painting;
 using Microsoft.Extensions.DependencyInjection;
 using SkiaSharp;
@@ -280,9 +282,7 @@ public class MainWindowTests
         Assert.All(values, value => Assert.True(series.Pivot <= value.Value));
         Assert.Equal(count, values.Select(value => value.DateTime).Distinct().Count());
 
-        chart.CoreChart.Update(new ChartUpdateParams { IsAutomaticUpdate = false, Throttling = false });
-        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
-        Assert.True(chart.CoreChart.DrawMarginSize.Width > 0);
+        await MeasureChartAsync(chart, series);
         foreach (var value in values)
         {
             var pixels = chart.ScaleDataToPixels(new(value.DateTime.Ticks, value.Value.GetValueOrDefault()));
@@ -293,6 +293,34 @@ public class MainWindowTests
         }
 
         return Assert.IsType<SolidColorPaint>(series.Stroke).Color;
+    }
+
+    private static async Task MeasureChartAsync(ObservationChartView chart, LineSeries<DateTimePoint> series)
+    {
+        var measured = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        chart.UpdateStarted += OnMeasured;
+        try
+        {
+            chart.UpdateLayout();
+            // LiveCharts may defer measuring until the canvas draws a frame. Supply one even without a desktop frame.
+            using var bitmap = new SKBitmap(1, 1);
+            using var canvas = new SKCanvas(bitmap);
+            chart.CoreCanvas.DrawFrame(new SkiaSharpDrawingContext(chart.CoreCanvas, canvas, SKColors.Transparent));
+            chart.CoreChart.Update(new ChartUpdateParams { IsAutomaticUpdate = false, Throttling = false });
+            await measured.Task.WaitAsync(TimeSpan.FromSeconds(10), TestContext.Current.CancellationToken);
+        }
+        finally
+        {
+            chart.UpdateStarted -= OnMeasured;
+        }
+
+        void OnMeasured(IChartView view)
+        {
+            if (chart.CoreChart.DrawMarginSize is { Width: > 0, Height: > 0 } && chart.CoreChart.Series.Contains(series))
+            {
+                measured.TrySetResult();
+            }
+        }
     }
 
     private static async Task<T> GetPageAsync<T>(MainWindow window) where T : Page
