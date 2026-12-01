@@ -63,6 +63,7 @@ internal static class Program
         builder.Services.AddTransient<SettingsPage>();
         builder.Services.AddSingleton<CitiesViewModel>();
         builder.Services.AddSingleton<JournalViewModel>();
+        builder.Services.AddSingleton<ObservationChartViewModel>();
         builder.Services.AddSingleton<WeatherViewModel>();
         builder.Services.AddSingleton<SettingsViewModel>();
         builder.Services.AddSingleton<ThemeService>();
@@ -71,6 +72,7 @@ internal static class Program
         builder.Services.AddSingleton<ICityCatalog, SqliteCityCatalog>();
         builder.Services.AddSingleton<IObservationStore, SqliteObservationStore>();
         builder.Services.AddSingleton<ObservationJournal>();
+        builder.Services.AddSingleton<ObservationChartQuery>();
         builder.Services.AddSingleton<ICityImportSource, WikipediaCitySource>();
         builder.Services.AddSingleton<CityImporter>();
         builder.Services.AddSingleton(_ => new HttpClient { Timeout = TimeSpan.FromSeconds(15) });

@@ -2,7 +2,7 @@
 
 ## Context
 
-`SqliteCityCatalog` открывает `weatherstation.db` и применяет миграции `CityDatabase`. Города уже имеют постоянные локальные идентификаторы. `WeatherSession` держит последний успешный снимок по каждому выбранному городу. В снимке `Forecast.ObservedAt` обозначает момент замера, а `UpdatedAt` — время получения ответа. [Архитектура проекта](../../../docs/architecture.md) · [Предложение](proposal.md)
+`SqliteCityCatalog` открывает `weatherstation.db` и применяет миграции `CityDatabase`. Города уже имеют постоянные локальные идентификаторы. `WeatherSession` держит последний успешный снимок по каждому выбранному городу. В снимке `Forecast.ObservedAt` обозначает момент замера, а `UpdatedAt` — время получения ответа. [Архитектура проекта](../../../../docs/architecture.md) · [Предложение](proposal.md)
 
 ## Goals / Non-Goals
 

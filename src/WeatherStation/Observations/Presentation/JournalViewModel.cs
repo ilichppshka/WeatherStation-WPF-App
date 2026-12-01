@@ -8,12 +8,18 @@ using WeatherStation.Observations.Domain;
 
 namespace WeatherStation.Observations.Presentation;
 
-internal sealed partial class JournalViewModel(IObservationStore store, ICityCatalog catalog, TimeProvider clock) : ObservableObject
+internal sealed partial class JournalViewModel(IObservationStore store, ICityCatalog catalog, TimeProvider clock,
+    ObservationChartViewModel chart) : ObservableObject
 {
     private static readonly FilterOption<int?> AllCities = new(null, "Все города");
     private static readonly FilterOption<string?> AllTags = new(null, "Все теги");
     private static readonly FilterOption<ObservationSource?> AllSources = new(null, "Все источники");
     private CancellationTokenSource? _refresh;
+    private ObservationFilter _appliedFilter = new();
+    private bool _updatingOptions;
+
+    public ObservationChartViewModel Chart { get; } = chart;
+    internal Task ViewLoading { get; private set; } = Task.CompletedTask;
 
     public IReadOnlyList<FilterOption<ObservationSource?>> SourceOptions { get; } =
         [AllSources, new(ObservationSource.Manual, "Ручной замер"), new(ObservationSource.OpenMeteo, "Open-Meteo")];
@@ -26,6 +32,9 @@ internal sealed partial class JournalViewModel(IObservationStore store, ICityCat
 
     [ObservableProperty]
     public partial FilterOption<int?>? CityFilter { get; set; } = AllCities;
+
+    [ObservableProperty]
+    public partial int SelectedTabIndex { get; set; }
 
     [ObservableProperty]
     public partial FilterOption<ObservationSource?>? SourceFilter { get; set; } = AllSources;
@@ -90,6 +99,31 @@ internal sealed partial class JournalViewModel(IObservationStore store, ICityCat
 
     partial void OnGroupByCityChanged(bool value) => ConfigureView();
 
+    partial void OnCityFilterChanged(FilterOption<int?>? oldValue, FilterOption<int?>? newValue)
+    {
+        if (!_updatingOptions && oldValue?.Value != newValue?.Value)
+        {
+            _refresh?.Cancel();
+            Entries = [];
+            Selected = null;
+            ViewLoading = LoadActiveViewAsync();
+        }
+    }
+
+    partial void OnSelectedTabIndexChanged(int value)
+    {
+        if (value == 0)
+        {
+            Chart.Hide();
+        }
+
+        ViewLoading = LoadActiveViewAsync();
+    }
+
+    private Task LoadActiveViewAsync() => SelectedTabIndex == 1
+        ? Chart.ShowAsync(CityFilter?.Value)
+        : ReloadListAsync();
+
     private void ConfigureView()
     {
         using (EntriesView.DeferRefresh())
@@ -114,11 +148,21 @@ internal sealed partial class JournalViewModel(IObservationStore store, ICityCat
             var tags = await store.ListTagsAsync();
             var cityId = CityFilter?.Value;
             var tagName = TagFilter?.Value;
-            CityOptions = [AllCities, .. cities.Select(city => new FilterOption<int?>(city.Id, city.DisplayName))];
-            TagOptions = [AllTags, .. tags.Select(tag => new FilterOption<string?>(tag, tag))];
-            CityFilter = CityOptions.FirstOrDefault(option => option.Value == cityId) ?? AllCities;
-            TagFilter = TagOptions.FirstOrDefault(option => option.Value == tagName) ?? AllTags;
-            await RefreshAsync();
+            _updatingOptions = true;
+            try
+            {
+                CityOptions = [AllCities, .. cities.Select(city => new FilterOption<int?>(city.Id, city.DisplayName))];
+                TagOptions = [AllTags, .. tags.Select(tag => new FilterOption<string?>(tag, tag))];
+                CityFilter = CityOptions.FirstOrDefault(option => option.Value == cityId) ?? AllCities;
+                TagFilter = TagOptions.FirstOrDefault(option => option.Value == tagName) ?? AllTags;
+            }
+            finally
+            {
+                _updatingOptions = false;
+            }
+
+            ViewLoading = LoadActiveViewAsync();
+            await ViewLoading;
         }
         catch (Exception exception) when (exception is CityCatalogException or ObservationException)
         {
@@ -131,7 +175,7 @@ internal sealed partial class JournalViewModel(IObservationStore store, ICityCat
         try
         {
             await store.DeleteAsync(id);
-            await RefreshAsync();
+            await ReloadListAsync();
         }
         catch (ObservationException exception)
         {
@@ -140,7 +184,9 @@ internal sealed partial class JournalViewModel(IObservationStore store, ICityCat
     }
 
     [RelayCommand]
-    public async Task RefreshAsync()
+    public Task RefreshAsync() => ReloadListAsync(applyFilters: true);
+
+    private async Task ReloadListAsync(bool applyFilters = false)
     {
         using var request = new CancellationTokenSource();
         _refresh?.Cancel();
@@ -149,10 +195,15 @@ internal sealed partial class JournalViewModel(IObservationStore store, ICityCat
         IsLoading = true;
         try
         {
-            var filter = ObservationFilter.ForLocalDates(SearchText, CityFilter?.Value, SourceFilter?.Value,
-                TagFilter?.Value, FromDate, ThroughDate, clock.LocalTimeZone);
+            if (applyFilters)
+            {
+                _appliedFilter = ObservationFilter.ForLocalDates(SearchText, null, SourceFilter?.Value,
+                    TagFilter?.Value, FromDate, ThroughDate, clock.LocalTimeZone);
+            }
+
+            var filter = _appliedFilter with { CityId = CityFilter?.Value };
             var entries = await store.ListAsync(filter, request.Token);
-            if (_refresh == request)
+            if (_refresh == request && !request.IsCancellationRequested)
             {
                 var previous = Selected?.Observation.Id;
                 Entries = [.. entries.Select(entry => new JournalRow(entry))];
@@ -164,7 +215,7 @@ internal sealed partial class JournalViewModel(IObservationStore store, ICityCat
         }
         catch (ObservationException exception)
         {
-            if (_refresh == request)
+            if (_refresh == request && !request.IsCancellationRequested)
             {
                 Error = exception.Message;
             }
@@ -183,7 +234,6 @@ internal sealed partial class JournalViewModel(IObservationStore store, ICityCat
     private Task ResetFiltersAsync()
     {
         SearchText = "";
-        CityFilter = AllCities;
         SourceFilter = AllSources;
         TagFilter = AllTags;
         FromDate = null;

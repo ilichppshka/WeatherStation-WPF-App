@@ -63,9 +63,11 @@ internal sealed class TestObservationStore : IObservationStore
 {
     public Observation? Observation { get; private set; }
     public Func<Observation, Task>? BeforeInsert { get; set; }
+    public Func<ObservationFilter, CancellationToken, Task<IReadOnlyList<JournalEntry>>>? Read { get; set; }
 
     public Task<IReadOnlyList<JournalEntry>> ListAsync(ObservationFilter filter, CancellationToken cancellationToken = default) =>
-        Task.FromResult<IReadOnlyList<JournalEntry>>(Observation is { } observation ? [new(observation, "Казань", "Татарстан")] : []);
+        Read?.Invoke(filter, cancellationToken)
+        ?? Task.FromResult<IReadOnlyList<JournalEntry>>(Observation is { } observation ? [new(observation, "Казань", "Татарстан")] : []);
 
     public Task<IReadOnlyList<string>> ListTagsAsync(CancellationToken cancellationToken = default) =>
         Task.FromResult<IReadOnlyList<string>>(Observation?.Data.Tags ?? []);

@@ -6,4 +6,6 @@
     <SolidColorBrush x:Key="WeatherStationTextBrush" Color="#182233" />
     <SolidColorBrush x:Key="WeatherStationSecondaryTextBrush" Color="#536278" />
     <SolidColorBrush x:Key="WeatherStationErrorBrush" Color="#A92B2B" />
+    <SolidColorBrush x:Key="WeatherStationChartAccentBrush" Color="#1966B7" />
+    <SolidColorBrush x:Key="WeatherStationChartGlowBrush" Color="#492C86DE" />
 </ResourceDictionary>
