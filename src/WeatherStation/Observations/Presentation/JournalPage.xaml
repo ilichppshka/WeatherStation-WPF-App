@@ -2,100 +2,152 @@
       x:ClassModifier="internal"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:local="clr-namespace:WeatherStation.Observations.Presentation"
       xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
-      Title="Журнал наблюдений" Loaded="OnLoaded"
+      Title="Журнал наблюдений" Loaded="OnLoaded" Unloaded="OnUnloaded"
       Background="{DynamicResource WeatherStationWindowBrush}">
+    <Page.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibility" />
+    </Page.Resources>
     <ScrollViewer x:Name="PageScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-        <Border Padding="24,14" MinHeight="395" Height="{Binding ViewportHeight, ElementName=PageScroll}">
+        <Border Padding="24,14" MinHeight="420" Height="{Binding ViewportHeight, ElementName=PageScroll}">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
                     <RowDefinition Height="*" />
-                    <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
                 <StackPanel>
                     <TextBlock Text="Журнал наблюдений" Style="{StaticResource WeatherStationHeading}" TextWrapping="Wrap" />
-                    <WrapPanel Margin="0,10,0,6">
-                        <ui:Button Content="Добавить" Appearance="Primary" Margin="0,0,8,4" Click="OnAdd" />
-                        <ui:Button Content="Подробнее" Margin="0,0,8,4" IsEnabled="{Binding HasSelection}" Click="OnOpenDetails" />
-                        <ui:Button Content="Редактировать" Margin="0,0,8,4" IsEnabled="{Binding HasSelection}" Click="OnEdit" />
-                        <ui:Button Content="Удалить" Margin="0,0,0,4" IsEnabled="{Binding HasSelection}" Click="OnDelete" />
-                    </WrapPanel>
-                    <Expander Header="Поиск и фильтры" IsExpanded="{Binding FiltersExpanded, Mode=TwoWay}" Margin="0,0,0,6">
-                        <ScrollViewer MaxHeight="155" VerticalScrollBarVisibility="Auto">
-                            <StackPanel Margin="4,4">
-                                <ui:TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
-                                    PlaceholderText="Город, регион, заметка или тег" AutomationProperties.Name="Поиск по журналу">
-                                    <ui:TextBox.InputBindings>
-                                        <KeyBinding Key="Enter" Command="{Binding RefreshCommand}" />
-                                    </ui:TextBox.InputBindings>
-                                </ui:TextBox>
-                                <WrapPanel Margin="0,6,0,0">
-                                    <ComboBox ItemsSource="{Binding CityOptions}" SelectedItem="{Binding CityFilter}"
-                                      DisplayMemberPath="Label" AutomationProperties.Name="Фильтр по городу"
-                                      Width="178" Margin="0,0,6,4" />
-                                    <ComboBox ItemsSource="{Binding SourceOptions}" SelectedItem="{Binding SourceFilter}"
-                                      DisplayMemberPath="Label" AutomationProperties.Name="Фильтр по источнику"
-                                      Width="138" Margin="0,0,6,4" />
-                                    <ComboBox ItemsSource="{Binding TagOptions}" SelectedItem="{Binding TagFilter}"
-                                      DisplayMemberPath="Label" AutomationProperties.Name="Фильтр по тегу"
-                                      Width="135" Margin="0,0,0,4" />
-                                </WrapPanel>
-                                <TextBlock Text="Период (часовой пояс компьютера)" Margin="0,4,0,4"
+                    <WrapPanel Margin="0,10,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="Город" Margin="0,0,8,0" VerticalAlignment="Center"
                                    Foreground="{DynamicResource WeatherStationTextBrush}" />
-                                <WrapPanel VerticalAlignment="Center">
-                                    <TextBlock Text="С" VerticalAlignment="Center" Margin="0,0,4,0"
-                                       Foreground="{DynamicResource WeatherStationTextBrush}" />
-                                    <DatePicker SelectedDate="{Binding FromDate}" SelectedDateFormat="Short" Width="116" Margin="0,0,8,4"
-                                        AutomationProperties.Name="Начальная дата" />
-                                    <TextBlock Text="По" VerticalAlignment="Center" Margin="0,0,4,0"
-                                       Foreground="{DynamicResource WeatherStationTextBrush}" />
-                                    <DatePicker SelectedDate="{Binding ThroughDate}" SelectedDateFormat="Short" Width="116" Margin="0,0,8,4"
-                                        AutomationProperties.Name="Конечная дата" />
-                                    <ui:Button Content="Применить" Command="{Binding RefreshCommand}" Margin="0,0,8,4" />
-                                    <ui:Button Content="Сбросить" Command="{Binding ResetFiltersCommand}" Margin="0,0,0,4" />
-                                </WrapPanel>
-                            </StackPanel>
-                        </ScrollViewer>
-                    </Expander>
-                    <WrapPanel Margin="0,0,0,6" TextElement.Foreground="{DynamicResource WeatherStationTextBrush}">
-                        <CheckBox Content="Сначала старые" IsChecked="{Binding OldestFirst}" Margin="0,0,12,4" />
-                        <CheckBox Content="Группировать по городу" IsChecked="{Binding GroupByCity}" Margin="0,0,0,4" />
+                        <ComboBox x:Name="CitySelector" ItemsSource="{Binding CityOptions}" SelectedItem="{Binding CityFilter}"
+                                  DisplayMemberPath="Label" AutomationProperties.Name="Город" Width="245" />
                     </WrapPanel>
                 </StackPanel>
-                <TextBlock Grid.Row="1" Margin="0,0,0,6" Text="{Binding Status}" TextWrapping="Wrap"
-                   Foreground="{DynamicResource WeatherStationTextBrush}" AutomationProperties.LiveSetting="Polite" />
-                <ListBox Grid.Row="2" ItemsSource="{Binding EntriesView}" SelectedItem="{Binding Selected}"
-                 ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="Наблюдения"
-                 Background="{DynamicResource WeatherStationSurfaceBrush}">
-                    <ListBox.GroupStyle>
-                        <GroupStyle>
-                            <GroupStyle.HeaderTemplate>
-                                <DataTemplate>
-                                    <TextBlock Text="{Binding Name.Label}" Margin="8,6" FontWeight="SemiBold" TextWrapping="Wrap"
-                                       Foreground="{DynamicResource WeatherStationTextBrush}" />
-                                </DataTemplate>
-                            </GroupStyle.HeaderTemplate>
-                        </GroupStyle>
-                    </ListBox.GroupStyle>
-                    <ListBox.ItemTemplate>
-                        <DataTemplate>
-                            <StackPanel Margin="4">
-                                <TextBlock Text="{Binding City}" FontWeight="SemiBold" TextWrapping="Wrap" />
-                                <TextBlock Text="{Binding LocalTime}" TextWrapping="Wrap" />
-                                <TextBlock Text="{Binding Source}" />
-                                <TextBlock Text="{Binding Temperature, StringFormat='Температура — {0}'}" />
+                <TabControl x:Name="JournalTabs" Grid.Row="1" Margin="0,10,0,0"
+                            SelectedIndex="{Binding SelectedTabIndex, Mode=TwoWay}"
+                            Background="{DynamicResource WeatherStationWindowBrush}"
+                            BorderBrush="{DynamicResource WeatherStationBorderBrush}">
+                    <TabItem Header="Список">
+                        <Grid Margin="8,10,8,6">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <StackPanel>
+                                <WrapPanel Margin="0,0,0,6">
+                                    <ui:Button Content="Добавить" Appearance="Primary" Margin="0,0,8,4" Click="OnAdd" />
+                                    <ui:Button Content="Подробнее" Margin="0,0,8,4" IsEnabled="{Binding HasSelection}" Click="OnOpenDetails" />
+                                    <ui:Button Content="Редактировать" Margin="0,0,8,4" IsEnabled="{Binding HasSelection}" Click="OnEdit" />
+                                    <ui:Button Content="Удалить" Margin="0,0,0,4" IsEnabled="{Binding HasSelection}" Click="OnDelete" />
+                                </WrapPanel>
+                                <Expander Header="Поиск и фильтры" IsExpanded="{Binding FiltersExpanded, Mode=TwoWay}" Margin="0,0,0,6">
+                                    <ScrollViewer MaxHeight="155" VerticalScrollBarVisibility="Auto">
+                                        <StackPanel Margin="4,4">
+                                            <ui:TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                                                PlaceholderText="Город, регион, заметка или тег" AutomationProperties.Name="Поиск по журналу">
+                                                <ui:TextBox.InputBindings>
+                                                    <KeyBinding Key="Enter" Command="{Binding RefreshCommand}" />
+                                                </ui:TextBox.InputBindings>
+                                            </ui:TextBox>
+                                            <WrapPanel Margin="0,6,0,0">
+                                                <ComboBox ItemsSource="{Binding SourceOptions}" SelectedItem="{Binding SourceFilter}"
+                                                  DisplayMemberPath="Label" AutomationProperties.Name="Фильтр по источнику"
+                                                  Width="138" Margin="0,0,6,4" />
+                                                <ComboBox ItemsSource="{Binding TagOptions}" SelectedItem="{Binding TagFilter}"
+                                                  DisplayMemberPath="Label" AutomationProperties.Name="Фильтр по тегу"
+                                                  Width="135" Margin="0,0,0,4" />
+                                            </WrapPanel>
+                                            <TextBlock Text="Период (часовой пояс компьютера)" Margin="0,4,0,4"
+                                               Foreground="{DynamicResource WeatherStationTextBrush}" />
+                                            <WrapPanel VerticalAlignment="Center">
+                                                <TextBlock Text="С" VerticalAlignment="Center" Margin="0,0,4,0"
+                                                   Foreground="{DynamicResource WeatherStationTextBrush}" />
+                                                <DatePicker SelectedDate="{Binding FromDate}" SelectedDateFormat="Short" Width="116" Margin="0,0,8,4"
+                                                    AutomationProperties.Name="Начальная дата" />
+                                                <TextBlock Text="По" VerticalAlignment="Center" Margin="0,0,4,0"
+                                                   Foreground="{DynamicResource WeatherStationTextBrush}" />
+                                                <DatePicker SelectedDate="{Binding ThroughDate}" SelectedDateFormat="Short" Width="116" Margin="0,0,8,4"
+                                                    AutomationProperties.Name="Конечная дата" />
+                                                <ui:Button Content="Применить" Command="{Binding RefreshCommand}" Margin="0,0,8,4" />
+                                                <ui:Button Content="Сбросить" Command="{Binding ResetFiltersCommand}" Margin="0,0,0,4" />
+                                            </WrapPanel>
+                                        </StackPanel>
+                                    </ScrollViewer>
+                                </Expander>
+                                <WrapPanel Margin="0,0,0,6" TextElement.Foreground="{DynamicResource WeatherStationTextBrush}">
+                                    <CheckBox Content="Сначала старые" IsChecked="{Binding OldestFirst}" Margin="0,0,12,4" />
+                                    <CheckBox Content="Группировать по городу" IsChecked="{Binding GroupByCity}" Margin="0,0,0,4" />
+                                </WrapPanel>
                             </StackPanel>
-                        </DataTemplate>
-                    </ListBox.ItemTemplate>
-                </ListBox>
-                <WrapPanel Grid.Row="3" Margin="0,6,0,0" TextElement.Foreground="{DynamicResource WeatherStationTextBrush}"
-                   AutomationProperties.LiveSetting="Polite">
-                    <TextBlock Text="{Binding Count, StringFormat='Записей — {0}'}" Margin="0,0,12,4" />
-                    <TextBlock Text="{Binding DisplayAverageTemperature, StringFormat='Средняя температура — {0}'}" Margin="0,0,12,4" />
-                    <TextBlock Text="Время компьютера" Margin="0,0,0,4" Foreground="{DynamicResource WeatherStationSecondaryTextBrush}" />
-                </WrapPanel>
+                            <TextBlock Grid.Row="1" Margin="0,0,0,6" Text="{Binding Status}" TextWrapping="Wrap"
+                               Foreground="{DynamicResource WeatherStationTextBrush}" AutomationProperties.LiveSetting="Polite" />
+                            <ListBox Grid.Row="2" ItemsSource="{Binding EntriesView}" SelectedItem="{Binding Selected}"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="Наблюдения"
+                             Background="{DynamicResource WeatherStationSurfaceBrush}">
+                                <ListBox.GroupStyle>
+                                    <GroupStyle>
+                                        <GroupStyle.HeaderTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding Name.Label}" Margin="8,6" FontWeight="SemiBold" TextWrapping="Wrap"
+                                                   Foreground="{DynamicResource WeatherStationTextBrush}" />
+                                            </DataTemplate>
+                                        </GroupStyle.HeaderTemplate>
+                                    </GroupStyle>
+                                </ListBox.GroupStyle>
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Margin="4">
+                                            <TextBlock Text="{Binding City}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                            <TextBlock Text="{Binding LocalTime}" TextWrapping="Wrap" />
+                                            <TextBlock Text="{Binding Source}" />
+                                            <TextBlock Text="{Binding Temperature, StringFormat='Температура — {0}'}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                            <WrapPanel Grid.Row="3" Margin="0,6,0,0" TextElement.Foreground="{DynamicResource WeatherStationTextBrush}"
+                               AutomationProperties.LiveSetting="Polite">
+                                <TextBlock Text="{Binding Count, StringFormat='Записей — {0}'}" Margin="0,0,12,4" />
+                                <TextBlock Text="{Binding DisplayAverageTemperature, StringFormat='Средняя температура — {0}'}" Margin="0,0,12,4" />
+                                <TextBlock Text="Время компьютера" Margin="0,0,0,4" Foreground="{DynamicResource WeatherStationSecondaryTextBrush}" />
+                            </WrapPanel>
+                        </Grid>
+                    </TabItem>
+                    <TabItem Header="График">
+                        <Grid Margin="12,10" DataContext="{Binding Chart}">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <WrapPanel IsEnabled="{Binding HasCity}" TextElement.Foreground="{DynamicResource WeatherStationTextBrush}">
+                                <TextBlock Text="Период" VerticalAlignment="Center" Margin="0,0,6,6" />
+                                <ComboBox ItemsSource="{Binding PeriodOptions}" SelectedItem="{Binding Period}"
+                                          DisplayMemberPath="Label" AutomationProperties.Name="Период графика"
+                                          Width="100" Margin="0,0,16,6" />
+                                <TextBlock Text="Показатель" VerticalAlignment="Center" Margin="0,0,6,6" />
+                                <ComboBox ItemsSource="{Binding MetricOptions}" SelectedItem="{Binding Metric}"
+                                          DisplayMemberPath="Label" AutomationProperties.Name="Показатель графика"
+                                          Width="150" Margin="0,0,0,6" />
+                            </WrapPanel>
+                            <StackPanel Grid.Row="1">
+                                <TextBlock Text="{Binding Status}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"
+                                           Foreground="{DynamicResource WeatherStationSecondaryTextBrush}" />
+                                <ui:Button Content="Повторить" Command="{Binding ReloadCommand}" Margin="0,8,0,0"
+                                           Visibility="{Binding HasError, Converter={StaticResource BooleanToVisibility}}" />
+                            </StackPanel>
+                            <Border Grid.Row="2" Margin="0,6,0,0" Style="{StaticResource WeatherStationCard}"
+                                    Visibility="{Binding HasPoints, Converter={StaticResource BooleanToVisibility}}">
+                                <local:ObservationChartView AutomationProperties.Name="График наблюдений"
+                                                            Background="{DynamicResource WeatherStationSurfaceBrush}" />
+                            </Border>
+                        </Grid>
+                    </TabItem>
+                </TabControl>
             </Grid>
         </Border>
     </ScrollViewer>

@@ -1,5 +1,6 @@
 using System.IO;
 using System.Windows.Data;
+using Microsoft.Extensions.Time.Testing;
 using WeatherStation.Cities.Infrastructure;
 using WeatherStation.Core.Persistence;
 using WeatherStation.Observations.Application;
@@ -133,7 +134,7 @@ public sealed class SqliteObservationStoreTests : IDisposable
         await journal.AddManualAsync(firstDraft with { ObservedAt = now.AddHours(1), Measurements = new(10, null, null) }, token);
         await journal.AddManualAsync(firstDraft with { CityId = cities[1].Id, ObservedAt = now.AddHours(2), Measurements = new(null, 85, null) }, token);
 
-        var view = new JournalViewModel(store, catalog, TimeProvider.System);
+        var view = new JournalViewModel(store, catalog, TimeProvider.System, new(new(store, TimeProvider.System)));
         await view.LoadAsync();
         Assert.Equal(3, view.Count);
         Assert.Equal(5, view.AverageTemperature);
@@ -159,6 +160,53 @@ public sealed class SqliteObservationStoreTests : IDisposable
         await view.RefreshAsync();
         Assert.Equal(0, view.Count);
         Assert.Equal("Нет данных", view.DisplayAverageTemperature);
+    }
+
+    [Fact]
+    public async Task ChartIncludesBothSourcesAndPreservesMeasurementsWithinTheSameDay()
+    {
+        var token = TestContext.Current.CancellationToken;
+        using var factory = CreateFactory();
+        var store = new SqliteObservationStore(factory);
+        var journal = new ObservationJournal(store);
+        var time = new DateTimeOffset(2026, 12, 1, 8, 15, 23, TimeSpan.Zero);
+        var later = time.AddHours(10);
+        await journal.AddManualAsync(new(3, time, new(-5, 0, null), "Утро", ["Мороз"]), token);
+        await journal.SaveWeatherAsync(3, later, new(-2, null, 2), token);
+        await journal.AddManualAsync(new(2, time, new(80, 50, null), "", []), token);
+        var chart = new ObservationChartQuery(store, new FakeTimeProvider(later));
+
+        var temperature = await chart.LoadAsync(3, 7, ObservationMetric.Temperature, token);
+        Assert.Equal([new(time, -5), new(later, -2)], temperature.Points);
+        var humidity = await chart.LoadAsync(3, 7, ObservationMetric.Humidity, token);
+        Assert.Equal(new ObservationChartPoint(time, 0), Assert.Single(humidity.Points));
+        var wind = await chart.LoadAsync(3, 7, ObservationMetric.WindSpeed, token);
+        Assert.Equal(new ObservationChartPoint(later, 2), Assert.Single(wind.Points));
+    }
+
+    [Theory]
+    [InlineData(7)]
+    [InlineData(30)]
+    [InlineData(90)]
+    public async Task ChartPeriodUsesLocalMidnightsAcrossTheChangeToDaylightSavingTime(int days)
+    {
+        var token = TestContext.Current.CancellationToken;
+        using var factory = CreateFactory();
+        var store = new SqliteObservationStore(factory);
+        var clock = new FakeTimeProvider(new DateTimeOffset(2026, 3, 10, 12, 0, 0, TimeSpan.Zero));
+        clock.SetLocalTimeZone(TimeZoneInfo.FindSystemTimeZoneById("Eastern Standard Time"));
+        var start = new DateTimeOffset(2026, 3, 10, 0, 0, 0, TimeSpan.FromHours(-5)).AddDays(1 - days);
+        var end = new DateTimeOffset(2026, 3, 11, 0, 0, 0, TimeSpan.FromHours(-4));
+        var journal = new ObservationJournal(store);
+        foreach (var (time, value) in new[] { (start.AddTicks(-1), 1), (start, 2), (end.AddTicks(-1), 3), (end, 4) })
+        {
+            await journal.AddManualAsync(new(3, time.ToUniversalTime(), new(value, null, null), "", []), token);
+        }
+
+        var data = await new ObservationChartQuery(store, clock).LoadAsync(3, days, ObservationMetric.Temperature, token);
+        Assert.Equal(start.UtcTicks, data.FromUtcTicks);
+        Assert.Equal(end.UtcTicks, data.UntilUtcTicks);
+        Assert.Equal([2d, 3d], data.Points.Select(point => point.Value));
     }
 
     public void Dispose() => _directory.Delete(recursive: true);

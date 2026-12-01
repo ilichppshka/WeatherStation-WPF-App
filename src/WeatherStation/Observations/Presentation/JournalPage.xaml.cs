@@ -30,6 +30,8 @@ internal partial class JournalPage : Page
         await Loading;
     }
 
+    private void OnUnloaded(object sender, RoutedEventArgs e) => _viewModel.Chart.Hide();
+
     private async void OnAdd(object sender, RoutedEventArgs e) => await EditAsync(null);
 
     private async void OnEdit(object sender, RoutedEventArgs e)

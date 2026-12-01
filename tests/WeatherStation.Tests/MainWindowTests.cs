@@ -6,7 +6,13 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using System.Windows.Threading;
+using LiveChartsCore.Defaults;
+using LiveChartsCore.Kernel;
+using LiveChartsCore.Measure;
+using LiveChartsCore.SkiaSharpView;
+using LiveChartsCore.SkiaSharpView.Painting;
 using Microsoft.Extensions.DependencyInjection;
+using SkiaSharp;
 using WeatherStation.Cities.Domain;
 using WeatherStation.Cities.Presentation;
 using WeatherStation.Observations.Application;
@@ -38,7 +44,7 @@ public class MainWindowTests
             using var firstHost = Program.CreateHost([], path, services => services.AddSingleton<IWeatherClient, TestWeatherClient>());
             var firstWindow = await Program.ShowMainWindowAsync(app, firstHost.Services);
             await CheckCitySelectionAsync(firstWindow);
-            await CheckJournalNavigationAsync(firstWindow, firstHost.Services.GetRequiredService<ObservationJournal>(),
+            var lightChart = await CheckJournalNavigationAsync(firstWindow, firstHost.Services.GetRequiredService<ObservationJournal>(),
                 firstHost.Services.GetRequiredService<IObservationStore>());
             var settings = await GetSettingsAsync(firstWindow);
             var light = AssertTheme(firstWindow, settings, AppTheme.Light);
@@ -50,6 +56,11 @@ public class MainWindowTests
             await ChooseThemeAsync(settings, AppTheme.Dark);
             var dark = AssertTheme(firstWindow, settings, AppTheme.Dark);
             Assert.NotEqual(light, dark);
+            firstWindow.ShowJournal();
+            var darkJournal = await GetPageAsync<JournalPage>(firstWindow);
+            await darkJournal.Loading;
+            Assert.NotEqual(lightChart, await CheckChartAsync(darkJournal, 2, "°C"));
+            settings = await GetSettingsAsync(firstWindow);
             await ChooseAutoRefreshAsync(settings, true);
             Assert.True(GetAutoRefreshOption(settings).IsChecked);
             await CheckAboutWindowAsync(firstWindow, settings, dark);
@@ -132,12 +143,12 @@ public class MainWindowTests
         return await GetPageAsync<SettingsPage>(window);
     }
 
-    private static async Task CheckJournalNavigationAsync(MainWindow window, ObservationJournal journal, IObservationStore store)
+    private static async Task<SKColor> CheckJournalNavigationAsync(MainWindow window, ObservationJournal journal, IObservationStore store)
     {
         var token = TestContext.Current.CancellationToken;
-        var observedAt = DateTimeOffset.UnixEpoch.ToOffset(TimeSpan.FromHours(10));
+        var observedAt = new DateTimeOffset(DateTime.Today.AddHours(8).AddSeconds(23)).ToOffset(TimeSpan.FromHours(10));
         await journal.AddManualAsync(new(5, observedAt, new(null, 60, null), "Вечер", []), token);
-        await journal.SaveWeatherAsync(3, observedAt.AddMinutes(10), new(10, null, 2), token);
+        await journal.SaveWeatherAsync(3, observedAt, new(-6, null, 2), token);
 
         var navigation = Assert.Single(Descendants(window).OfType<NavigationView>());
         var journalItem = Assert.Single(navigation.MenuItems.OfType<NavigationViewItem>(),
@@ -184,9 +195,104 @@ public class MainWindowTests
                 .RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
         }
 
+        var chartColor = await CheckJournalTabsAsync(await GetPageAsync<JournalPage>(window), journal, observedAt);
         window.ShowWeather();
         var weather = await GetPageAsync<WeatherPage>(window);
         Assert.StartsWith("Казань", Assert.IsType<WeatherViewModel>(weather.DataContext).CityName);
+        return chartColor;
+    }
+
+    private static async Task<SKColor> CheckJournalTabsAsync(JournalPage page, ObservationJournal journal, DateTimeOffset observedAt)
+    {
+        await page.Loading;
+        var view = Assert.IsType<JournalViewModel>(page.DataContext);
+        Assert.Equal(0, page.JournalTabs.SelectedIndex);
+        view.SourceFilter = Assert.Single(view.SourceOptions, option => option.Label == "Ручной замер");
+        await view.RefreshAsync();
+        Assert.Equal(5, Assert.Single(view.Entries).Observation.Data.CityId);
+        view.SearchText = "Ещё не применено";
+        view.OldestFirst = true;
+        view.GroupByCity = true;
+
+        page.JournalTabs.SetCurrentValue(Selector.SelectedIndexProperty, 1);
+        await view.ViewLoading;
+        Assert.Null(view.Chart.CityId);
+        Assert.Equal("Выберите город.", view.Chart.Status);
+        var kazan = Assert.Single(view.CityOptions, option => option.Value == 3);
+        page.CitySelector.SetCurrentValue(Selector.SelectedItemProperty, kazan);
+        await view.ViewLoading;
+        Assert.Equal(3, view.Chart.CityId);
+        page.JournalTabs.SetCurrentValue(Selector.SelectedIndexProperty, 0);
+        await view.ViewLoading;
+        Assert.Equal(3, view.CityFilter?.Value);
+        Assert.Empty(view.Entries);
+        Assert.Equal("Ручной замер", view.SourceFilter?.Label);
+        Assert.Equal("Ещё не применено", view.SearchText);
+        Assert.True(view.OldestFirst);
+        Assert.True(view.GroupByCity);
+
+        page.CitySelector.SetCurrentValue(Selector.SelectedItemProperty, view.CityOptions[0]);
+        await view.ViewLoading;
+        Assert.Equal(5, Assert.Single(view.Entries).Observation.Data.CityId);
+        page.CitySelector.SetCurrentValue(Selector.SelectedItemProperty, kazan);
+        await view.ViewLoading;
+        await view.ResetFiltersCommand.ExecuteAsync(null);
+        Assert.Equal(3, Assert.Single(view.Entries).Observation.Data.CityId);
+        Assert.Equal(kazan, page.CitySelector.SelectedItem);
+        Assert.Empty(view.SearchText);
+
+        await journal.AddManualAsync(new(3, observedAt.AddHours(10), new(-4, 0, null), "", []), TestContext.Current.CancellationToken);
+        page.JournalTabs.SetCurrentValue(Selector.SelectedIndexProperty, 1);
+        await view.ViewLoading;
+        var lightChart = await CheckChartAsync(page, 2, "°C");
+
+        var humidity = Assert.Single(view.Chart.MetricOptions, option => option.Unit == "%");
+        view.Chart.Metric = humidity;
+        await view.Chart.Loading;
+        await CheckChartAsync(page, 1, "%");
+        view.Chart.Metric = view.Chart.MetricOptions[0];
+        await view.Chart.Loading;
+        return lightChart;
+    }
+
+    private static async Task<SKColor> CheckChartAsync(JournalPage page, int count, string unit)
+    {
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        var chart = Assert.Single(Descendants(page).OfType<ObservationChartView>());
+        Assert.True(chart.IsVisible);
+        var surface = Assert.IsType<SolidColorBrush>(page.FindResource("WeatherStationSurfaceBrush"));
+        Assert.Equal(surface.Color, Assert.IsType<SolidColorBrush>(chart.Background).Color);
+        var series = Assert.IsType<LineSeries<DateTimePoint>>(Assert.Single(chart.Series));
+        Assert.IsType<LinearGradientPaint>(series.Fill);
+        Assert.Equal(0, series.LineSmoothness);
+        Assert.True(series.GeometrySize > 0);
+        var yAxis = Assert.Single(chart.YAxes);
+        Assert.Equal(unit, yAxis.Name);
+        Assert.Equal(series.Pivot, yAxis.MinLimit);
+        if (unit == "%")
+        {
+            Assert.Equal(0d, yAxis.MinLimit);
+            Assert.InRange(yAxis.MaxLimit.GetValueOrDefault(), 0.1, 100);
+        }
+
+        var values = Assert.IsAssignableFrom<IReadOnlyCollection<DateTimePoint>>(series.Values);
+        Assert.Equal(count, values.Count);
+        Assert.All(values, value => Assert.True(series.Pivot <= value.Value));
+        Assert.Equal(count, values.Select(value => value.DateTime).Distinct().Count());
+
+        chart.CoreChart.Update(new ChartUpdateParams { IsAutomaticUpdate = false, Throttling = false });
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        Assert.True(chart.CoreChart.DrawMarginSize.Width > 0);
+        foreach (var value in values)
+        {
+            var pixels = chart.ScaleDataToPixels(new(value.DateTime.Ticks, value.Value.GetValueOrDefault()));
+            var point = Assert.Single(chart.GetPointsAt(pixels, FindingStrategy.CompareAllTakeClosest));
+            Assert.Equal(value.DateTime.ToLocalTime().ToString("dd.MM.yyyy HH:mm:ss", JournalRow.Culture),
+                series.GetSecondaryToolTipText(point));
+            Assert.Equal(JournalRow.FormatValue(value.Value, unit), series.GetPrimaryToolTipText(point));
+        }
+
+        return Assert.IsType<SolidColorPaint>(series.Stroke).Color;
     }
 
     private static async Task<T> GetPageAsync<T>(MainWindow window) where T : Page
