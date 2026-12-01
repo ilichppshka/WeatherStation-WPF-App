@@ -11,14 +11,16 @@
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="28,24" MaxWidth="640">
             <TextBlock Text="Настройки" Style="{StaticResource WeatherStationHeading}" />
-            <Border Margin="0,20,0,0" Padding="20"
-                    Background="{DynamicResource WeatherStationSurfaceBrush}"
-                    BorderBrush="{DynamicResource WeatherStationBorderBrush}"
-                    BorderThickness="1" CornerRadius="8">
-                <StackPanel>
-                    <TextBlock Text="Тема" FontWeight="SemiBold"
+            <Border Margin="0,20,0,0" Style="{StaticResource WeatherStationCard}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Тема" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,16,0"
                                Foreground="{DynamicResource WeatherStationTextBrush}" />
-                    <StackPanel Margin="0,12,0,0" Orientation="Horizontal" IsEnabled="{Binding CanChangeSettings}">
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"
+                                IsEnabled="{Binding CanChangeSettings}">
                         <RadioButton Content="Светлая" GroupName="ApplicationTheme"
                                      IsChecked="{Binding IsLightTheme, Mode=OneWay}"
                                      Tag="{x:Static application:AppTheme.Light}" Checked="OnThemeChecked"
@@ -28,16 +30,28 @@
                                      Tag="{x:Static application:AppTheme.Dark}" Checked="OnThemeChecked"
                                      Foreground="{DynamicResource WeatherStationTextBrush}" />
                     </StackPanel>
-                </StackPanel>
+                </Grid>
             </Border>
             <Border Margin="0,12,0,0" Style="{StaticResource WeatherStationCard}">
-                <StackPanel>
-                    <CheckBox Content="Обновлять погоду автоматически"
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Margin="0,0,16,0" VerticalAlignment="Center">
+                        <TextBlock x:Name="AutoRefreshLabel" Text="Обновлять погоду автоматически"
+                                   FontWeight="SemiBold" TextWrapping="Wrap"
+                                   Foreground="{DynamicResource WeatherStationTextBrush}" />
+                        <TextBlock x:Name="AutoRefreshDescription" Margin="0,4,0,0"
+                                   Text="Каждые 30 минут после выбора города" TextWrapping="Wrap"
+                                   Foreground="{DynamicResource WeatherStationSecondaryTextBrush}" />
+                    </StackPanel>
+                    <CheckBox Grid.Column="1" VerticalAlignment="Center"
+                              AutomationProperties.LabeledBy="{Binding ElementName=AutoRefreshLabel}"
+                              AutomationProperties.HelpText="{Binding Text, ElementName=AutoRefreshDescription}"
                               IsEnabled="{Binding CanChangeSettings}" IsChecked="{Binding IsAutoRefreshEnabled, Mode=OneWay}"
-                              Click="OnAutoRefreshClick" Foreground="{DynamicResource WeatherStationTextBrush}" />
-                    <TextBlock Margin="0,6,0,0" Text="Каждые 30 минут после выбора города" TextWrapping="Wrap"
-                               Opacity="0.8" Foreground="{DynamicResource WeatherStationTextBrush}" />
-                </StackPanel>
+                              Click="OnAutoRefreshClick" />
+                </Grid>
             </Border>
             <TextBlock Margin="0,12,0,0" Text="{Binding SaveError}" TextWrapping="Wrap"
                        Visibility="{Binding HasSaveError, Converter={StaticResource BooleanToVisibility}}"
