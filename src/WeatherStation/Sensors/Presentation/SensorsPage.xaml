@@ -1,0 +1,42 @@
+<Page x:Class="WeatherStation.Sensors.Presentation.SensorsPage"
+      x:ClassModifier="internal"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      Title="Датчики" Background="{DynamicResource WeatherStationWindowBrush}" Loaded="OnLoaded">
+    <DockPanel Margin="24,20" TextElement.Foreground="{DynamicResource WeatherStationTextBrush}">
+        <TextBlock DockPanel.Dock="Top" Text="Датчики" Style="{StaticResource WeatherStationHeading}" />
+        <WrapPanel DockPanel.Dock="Top" Margin="0,14,0,4" IsEnabled="{Binding CanInteract}">
+            <ui:Button Content="Добавить датчик" Appearance="Primary" Margin="0,0,8,4" Click="OnAdd" />
+            <ui:Button Content="Настроить" Margin="0,0,8,4" IsEnabled="{Binding HasSelection}" Click="OnEdit" />
+            <ui:Button Content="Удалить" Margin="0,0,0,4" IsEnabled="{Binding HasSelection}" Click="OnDelete" />
+        </WrapPanel>
+        <TextBlock DockPanel.Dock="Top" Text="{Binding Status}" Margin="0,0,0,6" TextWrapping="Wrap"
+                   AutomationProperties.LiveSetting="Polite" />
+        <ListBox ItemsSource="{Binding Items}" SelectedItem="{Binding Selected}"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="Датчики"
+                 Background="{DynamicResource WeatherStationWindowBrush}" BorderThickness="0">
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                </Style>
+            </ListBox.ItemContainerStyle>
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Grid Margin="6,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="{Binding Metric}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding City}" Margin="0,3,0,0" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <TextBlock Grid.Column="1" Text="{Binding Threshold}" Margin="12,0,0,0"
+                                   VerticalAlignment="Center" TextWrapping="Wrap" MaxWidth="130" />
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </DockPanel>
+</Page>

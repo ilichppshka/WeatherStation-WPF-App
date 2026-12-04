@@ -1,0 +1,39 @@
+<Page x:Class="WeatherStation.Sensors.Presentation.AlertsPage"
+      x:ClassModifier="internal"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      Title="Предупреждения" Background="{DynamicResource WeatherStationWindowBrush}" Loaded="OnLoaded">
+    <DockPanel Margin="24,20" TextElement.Foreground="{DynamicResource WeatherStationTextBrush}">
+        <TextBlock DockPanel.Dock="Top" Text="Предупреждения" Style="{StaticResource WeatherStationHeading}"
+                   TextWrapping="Wrap" />
+        <TextBlock DockPanel.Dock="Top" Text="{Binding Status}" Margin="0,10,0,6" TextWrapping="Wrap"
+                   AutomationProperties.LiveSetting="Polite" />
+        <ListBox ItemsSource="{Binding Items}" AutomationProperties.Name="История предупреждений"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                 Background="{DynamicResource WeatherStationWindowBrush}" BorderThickness="0">
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                </Style>
+            </ListBox.ItemContainerStyle>
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border Style="{StaticResource WeatherStationCard}" Margin="0,0,0,6">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,4">
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding TriggeredAt}" Margin="10,0,0,0" FontSize="12"
+                                           Foreground="{DynamicResource WeatherStationTextBrush}" Opacity="0.8" />
+                                <TextBlock Text="{Binding City}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                            </DockPanel>
+                            <TextBlock Text="{Binding Measurement}" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding Condition, StringFormat='Порог · {0}'}" Margin="0,2,0,0" TextWrapping="Wrap" />
+                            <ui:Button Content="Открыть наблюдение" HorizontalAlignment="Left"
+                                       Margin="0,10,0,0" Click="OnOpenObservation" />
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </DockPanel>
+</Page>

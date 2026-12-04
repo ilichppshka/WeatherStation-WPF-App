@@ -11,5 +11,24 @@ internal partial class ObservationDetailsPage : Page
         DataContext = viewModel;
     }
 
-    private void OnBack(object sender, RoutedEventArgs e) => ((MainWindow)Window.GetWindow(this)).ShowJournal();
+    private void OnLoaded(object sender, RoutedEventArgs e)
+    {
+        if (Window.GetWindow(this) is MainWindow window)
+        {
+            BackButton.Content = window.DetailsOpenedFromAlerts ? "К предупреждениям" : "К журналу";
+        }
+    }
+
+    private void OnBack(object sender, RoutedEventArgs e)
+    {
+        var window = (MainWindow)Window.GetWindow(this);
+        if (window.DetailsOpenedFromAlerts)
+        {
+            window.ShowAlerts();
+        }
+        else
+        {
+            window.ShowJournal();
+        }
+    }
 }

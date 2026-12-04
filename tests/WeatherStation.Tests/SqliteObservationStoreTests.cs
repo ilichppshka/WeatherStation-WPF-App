@@ -24,7 +24,7 @@ public sealed class SqliteObservationStoreTests : IDisposable
         Guid weatherId;
         using (var factory = CreateFactory())
         {
-            var store = new SqliteObservationStore(factory);
+            var store = new SqliteObservationStore(factory, TimeProvider.System);
             var journal = new ObservationJournal(store);
             await journal.AddManualAsync(new(1, date, new(-5, null, null), "Вечер", []), token);
             await journal.SaveWeatherAsync(5, date.AddMinutes(10), new(1, null, 2), token);
@@ -34,7 +34,7 @@ public sealed class SqliteObservationStoreTests : IDisposable
         }
 
         using var reopened = CreateFactory();
-        var reopenedStore = new SqliteObservationStore(reopened);
+        var reopenedStore = new SqliteObservationStore(reopened, TimeProvider.System);
         var weather = Assert.IsType<JournalEntry>(await reopenedStore.FindAsync(weatherId, token));
         Assert.Equal("Владивосток", weather.CityName);
         Assert.True(date.AddMinutes(10).EqualsExact(weather.Observation.Data.ObservedAt));
@@ -57,7 +57,7 @@ public sealed class SqliteObservationStoreTests : IDisposable
     {
         var token = TestContext.Current.CancellationToken;
         using var factory = CreateFactory();
-        var store = new SqliteObservationStore(factory);
+        var store = new SqliteObservationStore(factory, TimeProvider.System);
         var journal = new ObservationJournal(store);
         var draft = new ObservationDraft(3, DateTimeOffset.UnixEpoch, new(-2, null, null), "", ["Мороз", "Утро"]);
         await journal.AddManualAsync(draft, token);
@@ -88,7 +88,7 @@ public sealed class SqliteObservationStoreTests : IDisposable
     {
         var token = TestContext.Current.CancellationToken;
         using var factory = CreateFactory();
-        var store = new SqliteObservationStore(factory);
+        var store = new SqliteObservationStore(factory, TimeProvider.System);
         var date = new DateTime(2026, 12, 1);
         var zone = TimeZoneInfo.CreateCustomTimeZone("UTC+3", TimeSpan.FromHours(3), "UTC+3", "UTC+3");
         var localMidnight = new DateTimeOffset(date, zone.BaseUtcOffset);
@@ -126,7 +126,7 @@ public sealed class SqliteObservationStoreTests : IDisposable
             new("Мирный", "Архангельская область", 62.7, 40.3)], token);
         var cities = await catalog.SearchAsync("мирный", token);
         Assert.Equal(2, cities.Count);
-        var store = new SqliteObservationStore(factory);
+        var store = new SqliteObservationStore(factory, TimeProvider.System);
         var journal = new ObservationJournal(store);
         var now = new DateTimeOffset(2026, 12, 1, 15, 30, 0, TimeSpan.FromHours(3));
         var firstDraft = new ObservationDraft(cities[0].Id, now, new(0, null, null), "Утро", []);
@@ -167,7 +167,7 @@ public sealed class SqliteObservationStoreTests : IDisposable
     {
         var token = TestContext.Current.CancellationToken;
         using var factory = CreateFactory();
-        var store = new SqliteObservationStore(factory);
+        var store = new SqliteObservationStore(factory, TimeProvider.System);
         var journal = new ObservationJournal(store);
         var time = new DateTimeOffset(2026, 12, 1, 8, 15, 23, TimeSpan.Zero);
         var later = time.AddHours(10);
@@ -192,7 +192,7 @@ public sealed class SqliteObservationStoreTests : IDisposable
     {
         var token = TestContext.Current.CancellationToken;
         using var factory = CreateFactory();
-        var store = new SqliteObservationStore(factory);
+        var store = new SqliteObservationStore(factory, TimeProvider.System);
         var clock = new FakeTimeProvider(new DateTimeOffset(2026, 3, 10, 12, 0, 0, TimeSpan.Zero));
         clock.SetLocalTimeZone(TimeZoneInfo.FindSystemTimeZoneById("Eastern Standard Time"));
         var start = new DateTimeOffset(2026, 3, 10, 0, 0, 0, TimeSpan.FromHours(-5)).AddDays(1 - days);

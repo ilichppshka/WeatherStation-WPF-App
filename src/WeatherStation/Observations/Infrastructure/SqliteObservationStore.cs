@@ -8,7 +8,7 @@ using WeatherStation.Observations.Domain;
 
 namespace WeatherStation.Observations.Infrastructure;
 
-internal sealed class SqliteObservationStore(DatabaseFactory databases) : IObservationStore
+internal sealed class SqliteObservationStore(DatabaseFactory databases, TimeProvider clock) : IObservationStore
 {
     public Task<IReadOnlyList<JournalEntry>> ListAsync(ObservationFilter filter, CancellationToken cancellationToken = default) =>
         RunAsync<IReadOnlyList<JournalEntry>>(async database =>
@@ -99,10 +99,42 @@ internal sealed class SqliteObservationStore(DatabaseFactory databases) : IObser
             row.Note = data.Note.Trim();
             row.NoteKey = SearchKey.Normalize(row.Note);
             await SetTagsAsync(database, row, data.Tags, cancellationToken);
+            if (isNew)
+            {
+                await AddAlertsAsync(database, observation, cancellationToken);
+            }
+
             var saved = await database.SaveChangesAsync(cancellationToken);
             await transaction.CommitAsync(cancellationToken);
             return saved;
         }, cancellationToken);
+
+    private async Task AddAlertsAsync(WeatherStationDatabase database, Observation observation, CancellationToken cancellationToken)
+    {
+        var data = observation.Data;
+        var sensors = await database.Sensors.AsNoTracking().Where(row => row.CityId == data.CityId && row.Direction != null)
+            .ToListAsync(cancellationToken);
+        var triggeredAt = clock.GetUtcNow().UtcTicks;
+        foreach (var sensor in sensors)
+        {
+            if (data.Measurements.GetValue(sensor.Metric) is not { } measurement ||
+                sensor.GetThreshold() is not { } threshold || !threshold.Matches(measurement))
+            {
+                continue;
+            }
+
+            database.Alerts.Add(new AlertRow
+            {
+                ObservationId = observation.Id,
+                Metric = sensor.Metric,
+                CityId = data.CityId,
+                Measurement = measurement,
+                Direction = threshold.Direction,
+                ThresholdValue = threshold.Value,
+                TriggeredAtUtcTicks = triggeredAt,
+            });
+        }
+    }
 
     private static async Task SetTagsAsync(WeatherStationDatabase database, ObservationRow row, IReadOnlyList<string> names,
         CancellationToken cancellationToken)

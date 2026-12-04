@@ -3,6 +3,7 @@
                  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                  xmlns:cities="clr-namespace:WeatherStation.Cities.Presentation"
                  xmlns:observations="clr-namespace:WeatherStation.Observations.Presentation"
+                 xmlns:sensors="clr-namespace:WeatherStation.Sensors.Presentation"
                  xmlns:settings="clr-namespace:WeatherStation.Settings.Presentation"
                  xmlns:weather="clr-namespace:WeatherStation.Weather.Presentation"
                  xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
@@ -28,6 +29,12 @@
                 <ui:NavigationViewItem Content="Журнал наблюдений"
                                        Icon="{ui:SymbolIcon Book24}"
                                        TargetPageType="{x:Type observations:JournalPage}" />
+                <ui:NavigationViewItem Content="Датчики"
+                                       Icon="{ui:SymbolIcon Temperature24}"
+                                       TargetPageType="{x:Type sensors:SensorsPage}" />
+                <ui:NavigationViewItem Content="Предупреждения"
+                                       Icon="{ui:SymbolIcon Alert24}"
+                                       TargetPageType="{x:Type sensors:AlertsPage}" />
                 <ui:NavigationViewItem Content="Настройки"
                                        Icon="{ui:SymbolIcon Settings24}"
                                        TargetPageType="{x:Type settings:SettingsPage}" />
