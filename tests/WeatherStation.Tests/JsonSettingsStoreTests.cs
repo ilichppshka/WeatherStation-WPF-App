@@ -28,6 +28,22 @@ public sealed class JsonSettingsStoreTests : IDisposable
         Assert.Single(_directory.EnumerateFiles());
     }
 
+    [Fact]
+    public async Task ExportFolderSurvivesRestartAndOtherSettingsChanges()
+    {
+        var path = SettingsPath;
+        await File.WriteAllTextAsync(path, """{"Theme":"Dark","AutoRefreshWeather":true}""", TestContext.Current.CancellationToken);
+        var store = new JsonSettingsStore(path);
+        var old = await store.LoadAsync();
+        Assert.Equal(new AppSettings(AppTheme.Dark, true), old);
+        var configured = old with { ExportFolder = _directory.FullName };
+        await store.SaveAsync(configured);
+        Assert.Equal(configured, await new JsonSettingsStore(path).LoadAsync());
+        var light = configured with { Theme = AppTheme.Light };
+        await store.SaveAsync(light);
+        Assert.Equal(light, await new JsonSettingsStore(path).LoadAsync());
+    }
+
     [Theory]
     [InlineData(null)]
     [InlineData("{")]

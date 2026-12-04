@@ -6,4 +6,4 @@ internal interface ISettingsStore
     Task SaveAsync(AppSettings settings);
 }
 
-internal sealed record AppSettings(AppTheme Theme = AppTheme.Light, bool AutoRefreshWeather = false);
+internal sealed record AppSettings(AppTheme Theme = AppTheme.Light, bool AutoRefreshWeather = false, string? ExportFolder = null);

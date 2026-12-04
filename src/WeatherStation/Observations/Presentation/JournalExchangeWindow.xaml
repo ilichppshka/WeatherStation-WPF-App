@@ -1,0 +1,44 @@
+<ui:FluentWindow x:Class="WeatherStation.Observations.Presentation.JournalExchangeWindow"
+                 x:ClassModifier="internal"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                 xml:lang="ru-RU" Title="Импорт и экспорт"
+                 Width="540" Height="320" MinWidth="420" MinHeight="280"
+                 ShowInTaskbar="False" WindowStartupLocation="CenterOwner" ExtendsContentIntoTitleBar="True"
+                 Closing="OnClosing">
+    <ui:FluentWindow.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibility" />
+    </ui:FluentWindow.Resources>
+    <DockPanel Background="{DynamicResource WeatherStationWindowBrush}">
+        <ui:TitleBar DockPanel.Dock="Top" Title="Импорт и экспорт" ShowMinimize="False" ShowMaximize="False" />
+        <StackPanel DockPanel.Dock="Top" Margin="20,14,20,0">
+            <WrapPanel IsEnabled="{Binding CanStart}">
+                <ui:Button Content="Импортировать JSON" Appearance="Primary" Margin="0,0,8,6" Click="OnImport" />
+                <ui:Button Content="Экспортировать весь журнал" Margin="0,0,0,6" Click="OnExport" />
+            </WrapPanel>
+            <ProgressBar Height="4" Margin="0,8,0,0" IsIndeterminate="{Binding IsReading}"
+                         Value="{Binding Processed, Mode=OneWay}" Maximum="{Binding ProgressMaximum}"
+                         Visibility="{Binding IsImporting, Converter={StaticResource BooleanToVisibility}}"
+                         AutomationProperties.Name="Ход импорта" />
+            <TextBlock Margin="0,8,0,0" Text="{Binding Status}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"
+                       Foreground="{DynamicResource WeatherStationTextBrush}" />
+            <TextBlock Text="{Binding Error}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"
+                       Foreground="{DynamicResource WeatherStationErrorBrush}" />
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Bottom" Margin="20,8,20,16" Orientation="Horizontal" HorizontalAlignment="Right">
+            <ui:Button Content="Отменить импорт" Margin="0,0,8,0" Command="{Binding ImportCancelCommand}"
+                       Visibility="{Binding IsImporting, Converter={StaticResource BooleanToVisibility}}" />
+            <ui:Button Content="Закрыть" IsCancel="True" IsEnabled="{Binding CanStart}" />
+        </StackPanel>
+        <ListBox Margin="20,6,20,0" ItemsSource="{Binding RowErrors}" BorderThickness="0"
+                 Background="{DynamicResource WeatherStationWindowBrush}" AutomationProperties.Name="Ошибки записей"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding}" TextWrapping="Wrap" Foreground="{DynamicResource WeatherStationTextBrush}" />
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </DockPanel>
+</ui:FluentWindow>

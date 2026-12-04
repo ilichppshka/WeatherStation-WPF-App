@@ -1,6 +1,7 @@
 using System.IO;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
+using WeatherStation.Cities.Infrastructure;
 using WeatherStation.Core;
 using WeatherStation.Core.Persistence;
 using WeatherStation.Observations.Application;
@@ -8,8 +9,23 @@ using WeatherStation.Observations.Domain;
 
 namespace WeatherStation.Observations.Infrastructure;
 
-internal sealed class SqliteObservationStore(DatabaseFactory databases, TimeProvider clock) : IObservationStore
+internal sealed class SqliteObservationStore(DatabaseFactory databases, TimeProvider clock) : IObservationStore, IJournalTransferStore
 {
+    public Task<IReadOnlyList<JournalTransferEntry>> ReadAllAsync(CancellationToken cancellationToken) =>
+        RunAsync<IReadOnlyList<JournalTransferEntry>>(async database =>
+        {
+            var rows = await WithDetails(database).OrderByDescending(row => row.ObservedAtUtcTicks)
+                .ThenBy(row => row.Id).ToListAsync(cancellationToken);
+            return rows.ConvertAll(row =>
+            {
+                var observation = ToEntry(row).Observation;
+                var data = observation.Data;
+                return new JournalTransferEntry(observation.Id,
+                    new(row.City.Name, row.City.Region, row.City.Latitude, row.City.Longitude), data.ObservedAt,
+                    observation.Source, data.Measurements, data.Note, data.Tags);
+            });
+        }, cancellationToken);
+
     public Task<IReadOnlyList<JournalEntry>> ListAsync(ObservationFilter filter, CancellationToken cancellationToken = default) =>
         RunAsync<IReadOnlyList<JournalEntry>>(async database =>
         {
@@ -73,6 +89,30 @@ internal sealed class SqliteObservationStore(DatabaseFactory databases, TimeProv
     public Task UpdateAsync(Observation observation, CancellationToken cancellationToken = default) =>
         SaveAsync(observation, isNew: false, cancellationToken);
 
+    public Task<bool> TryRestoreAsync(JournalTransferEntry entry, CancellationToken cancellationToken) =>
+        RunAsync(async database =>
+        {
+            await using var transaction = await database.Database.BeginTransactionAsync(cancellationToken);
+            if (await database.Observations.AnyAsync(row => row.Id == entry.Id, cancellationToken))
+            {
+                return false;
+            }
+
+            ObservationJournal.ValidateMeasurements(entry.Measurements);
+            await SqliteCityCatalog.InsertIfMissingAsync(database, entry.City, cancellationToken);
+            var nameKey = SearchKey.Normalize(entry.City.Name);
+            var regionKey = SearchKey.Normalize(entry.City.Region);
+            var cityId = await database.Cities.Where(city => city.NameKey == nameKey && city.RegionKey == regionKey)
+                .Select(city => city.Id).SingleAsync(cancellationToken);
+            var row = database.Observations.Add(new ObservationRow { Id = entry.Id }).Entity;
+            await SetObservationAsync(database, row, entry.Source,
+                new(cityId, entry.ObservedAt, entry.Measurements, entry.Note, entry.Tags), cancellationToken);
+            await database.SaveChangesAsync(cancellationToken);
+            cancellationToken.ThrowIfCancellationRequested();
+            await transaction.CommitAsync();
+            return true;
+        }, cancellationToken);
+
     public Task DeleteAsync(Guid id, CancellationToken cancellationToken = default) =>
         RunAsync(async database =>
         {
@@ -90,15 +130,7 @@ internal sealed class SqliteObservationStore(DatabaseFactory databases, TimeProv
                     .SingleOrDefaultAsync(item => item.Id == observation.Id, cancellationToken)
                     ?? throw new ObservationException("Наблюдение больше не существует.");
 
-            var data = observation.Data;
-            row.CityId = data.CityId;
-            row.ObservedAtUtcTicks = data.ObservedAt.UtcTicks;
-            row.OffsetMinutes = (int)data.ObservedAt.Offset.TotalMinutes;
-            row.Source = (int)observation.Source;
-            (row.Temperature, row.Humidity, row.WindSpeed) = data.Measurements;
-            row.Note = data.Note.Trim();
-            row.NoteKey = SearchKey.Normalize(row.Note);
-            await SetTagsAsync(database, row, data.Tags, cancellationToken);
+            await SetObservationAsync(database, row, observation.Source, observation.Data, cancellationToken);
             if (isNew)
             {
                 await AddAlertsAsync(database, observation, cancellationToken);
@@ -108,6 +140,19 @@ internal sealed class SqliteObservationStore(DatabaseFactory databases, TimeProv
             await transaction.CommitAsync(cancellationToken);
             return saved;
         }, cancellationToken);
+
+    private static Task SetObservationAsync(WeatherStationDatabase database, ObservationRow row, ObservationSource source,
+        ObservationDraft data, CancellationToken cancellationToken)
+    {
+        row.CityId = data.CityId;
+        row.ObservedAtUtcTicks = data.ObservedAt.UtcTicks;
+        row.OffsetMinutes = (int)data.ObservedAt.Offset.TotalMinutes;
+        row.Source = (int)source;
+        (row.Temperature, row.Humidity, row.WindSpeed) = data.Measurements;
+        row.Note = data.Note.Trim();
+        row.NoteKey = SearchKey.Normalize(row.Note);
+        return SetTagsAsync(database, row, data.Tags, cancellationToken);
+    }
 
     private async Task AddAlertsAsync(WeatherStationDatabase database, Observation observation, CancellationToken cancellationToken)
     {

@@ -17,7 +17,11 @@
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
                 <StackPanel>
-                    <TextBlock Text="Журнал наблюдений" Style="{StaticResource WeatherStationHeading}" TextWrapping="Wrap" />
+                    <DockPanel>
+                        <ui:Button DockPanel.Dock="Right" Content="Импорт и экспорт" Margin="12,0,0,0"
+                                   VerticalAlignment="Center" Click="OnExchange" />
+                        <TextBlock Text="Журнал наблюдений" Style="{StaticResource WeatherStationHeading}" TextWrapping="Wrap" />
+                    </DockPanel>
                     <WrapPanel Margin="0,10,0,0" VerticalAlignment="Center">
                         <TextBlock Text="Город" Margin="0,0,8,0" VerticalAlignment="Center"
                                    Foreground="{DynamicResource WeatherStationTextBrush}" />

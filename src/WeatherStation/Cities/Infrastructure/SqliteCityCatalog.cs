@@ -32,18 +32,23 @@ internal sealed class SqliteCityCatalog(DatabaseFactory databases) : ICityCatalo
             var added = 0;
             foreach (var city in cities)
             {
-                var name = city.Name.Trim();
-                var region = city.Region.Trim();
-                added += await database.Database.ExecuteSqlInterpolatedAsync($"""
-                    INSERT INTO Cities (Name, Region, Latitude, Longitude, NameKey, RegionKey)
-                    VALUES ({name}, {region}, {city.Latitude}, {city.Longitude}, {SearchKey.Normalize(name)}, {SearchKey.Normalize(region)})
-                    ON CONFLICT(NameKey, RegionKey) DO NOTHING
-                    """, cancellationToken);
+                added += await InsertIfMissingAsync(database, city, cancellationToken);
             }
 
             await transaction.CommitAsync(cancellationToken);
             return added;
         }, cancellationToken);
+
+    internal static Task<int> InsertIfMissingAsync(WeatherStationDatabase database, CityCandidate city, CancellationToken cancellationToken)
+    {
+        var name = city.Name.Trim();
+        var region = city.Region.Trim();
+        return database.Database.ExecuteSqlInterpolatedAsync($"""
+            INSERT INTO Cities (Name, Region, Latitude, Longitude, NameKey, RegionKey)
+            VALUES ({name}, {region}, {city.Latitude}, {city.Longitude}, {SearchKey.Normalize(name)}, {SearchKey.Normalize(region)})
+            ON CONFLICT(NameKey, RegionKey) DO NOTHING
+            """, cancellationToken);
+    }
 
     private static Task<T> RunAsync<T>(Func<Task<T>> operation, CancellationToken cancellationToken) =>
         Task.Run(async () =>

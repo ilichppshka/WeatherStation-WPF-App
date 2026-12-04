@@ -24,6 +24,8 @@ internal sealed partial class SettingsViewModel(ISettingsStore store, ThemeServi
     public bool IsDarkTheme => Theme == AppTheme.Dark;
     public bool IsAutoRefreshEnabled => _settings.AutoRefreshWeather;
     public bool CanChangeSettings => !IsSaving;
+    public string ExportFolderDisplay => ExportFolder ?? "Папка не выбрана";
+    internal string? ExportFolder => _settings.ExportFolder;
     internal AppTheme Theme => _settings.Theme;
 
     internal async Task InitializeAsync()
@@ -40,6 +42,10 @@ internal sealed partial class SettingsViewModel(ISettingsStore store, ThemeServi
     [RelayCommand]
     private Task ChangeAutoRefreshAsync(bool enabled) =>
         SaveAsync(_settings with { AutoRefreshWeather = enabled }, "Не удалось сохранить настройку автообновления.");
+
+    [RelayCommand]
+    private Task ChangeExportFolderAsync(string folder) =>
+        SaveAsync(_settings with { ExportFolder = folder }, "Не удалось сохранить папку экспорта.");
 
     private async Task SaveAsync(AppSettings settings, string errorMessage)
     {
@@ -79,5 +85,6 @@ internal sealed partial class SettingsViewModel(ISettingsStore store, ThemeServi
         OnPropertyChanged(nameof(IsLightTheme));
         OnPropertyChanged(nameof(IsDarkTheme));
         OnPropertyChanged(nameof(IsAutoRefreshEnabled));
+        OnPropertyChanged(nameof(ExportFolderDisplay));
     }
 }
