@@ -1,6 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using WeatherStation.Observations.Application;
+using WeatherStation.Observations.Domain;
 
 namespace WeatherStation.Observations.Presentation;
 

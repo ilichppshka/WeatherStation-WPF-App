@@ -1,6 +1,11 @@
+using System.IO;
+using Microsoft.EntityFrameworkCore;
 using WeatherStation.Cities.Domain;
+using WeatherStation.Core.Persistence;
 using WeatherStation.Observations.Application;
 using WeatherStation.Observations.Domain;
+using WeatherStation.Observations.Infrastructure;
+using WeatherStation.Sensors.Domain;
 using WeatherStation.Weather.Application;
 using WeatherStation.Weather.Presentation;
 using Xunit;
@@ -76,6 +81,45 @@ public sealed class SaveWeatherObservationTests
         await session.SelectAsync(Kazan);
         Assert.True(view.HasWeather);
         Assert.False(view.SaveObservationCommand.CanExecute(null));
+    }
+
+    [Fact]
+    public async Task RefreshChecksNoThresholdsUntilCurrentWeatherIsSaved()
+    {
+        var token = TestContext.Current.CancellationToken;
+        var directory = Directory.CreateTempSubdirectory("weatherstation-weather-alerts-");
+        try
+        {
+            using var factory = new DatabaseFactory(Path.Combine(directory.FullName, "weatherstation.db"));
+            await using var database = await factory.OpenAsync(token);
+            database.Sensors.Add(new SensorRow
+            {
+                CityId = Kazan.Id,
+                Metric = ObservationMetric.Temperature,
+                Direction = ThresholdDirection.AtMost,
+                ThresholdValue = 5,
+            });
+            await database.SaveChangesAsync(token);
+            using var session = new WeatherSession(new TestClient(), TimeProvider.System);
+            var journal = new ObservationJournal(new SqliteObservationStore(factory, TimeProvider.System));
+            var view = new WeatherViewModel(session, journal);
+
+            await session.SelectAsync(Kazan);
+            await session.RefreshAsync();
+            Assert.Empty(await database.Alerts.ToListAsync(token));
+            await view.SaveObservationCommand.ExecuteAsync(null);
+
+            Assert.Null(view.ObservationError);
+            var observation = await database.Observations.SingleAsync(token);
+            Assert.Equal((int)ObservationSource.OpenMeteo, observation.Source);
+            var alert = await database.Alerts.SingleAsync(token);
+            Assert.Equal(observation.Id, alert.ObservationId);
+            Assert.Equal(5, alert.Measurement);
+        }
+        finally
+        {
+            directory.Delete(recursive: true);
+        }
     }
 
     private sealed class TestClient : IWeatherClient

@@ -7,7 +7,7 @@ using LiveChartsCore.SkiaSharpView;
 using LiveChartsCore.SkiaSharpView.Painting;
 using LiveChartsCore.SkiaSharpView.WPF;
 using SkiaSharp;
-using WeatherStation.Observations.Application;
+using WeatherStation.Observations.Domain;
 
 namespace WeatherStation.Observations.Presentation;
 

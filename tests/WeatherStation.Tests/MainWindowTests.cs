@@ -18,7 +18,11 @@ using SkiaSharp;
 using WeatherStation.Cities.Domain;
 using WeatherStation.Cities.Presentation;
 using WeatherStation.Observations.Application;
+using WeatherStation.Observations.Domain;
 using WeatherStation.Observations.Presentation;
+using WeatherStation.Sensors.Application;
+using WeatherStation.Sensors.Domain;
+using WeatherStation.Sensors.Presentation;
 using WeatherStation.Settings.Application;
 using WeatherStation.Settings.Presentation;
 using WeatherStation.Shell;
@@ -46,8 +50,10 @@ public class MainWindowTests
             using var firstHost = Program.CreateHost([], path, services => services.AddSingleton<IWeatherClient, TestWeatherClient>());
             var firstWindow = await Program.ShowMainWindowAsync(app, firstHost.Services);
             await CheckCitySelectionAsync(firstWindow);
+            await CheckSensorNavigationAsync(firstWindow, firstHost.Services.GetRequiredService<ISensorStore>());
             var lightChart = await CheckJournalNavigationAsync(firstWindow, firstHost.Services.GetRequiredService<ObservationJournal>(),
                 firstHost.Services.GetRequiredService<IObservationStore>());
+            await CheckAlertNavigationAsync(firstWindow, firstHost.Services);
             var settings = await GetSettingsAsync(firstWindow);
             var light = AssertTheme(firstWindow, settings, AppTheme.Light);
             firstWindow.ShowWeather();
@@ -133,6 +139,90 @@ public class MainWindowTests
         Assert.Equal(city.DisplayName, weather.CityName);
         Assert.Equal("10 °C", weather.Temperature);
         Assert.Equal(7, weather.Days.Count);
+    }
+
+    private static async Task CheckSensorNavigationAsync(MainWindow window, ISensorStore store)
+    {
+        var navigation = window.Navigation;
+        var sensors = Assert.Single(navigation.MenuItems.OfType<NavigationViewItem>(), item => Equals(item.Content, "Датчики"));
+        Assert.Same(typeof(SensorsPage), sensors.TargetPageType);
+        Assert.True(navigation.Navigate(typeof(SensorsPage)));
+        var page = await GetPageAsync<SensorsPage>(window);
+        await page.Loading;
+        var model = Assert.IsType<SensorsViewModel>(page.DataContext);
+        var token = TestContext.Current.CancellationToken;
+        await store.TryAddAsync(new(3, ObservationMetric.Humidity), null, token);
+        await model.LoadAsync();
+        model.Selected = Assert.Single(model.Items);
+        var delete = Assert.Single(Descendants(page).OfType<Button>(), button => Equals(button.Content, "Удалить"));
+        foreach (var choice in new[] { Wpf.Ui.Controls.MessageBoxButton.Close, Wpf.Ui.Controls.MessageBoxButton.Primary })
+        {
+            var close = window.Dispatcher.InvokeAsync(() =>
+            {
+                var dialog = Assert.Single(Application.Current.Windows.OfType<Wpf.Ui.Controls.MessageBox>());
+                try
+                {
+                    Assert.Equal("Удалить датчик?", dialog.Title);
+                }
+                finally
+                {
+                    dialog.TemplateButtonCommand.Execute(choice);
+                }
+            }, DispatcherPriority.ApplicationIdle);
+            delete.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+            await close;
+            await page.Deleting;
+            if (choice == Wpf.Ui.Controls.MessageBoxButton.Close)
+            {
+                Assert.Single(model.Items);
+            }
+        }
+
+        Assert.Empty(model.Items);
+
+        var alerts = Assert.Single(navigation.MenuItems.OfType<NavigationViewItem>(), item => Equals(item.Content, "Предупреждения"));
+        Assert.Same(typeof(AlertsPage), alerts.TargetPageType);
+        Assert.True(navigation.Navigate(typeof(AlertsPage)));
+        await GetPageAsync<AlertsPage>(window);
+    }
+
+    private static async Task CheckAlertNavigationAsync(MainWindow window, IServiceProvider services)
+    {
+        var token = TestContext.Current.CancellationToken;
+        var sensors = services.GetRequiredService<ISensorStore>();
+        await sensors.TryAddAsync(new(1, ObservationMetric.Temperature), new(ThresholdDirection.AtMost, 0), token);
+        var journal = services.GetRequiredService<ObservationJournal>();
+        await journal.AddManualAsync(new(1, DateTimeOffset.UtcNow, new(-2, null, null), "Тест предупреждения", []), token);
+
+        var journalView = services.GetRequiredService<JournalViewModel>();
+        Assert.Equal(3, journalView.CityFilter?.Value);
+        var filters = (journalView.CityFilter, journalView.SourceFilter, journalView.SearchText, journalView.SelectedTabIndex);
+        window.ShowAlerts();
+        var page = await GetPageAsync<AlertsPage>(window);
+        await page.Loading;
+        var alerts = Assert.IsType<AlertsViewModel>(page.DataContext);
+        var alert = Assert.Single(alerts.Items);
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        Assert.Single(Descendants(page).OfType<Button>(), button => Equals(button.Content, "Открыть наблюдение"))
+            .RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+        await page.Opening;
+        var details = await GetPageAsync<ObservationDetailsPage>(window);
+        Assert.Equal(alert.Entry.ObservationId, journalView.Details?.Observation.Id);
+        Assert.Equal(1, journalView.Details?.Observation.Data.CityId);
+        Assert.Equal(filters, (journalView.CityFilter, journalView.SourceFilter, journalView.SearchText, journalView.SelectedTabIndex));
+        Assert.Single(Descendants(details).OfType<Button>(), button => Equals(button.Content, "К предупреждениям"))
+            .RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+        page = await GetPageAsync<AlertsPage>(window);
+        await page.Loading;
+        alerts = Assert.IsType<AlertsViewModel>(page.DataContext);
+        Assert.Equal(alert, Assert.Single(alerts.Items));
+
+        await services.GetRequiredService<IObservationStore>().DeleteAsync(alert.Entry.ObservationId, token);
+        Assert.Single(Descendants(page).OfType<Button>(), button => Equals(button.Content, "Открыть наблюдение"))
+            .RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+        await page.Opening;
+        Assert.Empty(alerts.Items);
+        Assert.Equal("Связанное наблюдение больше не существует.", alerts.Status);
     }
 
     private static async Task<SettingsPage> GetSettingsAsync(MainWindow window)

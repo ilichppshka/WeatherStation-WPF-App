@@ -15,7 +15,7 @@ internal sealed class ObservationChartQuery(IObservationStore store, TimeProvide
         foreach (var entry in entries.OrderBy(item => item.Observation.Data.ObservedAt))
         {
             var data = entry.Observation.Data;
-            if (GetValue(data.Measurements, metric) is { } value)
+            if (data.Measurements.GetValue(metric) is { } value)
             {
                 points.Add(new(data.ObservedAt, value));
             }
@@ -23,21 +23,6 @@ internal sealed class ObservationChartQuery(IObservationStore store, TimeProvide
 
         return new(filter.FromUtcTicks.GetValueOrDefault(), filter.UntilUtcTicks ?? DateTime.MaxValue.Ticks, zone, points);
     }
-
-    private static double? GetValue(WeatherMeasurements measurements, ObservationMetric metric) => metric switch
-    {
-        ObservationMetric.Temperature => measurements.Temperature,
-        ObservationMetric.Humidity => measurements.Humidity,
-        ObservationMetric.WindSpeed => measurements.WindSpeed,
-        _ => throw new ArgumentOutOfRangeException(nameof(metric)),
-    };
-}
-
-internal enum ObservationMetric
-{
-    Temperature,
-    Humidity,
-    WindSpeed,
 }
 
 internal sealed record ObservationChartData(

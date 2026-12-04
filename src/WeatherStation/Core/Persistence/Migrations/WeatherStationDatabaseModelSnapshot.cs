@@ -13,6 +13,8 @@ internal sealed class WeatherStationDatabaseModelSnapshot : ModelSnapshot
         const string observation = "WeatherStation.Core.Persistence.ObservationRow";
         const string tag = "WeatherStation.Core.Persistence.TagRow";
         const string observationTag = "WeatherStation.Core.Persistence.ObservationTagRow";
+        const string sensor = "WeatherStation.Core.Persistence.SensorRow";
+        const string alert = "WeatherStation.Core.Persistence.AlertRow";
 
         modelBuilder.Entity(city, entity =>
         {
@@ -66,6 +68,32 @@ internal sealed class WeatherStationDatabaseModelSnapshot : ModelSnapshot
         {
             entity.HasOne(observation, null).WithMany("TagLinks").HasForeignKey("ObservationId").OnDelete(DeleteBehavior.Cascade).IsRequired();
             entity.HasOne(tag, "Tag").WithMany().HasForeignKey("TagId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+        });
+        modelBuilder.Entity(sensor, entity =>
+        {
+            entity.Property<int>("CityId").HasColumnType("INTEGER");
+            entity.Property<int>("Metric").HasColumnType("INTEGER");
+            entity.Property<int?>("Direction").HasColumnType("INTEGER");
+            entity.Property<double?>("ThresholdValue").HasColumnType("REAL");
+            entity.HasKey("CityId", "Metric");
+            entity.ToTable("Sensors");
+            entity.HasOne(city, "City").WithMany().HasForeignKey("CityId").OnDelete(DeleteBehavior.Restrict).IsRequired();
+        });
+        modelBuilder.Entity(alert, entity =>
+        {
+            entity.Property<Guid>("ObservationId").HasColumnType("TEXT");
+            entity.Property<int>("Metric").HasColumnType("INTEGER");
+            entity.Property<int>("CityId").HasColumnType("INTEGER");
+            entity.Property<int>("Direction").HasColumnType("INTEGER");
+            entity.Property<double>("Measurement").HasColumnType("REAL");
+            entity.Property<double>("ThresholdValue").HasColumnType("REAL");
+            entity.Property<long>("TriggeredAtUtcTicks").HasColumnType("INTEGER");
+            entity.HasKey("ObservationId", "Metric");
+            entity.HasIndex("CityId");
+            entity.HasIndex("TriggeredAtUtcTicks");
+            entity.ToTable("Alerts");
+            entity.HasOne(observation, null).WithMany().HasForeignKey("ObservationId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+            entity.HasOne(city, "City").WithMany().HasForeignKey("CityId").OnDelete(DeleteBehavior.Restrict).IsRequired();
         });
     }
 }

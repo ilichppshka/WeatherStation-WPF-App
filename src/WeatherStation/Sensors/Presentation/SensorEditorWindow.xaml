@@ -1,0 +1,47 @@
+<ui:FluentWindow x:Class="WeatherStation.Sensors.Presentation.SensorEditorWindow"
+                 x:ClassModifier="internal"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                 xml:lang="ru-RU" Title="{Binding Title}"
+                 Width="440" SizeToContent="Height" ResizeMode="NoResize"
+                 ShowInTaskbar="False" WindowStartupLocation="CenterOwner" ExtendsContentIntoTitleBar="True"
+                 Closing="OnClosing">
+    <ui:FluentWindow.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibility" />
+    </ui:FluentWindow.Resources>
+    <DockPanel Background="{DynamicResource WeatherStationWindowBrush}">
+        <ui:TitleBar DockPanel.Dock="Top" Title="{Binding Title}" ShowMinimize="False" ShowMaximize="False" />
+        <StackPanel DockPanel.Dock="Bottom" Margin="20,6,20,16">
+            <TextBlock Text="{Binding Error}" Foreground="{DynamicResource WeatherStationErrorBrush}"
+                       TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+            <ui:Button Content="Настроить существующий датчик" Margin="0,8,0,0"
+                       Command="{Binding EditDuplicateCommand}"
+                       Visibility="{Binding HasDuplicate, Converter={StaticResource BooleanToVisibility}}" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+                <ui:Button Content="Отмена" Margin="0,0,8,0" IsCancel="True" IsEnabled="{Binding CanEdit}" />
+                <ui:Button Content="Сохранить" Appearance="Primary" IsDefault="True" Command="{Binding SaveCommand}" />
+            </StackPanel>
+        </StackPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="20,12" IsEnabled="{Binding CanEdit}" TextElement.Foreground="{DynamicResource WeatherStationTextBrush}">
+                <StackPanel IsEnabled="{Binding CanChoosePair}">
+                    <TextBlock Text="Город" />
+                    <ComboBox ItemsSource="{Binding Cities}" SelectedItem="{Binding SelectedCity}" DisplayMemberPath="DisplayName"
+                              TextSearch.TextPath="Name" AutomationProperties.Name="Город" Margin="0,4,0,12" />
+                    <TextBlock Text="Показатель" />
+                    <ComboBox ItemsSource="{Binding Metrics}" SelectedItem="{Binding Metric}" DisplayMemberPath="Label"
+                              AutomationProperties.Name="Показатель" Margin="0,4,0,12" />
+                </StackPanel>
+                <TextBlock Text="Порог" />
+                <ComboBox ItemsSource="{Binding Conditions}" SelectedItem="{Binding Condition}" DisplayMemberPath="Label"
+                          AutomationProperties.Name="Условие порога" Margin="0,4,0,0" />
+                <DockPanel Margin="0,8,0,0" Visibility="{Binding HasThreshold, Converter={StaticResource BooleanToVisibility}}">
+                    <TextBlock DockPanel.Dock="Right" Text="{Binding Unit}" Width="40" Margin="8,0,0,0" VerticalAlignment="Center" />
+                    <ui:TextBox Text="{Binding ThresholdText, UpdateSourceTrigger=PropertyChanged}"
+                                AutomationProperties.Name="Значение порога" />
+                </DockPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</ui:FluentWindow>

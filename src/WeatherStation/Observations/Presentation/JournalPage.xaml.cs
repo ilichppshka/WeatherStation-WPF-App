@@ -80,8 +80,7 @@ internal partial class JournalPage : Page
     {
         if (_viewModel.Selected is { } selected)
         {
-            _viewModel.Details = selected;
-            ((MainWindow)Window.GetWindow(this)).ShowObservationDetails();
+            ((MainWindow)Window.GetWindow(this)).ShowObservationDetails(selected);
         }
     }
 }

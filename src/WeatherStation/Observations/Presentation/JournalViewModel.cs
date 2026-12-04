@@ -170,6 +170,9 @@ internal sealed partial class JournalViewModel(IObservationStore store, ICityCat
         }
     }
 
+    internal async Task<JournalRow?> FindDetailsAsync(Guid id) =>
+        await store.FindAsync(id) is { } entry ? new JournalRow(entry) : null;
+
     public async Task DeleteAsync(Guid id)
     {
         try
