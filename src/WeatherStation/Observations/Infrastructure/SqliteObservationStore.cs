@@ -89,6 +89,9 @@ internal sealed class SqliteObservationStore(DatabaseFactory databases, TimeProv
     public Task UpdateAsync(Observation observation, CancellationToken cancellationToken = default) =>
         SaveAsync(observation, isNew: false, cancellationToken);
 
+    public Task<bool> ContainsAsync(Guid id, CancellationToken cancellationToken) =>
+        RunAsync(database => database.Observations.AnyAsync(row => row.Id == id, cancellationToken), cancellationToken);
+
     public Task<bool> TryRestoreAsync(JournalTransferEntry entry, CancellationToken cancellationToken) =>
         RunAsync(async database =>
         {

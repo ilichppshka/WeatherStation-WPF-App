@@ -16,17 +16,17 @@ internal static class JournalJson
     public static async Task<JArray> ReadAsync(Stream stream, CancellationToken cancellationToken)
     {
         using var buffer = new StreamReader(stream, Utf8, leaveOpen: true);
-        using var reader = new JsonTextReader(buffer) { DateParseHandling = DateParseHandling.None };
         try
         {
+            var json = await buffer.ReadToEndAsync(cancellationToken).ConfigureAwait(false);
+            // Json.NET accepts nonstandard syntax such as trailing commas and comments.
+            System.Text.Json.JsonDocument.Parse(json).Dispose();
+            using var text = new StringReader(json);
+            using var reader = new JsonTextReader(text) { DateParseHandling = DateParseHandling.None };
             var root = await JObject.LoadAsync(reader, new JsonLoadSettings
             {
                 DuplicatePropertyNameHandling = DuplicatePropertyNameHandling.Error,
             }, cancellationToken).ConfigureAwait(false);
-            if (await reader.ReadAsync(cancellationToken).ConfigureAwait(false))
-            {
-                throw new JournalFileException("После объекта журнала найдены лишние данные.");
-            }
 
             if (root["version"] is not JValue { Type: JTokenType.Integer } version ||
                 !string.Equals(version.ToString(CultureInfo.InvariantCulture), Version.ToString(CultureInfo.InvariantCulture), StringComparison.Ordinal))
@@ -37,13 +37,13 @@ internal static class JournalJson
             return root["observations"] as JArray
                 ?? throw new JournalFileException("В файле отсутствует массив наблюдений.");
         }
-        catch (Exception exception) when (exception is JsonException or DecoderFallbackException)
+        catch (Exception exception) when (exception is JsonException or System.Text.Json.JsonException or DecoderFallbackException)
         {
             throw new JournalFileException($"Не удалось прочитать JSON журнала. {exception.Message}", exception);
         }
     }
 
-    public static JournalTransferEntry ReadEntry(JToken token)
+    public static Guid ReadId(JToken token)
     {
         var entry = RequireObject(token, "Запись наблюдения");
         if (!Guid.TryParseExact(ReadText(entry, "id"), "D", out var id) || id == Guid.Empty)
@@ -51,6 +51,14 @@ internal static class JournalJson
             throw new JournalFileException("Укажите идентификатор наблюдения в формате GUID.");
         }
 
+        return id;
+    }
+
+    public static JournalTransferEntry ReadEntry(JToken token) => ReadEntry(token, ReadId(token));
+
+    public static JournalTransferEntry ReadEntry(JToken token, Guid id)
+    {
+        var entry = RequireObject(token, "Запись наблюдения");
         var city = RequireObject(entry["city"], "Город");
         var name = ReadText(city, "name").Trim();
         var region = ReadText(city, "region").Trim();

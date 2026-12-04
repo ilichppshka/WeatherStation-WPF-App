@@ -1,5 +1,6 @@
 using System.IO;
 using System.Text;
+using System.Text.Json.Nodes;
 using Microsoft.EntityFrameworkCore;
 using WeatherStation.Cities.Infrastructure;
 using WeatherStation.Core.Persistence;
@@ -129,6 +130,35 @@ public sealed class JournalExchangeTests : IDisposable
     }
 
     [Fact]
+    public async Task ImportCountsExistingIdsAsDuplicatesBeforeValidatingOtherFields()
+    {
+        var token = TestContext.Current.CancellationToken;
+        using var factory = new DatabaseFactory(InDirectory("weatherstation.db"));
+        var store = new SqliteObservationStore(factory, TimeProvider.System);
+        var existing = Sample();
+        await store.TryRestoreAsync(existing with { Note = "Моя правка" }, token);
+        var first = Sample();
+        var invalid = Sample();
+        var path = await WriteFileAsync([existing, first, first, invalid], token);
+        var json = Assert.IsType<JsonObject>(JsonNode.Parse(await File.ReadAllTextAsync(path, token)));
+        var rows = Assert.IsType<JsonArray>(json["observations"]);
+        foreach (var index in new[] { 0, 2, 3 })
+        {
+            Assert.IsType<JsonObject>(rows[index])["source"] = "unknown";
+        }
+
+        await File.WriteAllTextAsync(path, json.ToJsonString(), token);
+
+        var report = await new JournalExchange(store).ImportAsync(path, new ProgressRecorder(), token);
+
+        Assert.Equal(1, report.Added);
+        Assert.Equal(2, report.Duplicates);
+        Assert.Equal("Запись 4: Неизвестный источник наблюдения.", Assert.Single(report.Errors));
+        Assert.Equal("Моя правка", (await store.FindAsync(existing.Id, token))?.Observation.Data.Note);
+        Assert.Null(await store.FindAsync(invalid.Id, token));
+    }
+
+    [Fact]
     public async Task ImportReusesCityAndTagsAndRollsBackAllDataForAFailedRow()
     {
         var token = TestContext.Current.CancellationToken;
@@ -201,15 +231,18 @@ public sealed class JournalExchangeTests : IDisposable
         Assert.Equal(1, report.Duplicates);
     }
 
-    [Fact]
-    public async Task TruncatedFileDoesNotImportAnEarlierCompleteEntry()
+    [Theory]
+    [InlineData("")]
+    [InlineData(",]}")]
+    [InlineData("/* comment */]}")]
+    public async Task MalformedFileDoesNotImportAnEarlierCompleteEntry(string arrayEnding)
     {
         var token = TestContext.Current.CancellationToken;
         using var factory = new DatabaseFactory(InDirectory("weatherstation.db"));
         var store = new SqliteObservationStore(factory, TimeProvider.System);
         var path = await WriteFileAsync([Sample()], token);
         var json = await File.ReadAllTextAsync(path, token);
-        await File.WriteAllTextAsync(path, json[..json.LastIndexOf(']')], token);
+        await File.WriteAllTextAsync(path, json[..json.LastIndexOf(']')] + arrayEnding, token);
         await Assert.ThrowsAsync<JournalFileException>(() => new JournalExchange(store).ImportAsync(path, new ProgressRecorder(), token));
         Assert.Empty(await store.ReadAllAsync(token));
     }

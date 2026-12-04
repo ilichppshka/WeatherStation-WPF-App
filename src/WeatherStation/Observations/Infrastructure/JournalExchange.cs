@@ -21,13 +21,16 @@ internal sealed class JournalExchange(IJournalTransferStore store) : IJournalExc
                 cancellationToken.ThrowIfCancellationRequested();
                 try
                 {
-                    if (await store.TryRestoreAsync(JournalJson.ReadEntry(rows[index]), cancellationToken).ConfigureAwait(false))
+                    var row = rows[index];
+                    var id = JournalJson.ReadId(row);
+                    if (await store.ContainsAsync(id, cancellationToken).ConfigureAwait(false)
+                        || !await store.TryRestoreAsync(JournalJson.ReadEntry(row, id), cancellationToken).ConfigureAwait(false))
                     {
-                        added++;
+                        duplicates++;
                     }
                     else
                     {
-                        duplicates++;
+                        added++;
                     }
                 }
                 catch (Exception exception) when (exception is JournalFileException or ObservationException)
