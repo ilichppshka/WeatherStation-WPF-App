@@ -39,8 +39,13 @@ internal sealed class ObservationJournal(IObservationStore store)
             throw new ObservationException("Выберите город из справочника.");
         }
 
-        var (temperature, humidity, windSpeed) = draft.Measurements;
-        if (!draft.Measurements.HasValue)
+        ValidateMeasurements(draft.Measurements);
+    }
+
+    internal static void ValidateMeasurements(WeatherMeasurements measurements)
+    {
+        var (temperature, humidity, windSpeed) = measurements;
+        if (!measurements.HasValue)
         {
             throw new ObservationException("Укажите хотя бы один погодный показатель.");
         }

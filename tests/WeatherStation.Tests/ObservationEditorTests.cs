@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Time.Testing;
 using WeatherStation.Cities.Application;
 using WeatherStation.Cities.Domain;
 using WeatherStation.Observations.Application;
@@ -72,6 +73,35 @@ public sealed class ObservationEditorTests
         Assert.Equal("Утро", updated.Data.Note);
         Assert.Equal(5, updated.Data.Measurements.Temperature);
         Assert.Equal(["Мороз"], updated.Data.Tags);
+    }
+
+    [Theory]
+    [InlineData("11:30:00", false)]
+    [InlineData("11:30", false)]
+    [InlineData("11:45", true)]
+    public async Task EditingAManualObservationChangesItsTimestampOnlyWhenTimeChanges(string timeText, bool timeChanged)
+    {
+        var store = new TestObservationStore();
+        var journal = new ObservationJournal(store);
+        var observedAt = new DateTimeOffset(2026, 12, 4, 18, 30, 0, TimeSpan.FromHours(10)).AddMilliseconds(500);
+        await journal.AddManualAsync(new(3, observedAt, new(5, null, null), "", []), TestContext.Current.CancellationToken);
+        var observation = Assert.IsType<Observation>(store.Observation);
+        var row = new JournalRow(new JournalEntry(observation, "Казань", "Татарстан"));
+        var clock = new FakeTimeProvider();
+        clock.SetLocalTimeZone(TimeZoneInfo.CreateCustomTimeZone("Test +03:00", TimeSpan.FromHours(3), "UTC+03", "UTC+03"));
+        var editor = new ObservationEditorViewModel(journal, new TestCatalog(), clock, row);
+        await editor.InitializeAsync();
+        Assert.Equal("11:30:00", editor.TimeText);
+        editor.Note = "Моя правка";
+        editor.TimeText = timeText;
+
+        await editor.SaveCommand.ExecuteAsync(null);
+
+        Assert.True(editor.Saved);
+        var updated = Assert.IsType<Observation>(store.Observation);
+        var expected = timeChanged ? new DateTimeOffset(2026, 12, 4, 11, 45, 0, TimeSpan.FromHours(3)) : observedAt;
+        Assert.True(expected.EqualsExact(updated.Data.ObservedAt));
+        Assert.Equal("Моя правка", updated.Data.Note);
     }
 
     private sealed class TestCatalog : ICityCatalog

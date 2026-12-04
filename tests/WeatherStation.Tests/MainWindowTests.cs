@@ -25,6 +25,7 @@ using WeatherStation.Sensors.Domain;
 using WeatherStation.Sensors.Presentation;
 using WeatherStation.Settings.Application;
 using WeatherStation.Settings.Presentation;
+using WeatherStation.Shared.Presentation;
 using WeatherStation.Shell;
 using WeatherStation.Weather.Application;
 using WeatherStation.Weather.Presentation;
@@ -34,7 +35,7 @@ using NavigationViewItem = Wpf.Ui.Controls.NavigationViewItem;
 
 namespace WeatherStation.Tests;
 
-public class MainWindowTests
+public partial class MainWindowTests
 {
     [WpfFact]
     public async Task WindowRestoresSavedThemeAndKeepsItWhenSavingFails()
@@ -47,7 +48,12 @@ public class MainWindowTests
 
         try
         {
-            using var firstHost = Program.CreateHost([], path, services => services.AddSingleton<IWeatherClient, TestWeatherClient>());
+            var fileDialogs = new TestJournalFileDialogs();
+            using var firstHost = Program.CreateHost([], path, services =>
+            {
+                services.AddSingleton<IWeatherClient, TestWeatherClient>();
+                services.AddSingleton<IJournalFileDialogs>(fileDialogs);
+            });
             var firstWindow = await Program.ShowMainWindowAsync(app, firstHost.Services);
             await CheckCitySelectionAsync(firstWindow);
             await CheckSensorNavigationAsync(firstWindow, firstHost.Services.GetRequiredService<ISensorStore>());
@@ -68,9 +74,11 @@ public class MainWindowTests
             var darkJournal = await GetPageAsync<JournalPage>(firstWindow);
             await darkJournal.Loading;
             Assert.NotEqual(lightChart, await CheckChartAsync(darkJournal, 2, "°C"));
+            await CheckJournalExchangeAsync(firstWindow, firstHost.Services, fileDialogs, directory.FullName);
             settings = await GetSettingsAsync(firstWindow);
             await ChooseAutoRefreshAsync(settings, true);
             Assert.True(GetAutoRefreshOption(settings).IsChecked);
+            Assert.Equal(directory.FullName, Assert.IsType<SettingsViewModel>(settings.DataContext).ExportFolderDisplay);
             await CheckAboutWindowAsync(firstWindow, settings, dark);
             firstWindow.Close();
 
@@ -106,9 +114,7 @@ public class MainWindowTests
         finally
         {
             app.Shutdown();
-            File.Delete(path);
-            File.Delete(Path.Combine(directory.FullName, "weatherstation.db"));
-            directory.Delete();
+            directory.Delete(recursive: true);
         }
     }
 

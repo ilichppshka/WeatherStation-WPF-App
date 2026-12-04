@@ -15,6 +15,7 @@ internal sealed partial class ObservationEditorViewModel : ObservableObject
     private readonly ObservationJournal _journal;
     private readonly ICityCatalog _catalog;
     private readonly TimeProvider _clock;
+    private readonly DateTime _initialLocalTime;
 
     public ObservationEditorViewModel(ObservationJournal journal, ICityCatalog catalog, TimeProvider clock, JournalRow? entry)
     {
@@ -24,6 +25,7 @@ internal sealed partial class ObservationEditorViewModel : ObservableObject
         Entry = entry;
         var data = entry?.Observation.Data;
         var dateTime = data is null ? clock.GetLocalNow() : TimeZoneInfo.ConvertTime(data.ObservedAt, clock.LocalTimeZone);
+        _initialLocalTime = new(dateTime.Year, dateTime.Month, dateTime.Day, dateTime.Hour, dateTime.Minute, dateTime.Second);
         DateText = dateTime.ToString("dd.MM.yyyy", JournalRow.Culture);
         TimeText = dateTime.ToString("HH:mm:ss", JournalRow.Culture);
         if (data is not null)
@@ -181,6 +183,11 @@ internal sealed partial class ObservationEditorViewModel : ObservableObject
         }
 
         var local = date.ToDateTime(time);
+        if (local == _initialLocalTime && Entry?.Observation.Data.ObservedAt is { } original)
+        {
+            return original;
+        }
+
         var zone = _clock.LocalTimeZone;
         if (zone.IsInvalidTime(local))
         {

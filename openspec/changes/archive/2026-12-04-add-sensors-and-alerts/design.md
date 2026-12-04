@@ -2,7 +2,7 @@
 
 ## Context
 
-`ObservationJournal` направляет добавление ручного замера и сохранение погоды в один вызов `IObservationStore.InsertAsync`. У `SqliteObservationStore` уже есть транзакция сохранения наблюдения и тегов. Страница `ObservationDetailsPage` получает запись из состояния журнала, где она сейчас берётся из выделенной строки. [Предложение](proposal.md) · [Архитектура](../../../docs/architecture.md)
+`ObservationJournal` направляет добавление ручного замера и сохранение погоды в один вызов `IObservationStore.InsertAsync`. У `SqliteObservationStore` уже есть транзакция сохранения наблюдения и тегов. Страница `ObservationDetailsPage` получает запись из состояния журнала, где она сейчас берётся из выделенной строки. [Предложение](proposal.md) · [Архитектура](../../../../docs/architecture.md)
 
 ## Goals / Non-Goals
 

@@ -13,7 +13,7 @@ internal sealed class JsonSettingsStore(string path) : ISettingsStore
             var json = await File.ReadAllTextAsync(path).ConfigureAwait(false);
             var settings = JsonSerializer.Deserialize<SettingsFile>(json);
             var theme = settings?.Theme == nameof(AppTheme.Dark) ? AppTheme.Dark : AppTheme.Light;
-            return new AppSettings(theme, settings?.AutoRefreshWeather == true);
+            return new AppSettings(theme, settings?.AutoRefreshWeather == true, settings?.ExportFolder);
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or JsonException)
         {
@@ -29,7 +29,7 @@ internal sealed class JsonSettingsStore(string path) : ISettingsStore
 
         try
         {
-            var json = JsonSerializer.Serialize(new SettingsFile(settings.Theme.ToString(), settings.AutoRefreshWeather));
+            var json = JsonSerializer.Serialize(new SettingsFile(settings.Theme.ToString(), settings.AutoRefreshWeather, settings.ExportFolder));
             await File.WriteAllTextAsync(temporaryPath, json).ConfigureAwait(false);
             File.Move(temporaryPath, path, overwrite: true);
         }
@@ -52,5 +52,5 @@ internal sealed class JsonSettingsStore(string path) : ISettingsStore
         }
     }
 
-    private sealed record SettingsFile(string? Theme, bool AutoRefreshWeather = false);
+    private sealed record SettingsFile(string? Theme, bool AutoRefreshWeather = false, string? ExportFolder = null);
 }
