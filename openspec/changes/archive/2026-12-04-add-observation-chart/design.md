@@ -2,7 +2,7 @@
 
 ## Context
 
-`JournalPage` показывает записи из `JournalViewModel` и сейчас размещает выбор города в блоке «Поиск и фильтры». `IObservationStore.ListAsync` принимает `ObservationFilter`, а SQLite уже индексирует наблюдения по `CityId` и `ObservedAtUtcTicks`. Светлая и тёмная темы применяются через общие ресурсы WPF. [Предложение](proposal.md) · [Архитектура](../../../docs/architecture.md)
+`JournalPage` показывает записи из `JournalViewModel` и сейчас размещает выбор города в блоке «Поиск и фильтры». `IObservationStore.ListAsync` принимает `ObservationFilter`, а SQLite уже индексирует наблюдения по `CityId` и `ObservedAtUtcTicks`. Светлая и тёмная темы применяются через общие ресурсы WPF. [Предложение](proposal.md) · [Архитектура](../../../../docs/architecture.md)
 
 ## Goals / Non-Goals
 
