@@ -1,0 +1,491 @@
+{
+  "version": 1,
+  "observations": [
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000001",
+      "city": {"name":"Казань","region":"Республика Татарстан","latitude":55.7961,"longitude":49.1064},
+      "observedAt": "2026-12-04T08:10:00+03:00",
+      "source": "manual",
+      "measurements": {"temperature":-5.8,"humidity":68,"windSpeed":1.1},
+      "note": "Замер перед началом дня",
+      "tags": ["Утро","Мороз"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000002",
+      "city": {"name":"Казань","region":"Республика Татарстан","latitude":55.7961,"longitude":49.1064},
+      "observedAt": "2026-12-04T18:40:00+03:00",
+      "source": "open-meteo",
+      "measurements": {"temperature":-1.7,"humidity":75,"windSpeed":2.2},
+      "note": "Снимок текущей погоды вечером",
+      "tags": ["Вечер","Мороз"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000003",
+      "city": {"name":"Казань","region":"Республика Татарстан","latitude":55.7961,"longitude":49.1064},
+      "observedAt": "2026-12-03T08:25:00+03:00",
+      "source": "manual",
+      "measurements": {"temperature":-3.2,"humidity":82,"windSpeed":3.3},
+      "note": "",
+      "tags": ["Утро","Мороз"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000004",
+      "city": {"name":"Казань","region":"Республика Татарстан","latitude":55.7961,"longitude":49.1064},
+      "observedAt": "2026-12-01T13:10:00+03:00",
+      "source": "open-meteo",
+      "measurements": {"temperature":0.6,"humidity":89,"windSpeed":null},
+      "note": "",
+      "tags": ["День"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000005",
+      "city": {"name":"Казань","region":"Республика Татарстан","latitude":55.7961,"longitude":49.1064},
+      "observedAt": "2026-11-30T19:30:00+03:00",
+      "source": "manual",
+      "measurements": {"temperature":-4.1,"humidity":70,"windSpeed":0},
+      "note": "Штиль",
+      "tags": ["Вечер","Мороз","Штиль"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000006",
+      "city": {"name":"Казань","region":"Республика Татарстан","latitude":55.7961,"longitude":49.1064},
+      "observedAt": "2026-11-29T08:55:00+03:00",
+      "source": "open-meteo",
+      "measurements": {"temperature":-1.3,"humidity":null,"windSpeed":2.5},
+      "note": "",
+      "tags": ["Утро","Мороз"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000007",
+      "city": {"name":"Казань","region":"Республика Татарстан","latitude":55.7961,"longitude":49.1064},
+      "observedAt": "2026-11-26T08:15:00+03:00",
+      "source": "manual",
+      "measurements": {"temperature":1.4,"humidity":84,"windSpeed":3.6},
+      "note": "",
+      "tags": ["Утро"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000008",
+      "city": {"name":"Казань","region":"Республика Татарстан","latitude":55.7961,"longitude":49.1064},
+      "observedAt": "2026-11-23T17:40:00+03:00",
+      "source": "open-meteo",
+      "measurements": {"temperature":-2.8,"humidity":91,"windSpeed":4.7},
+      "note": "",
+      "tags": ["Вечер","Мороз"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000009",
+      "city": {"name":"Казань","region":"Республика Татарстан","latitude":55.7961,"longitude":49.1064},
+      "observedAt": "2026-11-19T12:05:00+03:00",
+      "source": "manual",
+      "measurements": {"temperature":3.8,"humidity":72,"windSpeed":null},
+      "note": "Дневной замер",
+      "tags": ["День"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000010",
+      "city": {"name":"Казань","region":"Республика Татарстан","latitude":55.7961,"longitude":49.1064},
+      "observedAt": "2026-11-16T08:30:00+03:00",
+      "source": "open-meteo",
+      "measurements": {"temperature":2.1,"humidity":79,"windSpeed":2.8},
+      "note": "",
+      "tags": ["Утро"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000011",
+      "city": {"name":"Казань","region":"Республика Татарстан","latitude":55.7961,"longitude":49.1064},
+      "observedAt": "2026-11-11T18:45:00+03:00",
+      "source": "manual",
+      "measurements": {"temperature":5.6,"humidity":86,"windSpeed":3.9},
+      "note": "",
+      "tags": ["Вечер"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000012",
+      "city": {"name":"Казань","region":"Республика Татарстан","latitude":55.7961,"longitude":49.1064},
+      "observedAt": "2026-11-07T09:20:00+03:00",
+      "source": "open-meteo",
+      "measurements": {"temperature":4.2,"humidity":93,"windSpeed":5},
+      "note": "",
+      "tags": ["Утро"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000013",
+      "city": {"name":"Казань","region":"Республика Татарстан","latitude":55.7961,"longitude":49.1064},
+      "observedAt": "2026-11-01T08:25:00+03:00",
+      "source": "manual",
+      "measurements": {"temperature":6.7,"humidity":null,"windSpeed":2},
+      "note": "",
+      "tags": ["Утро"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000014",
+      "city": {"name":"Казань","region":"Республика Татарстан","latitude":55.7961,"longitude":49.1064},
+      "observedAt": "2026-10-25T17:30:00+03:00",
+      "source": "open-meteo",
+      "measurements": {"temperature":7.3,"humidity":81,"windSpeed":null},
+      "note": "Снимок текущей погоды",
+      "tags": ["Вечер"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000015",
+      "city": {"name":"Казань","region":"Республика Татарстан","latitude":55.7961,"longitude":49.1064},
+      "observedAt": "2026-10-17T13:05:00+03:00",
+      "source": "manual",
+      "measurements": {"temperature":9.1,"humidity":88,"windSpeed":4.2},
+      "note": "",
+      "tags": ["День"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000016",
+      "city": {"name":"Казань","region":"Республика Татарстан","latitude":55.7961,"longitude":49.1064},
+      "observedAt": "2026-10-06T08:45:00+03:00",
+      "source": "open-meteo",
+      "measurements": {"temperature":8.4,"humidity":69,"windSpeed":1.2},
+      "note": "",
+      "tags": ["Утро"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000017",
+      "city": {"name":"Казань","region":"Республика Татарстан","latitude":55.7961,"longitude":49.1064},
+      "observedAt": "2026-09-22T17:30:00+03:00",
+      "source": "manual",
+      "measurements": {"temperature":11.3,"humidity":76,"windSpeed":2.3},
+      "note": "",
+      "tags": ["Вечер"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000018",
+      "city": {"name":"Казань","region":"Республика Татарстан","latitude":55.7961,"longitude":49.1064},
+      "observedAt": "2026-09-09T08:15:00+03:00",
+      "source": "open-meteo",
+      "measurements": {"temperature":13.8,"humidity":83,"windSpeed":3.4},
+      "note": "",
+      "tags": ["Утро"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000019",
+      "city": {"name":"Москва","region":"Москва","latitude":55.7558,"longitude":37.6176},
+      "observedAt": "2026-12-04T08:10:00+03:00",
+      "source": "manual",
+      "measurements": {"temperature":-4.6,"humidity":71,"windSpeed":1.8},
+      "note": "Замер перед началом дня",
+      "tags": ["Утро","Мороз"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000020",
+      "city": {"name":"Москва","region":"Москва","latitude":55.7558,"longitude":37.6176},
+      "observedAt": "2026-12-04T18:40:00+03:00",
+      "source": "open-meteo",
+      "measurements": {"temperature":-0.1,"humidity":78,"windSpeed":2.9},
+      "note": "Снимок текущей погоды вечером",
+      "tags": ["Вечер","Мороз"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000021",
+      "city": {"name":"Москва","region":"Москва","latitude":55.7558,"longitude":37.6176},
+      "observedAt": "2026-12-03T08:25:00+03:00",
+      "source": "manual",
+      "measurements": {"temperature":-1.2,"humidity":85,"windSpeed":null},
+      "note": "",
+      "tags": ["Утро","Мороз"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000022",
+      "city": {"name":"Москва","region":"Москва","latitude":55.7558,"longitude":37.6176},
+      "observedAt": "2026-12-01T13:10:00+03:00",
+      "source": "open-meteo",
+      "measurements": {"temperature":1.8,"humidity":92,"windSpeed":5.1},
+      "note": "",
+      "tags": ["День"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000023",
+      "city": {"name":"Москва","region":"Москва","latitude":55.7558,"longitude":37.6176},
+      "observedAt": "2026-11-30T19:30:00+03:00",
+      "source": "manual",
+      "measurements": {"temperature":-2.5,"humidity":null,"windSpeed":0},
+      "note": "Штиль",
+      "tags": ["Вечер","Мороз","Штиль"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000024",
+      "city": {"name":"Москва","region":"Москва","latitude":55.7558,"longitude":37.6176},
+      "observedAt": "2026-11-29T08:55:00+03:00",
+      "source": "open-meteo",
+      "measurements": {"temperature":0.7,"humidity":80,"windSpeed":3.2},
+      "note": "",
+      "tags": ["Утро"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000025",
+      "city": {"name":"Москва","region":"Москва","latitude":55.7558,"longitude":37.6176},
+      "observedAt": "2026-11-26T08:15:00+03:00",
+      "source": "manual",
+      "measurements": {"temperature":2.6,"humidity":87,"windSpeed":4.3},
+      "note": "",
+      "tags": ["Утро"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000026",
+      "city": {"name":"Москва","region":"Москва","latitude":55.7558,"longitude":37.6176},
+      "observedAt": "2026-11-23T17:40:00+03:00",
+      "source": "open-meteo",
+      "measurements": {"temperature":-1.2,"humidity":68,"windSpeed":null},
+      "note": "",
+      "tags": ["Вечер","Мороз"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000027",
+      "city": {"name":"Москва","region":"Москва","latitude":55.7558,"longitude":37.6176},
+      "observedAt": "2026-11-19T12:05:00+03:00",
+      "source": "manual",
+      "measurements": {"temperature":5.8,"humidity":75,"windSpeed":2.4},
+      "note": "Дневной замер",
+      "tags": ["День"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000028",
+      "city": {"name":"Москва","region":"Москва","latitude":55.7558,"longitude":37.6176},
+      "observedAt": "2026-11-16T08:30:00+03:00",
+      "source": "open-meteo",
+      "measurements": {"temperature":3.3,"humidity":82,"windSpeed":3.5},
+      "note": "",
+      "tags": ["Утро"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000029",
+      "city": {"name":"Москва","region":"Москва","latitude":55.7558,"longitude":37.6176},
+      "observedAt": "2026-11-11T18:45:00+03:00",
+      "source": "manual",
+      "measurements": {"temperature":7.2,"humidity":89,"windSpeed":4.6},
+      "note": "",
+      "tags": ["Вечер"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000030",
+      "city": {"name":"Москва","region":"Москва","latitude":55.7558,"longitude":37.6176},
+      "observedAt": "2026-11-07T09:20:00+03:00",
+      "source": "open-meteo",
+      "measurements": {"temperature":6.2,"humidity":null,"windSpeed":1.6},
+      "note": "",
+      "tags": ["Утро"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000031",
+      "city": {"name":"Москва","region":"Москва","latitude":55.7558,"longitude":37.6176},
+      "observedAt": "2026-11-01T08:25:00+03:00",
+      "source": "manual",
+      "measurements": {"temperature":7.9,"humidity":77,"windSpeed":null},
+      "note": "",
+      "tags": ["Утро"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000032",
+      "city": {"name":"Москва","region":"Москва","latitude":55.7558,"longitude":37.6176},
+      "observedAt": "2026-10-25T17:30:00+03:00",
+      "source": "open-meteo",
+      "measurements": {"temperature":8.9,"humidity":84,"windSpeed":3.8},
+      "note": "Снимок текущей погоды",
+      "tags": ["Вечер"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000033",
+      "city": {"name":"Москва","region":"Москва","latitude":55.7558,"longitude":37.6176},
+      "observedAt": "2026-10-17T13:05:00+03:00",
+      "source": "manual",
+      "measurements": {"temperature":11.1,"humidity":91,"windSpeed":4.9},
+      "note": "",
+      "tags": ["День"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000034",
+      "city": {"name":"Москва","region":"Москва","latitude":55.7558,"longitude":37.6176},
+      "observedAt": "2026-10-06T08:45:00+03:00",
+      "source": "open-meteo",
+      "measurements": {"temperature":9.6,"humidity":72,"windSpeed":1.9},
+      "note": "",
+      "tags": ["Утро"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000035",
+      "city": {"name":"Москва","region":"Москва","latitude":55.7558,"longitude":37.6176},
+      "observedAt": "2026-09-22T17:30:00+03:00",
+      "source": "manual",
+      "measurements": {"temperature":12.9,"humidity":79,"windSpeed":3},
+      "note": "",
+      "tags": ["Вечер"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000036",
+      "city": {"name":"Москва","region":"Москва","latitude":55.7558,"longitude":37.6176},
+      "observedAt": "2026-09-09T08:15:00+03:00",
+      "source": "open-meteo",
+      "measurements": {"temperature":15.8,"humidity":86,"windSpeed":null},
+      "note": "",
+      "tags": ["Утро"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000037",
+      "city": {"name":"Великий Новгород","region":"Новгородская область","latitude":58.52131,"longitude":31.27104},
+      "observedAt": "2026-12-04T08:10:00+03:00",
+      "source": "manual",
+      "measurements": {"temperature":-4.1,"humidity":74,"windSpeed":2.5},
+      "note": "Замер перед началом дня",
+      "tags": ["Утро","Мороз"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000038",
+      "city": {"name":"Великий Новгород","region":"Новгородская область","latitude":58.52131,"longitude":31.27104},
+      "observedAt": "2026-12-04T18:40:00+03:00",
+      "source": "open-meteo",
+      "measurements": {"temperature":0.4,"humidity":81,"windSpeed":null},
+      "note": "Снимок текущей погоды вечером",
+      "tags": ["Вечер"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000039",
+      "city": {"name":"Великий Новгород","region":"Новгородская область","latitude":58.52131,"longitude":31.27104},
+      "observedAt": "2026-12-03T08:25:00+03:00",
+      "source": "manual",
+      "measurements": {"temperature":-0.7,"humidity":88,"windSpeed":4.7},
+      "note": "",
+      "tags": ["Утро","Мороз"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000040",
+      "city": {"name":"Великий Новгород","region":"Новгородская область","latitude":58.52131,"longitude":31.27104},
+      "observedAt": "2026-12-01T13:10:00+03:00",
+      "source": "open-meteo",
+      "measurements": {"temperature":2.3,"humidity":null,"windSpeed":1.7},
+      "note": "",
+      "tags": ["День"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000041",
+      "city": {"name":"Великий Новгород","region":"Новгородская область","latitude":58.52131,"longitude":31.27104},
+      "observedAt": "2026-11-30T19:30:00+03:00",
+      "source": "manual",
+      "measurements": {"temperature":-2,"humidity":76,"windSpeed":0},
+      "note": "Штиль",
+      "tags": ["Вечер","Мороз","Штиль"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000042",
+      "city": {"name":"Великий Новгород","region":"Новгородская область","latitude":58.52131,"longitude":31.27104},
+      "observedAt": "2026-11-29T08:55:00+03:00",
+      "source": "open-meteo",
+      "measurements": {"temperature":1.2,"humidity":83,"windSpeed":3.9},
+      "note": "",
+      "tags": ["Утро"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000043",
+      "city": {"name":"Великий Новгород","region":"Новгородская область","latitude":58.52131,"longitude":31.27104},
+      "observedAt": "2026-11-26T08:15:00+03:00",
+      "source": "manual",
+      "measurements": {"temperature":3.1,"humidity":90,"windSpeed":null},
+      "note": "",
+      "tags": ["Утро"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000044",
+      "city": {"name":"Великий Новгород","region":"Новгородская область","latitude":58.52131,"longitude":31.27104},
+      "observedAt": "2026-11-23T17:40:00+03:00",
+      "source": "open-meteo",
+      "measurements": {"temperature":-0.7,"humidity":71,"windSpeed":2},
+      "note": "",
+      "tags": ["Вечер","Мороз"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000045",
+      "city": {"name":"Великий Новгород","region":"Новгородская область","latitude":58.52131,"longitude":31.27104},
+      "observedAt": "2026-11-19T12:05:00+03:00",
+      "source": "manual",
+      "measurements": {"temperature":6.3,"humidity":78,"windSpeed":3.1},
+      "note": "Дневной замер",
+      "tags": ["День"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000046",
+      "city": {"name":"Великий Новгород","region":"Новгородская область","latitude":58.52131,"longitude":31.27104},
+      "observedAt": "2026-11-16T08:30:00+03:00",
+      "source": "open-meteo",
+      "measurements": {"temperature":3.8,"humidity":85,"windSpeed":4.2},
+      "note": "",
+      "tags": ["Утро"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000047",
+      "city": {"name":"Великий Новгород","region":"Новгородская область","latitude":58.52131,"longitude":31.27104},
+      "observedAt": "2026-11-11T18:45:00+03:00",
+      "source": "manual",
+      "measurements": {"temperature":7.7,"humidity":null,"windSpeed":1.2},
+      "note": "",
+      "tags": ["Вечер"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000048",
+      "city": {"name":"Великий Новгород","region":"Новгородская область","latitude":58.52131,"longitude":31.27104},
+      "observedAt": "2026-11-07T09:20:00+03:00",
+      "source": "open-meteo",
+      "measurements": {"temperature":6.7,"humidity":73,"windSpeed":null},
+      "note": "",
+      "tags": ["Утро"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000049",
+      "city": {"name":"Великий Новгород","region":"Новгородская область","latitude":58.52131,"longitude":31.27104},
+      "observedAt": "2026-11-01T08:25:00+03:00",
+      "source": "manual",
+      "measurements": {"temperature":8.4,"humidity":80,"windSpeed":3.4},
+      "note": "",
+      "tags": ["Утро"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000050",
+      "city": {"name":"Великий Новгород","region":"Новгородская область","latitude":58.52131,"longitude":31.27104},
+      "observedAt": "2026-10-25T17:30:00+03:00",
+      "source": "open-meteo",
+      "measurements": {"temperature":9.4,"humidity":87,"windSpeed":4.5},
+      "note": "Снимок текущей погоды",
+      "tags": ["Вечер"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000051",
+      "city": {"name":"Великий Новгород","region":"Новгородская область","latitude":58.52131,"longitude":31.27104},
+      "observedAt": "2026-10-17T13:05:00+03:00",
+      "source": "manual",
+      "measurements": {"temperature":11.6,"humidity":68,"windSpeed":1.5},
+      "note": "",
+      "tags": ["День"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000052",
+      "city": {"name":"Великий Новгород","region":"Новгородская область","latitude":58.52131,"longitude":31.27104},
+      "observedAt": "2026-10-06T08:45:00+03:00",
+      "source": "open-meteo",
+      "measurements": {"temperature":10.1,"humidity":75,"windSpeed":2.6},
+      "note": "",
+      "tags": ["Утро"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000053",
+      "city": {"name":"Великий Новгород","region":"Новгородская область","latitude":58.52131,"longitude":31.27104},
+      "observedAt": "2026-09-22T17:30:00+03:00",
+      "source": "manual",
+      "measurements": {"temperature":13.4,"humidity":82,"windSpeed":null},
+      "note": "",
+      "tags": ["Вечер"]
+    },
+    {
+      "id": "ea923861-b511-43d2-a7fc-000000000054",
+      "city": {"name":"Великий Новгород","region":"Новгородская область","latitude":58.52131,"longitude":31.27104},
+      "observedAt": "2026-09-09T08:15:00+03:00",
+      "source": "open-meteo",
+      "measurements": {"temperature":16.3,"humidity":null,"windSpeed":4.8},
+      "note": "",
+      "tags": ["Утро"]
+    }
+  ]
+}
