@@ -12,7 +12,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $culture = [Globalization.CultureInfo]::InvariantCulture
 $showDay = [DateTime]::ParseExact($ShowDate, 'yyyy-MM-dd', $culture)
-$sourcePath = Join-Path $PSScriptRoot 'observations.json'
+$sourcePath = Join-Path $PSScriptRoot 'observations-2026-12-05.json'
 $journal = Get-Content -Raw -Encoding utf8 -LiteralPath $sourcePath | ConvertFrom-Json -AsHashtable -DateKind String
 
 $observedTimes = foreach ($observation in $journal.observations) {

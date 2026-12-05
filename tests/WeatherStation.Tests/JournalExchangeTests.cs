@@ -130,8 +130,11 @@ public sealed class JournalExchangeTests : IDisposable
         Assert.Equal("Моя правка", (await restored.FindAsync(manual.Id, token))?.Observation.Data.Note);
     }
 
-    [Fact]
-    public async Task ShippedDemoFileSupportsImportFilteringAndAllChartPeriods()
+    [Theory]
+    [InlineData("observations-2026-12-05.json", 5)]
+    [InlineData("observations-2026-12-08.json", 8)]
+    [InlineData("observations-2026-12-15.json", 15)]
+    public async Task ShippedDemoFileSupportsImportFilteringAndAllChartPeriods(string fileName, int showDay)
     {
         var token = TestContext.Current.CancellationToken;
         using var factory = new DatabaseFactory(InDirectory("demo.db"));
@@ -140,11 +143,11 @@ public sealed class JournalExchangeTests : IDisposable
         var moscow = Assert.Single(await catalog.SearchAsync("Москва", token));
         Assert.Empty(await catalog.SearchAsync("Великий Новгород", token));
 
-        var clock = new FakeTimeProvider(new DateTimeOffset(2026, 12, 5, 12, 0, 0, TimeSpan.FromHours(3)));
+        var clock = new FakeTimeProvider(new DateTimeOffset(2026, 12, showDay, 12, 0, 0, TimeSpan.FromHours(3)));
         clock.SetLocalTimeZone(TimeZoneInfo.CreateCustomTimeZone("UTC+03", TimeSpan.FromHours(3), "UTC+03", "UTC+03"));
         var store = new SqliteObservationStore(factory, clock);
         var exchange = new JournalExchange(store);
-        var path = Path.Combine(AppContext.BaseDirectory, "Demo", "observations.json");
+        var path = Path.Combine(AppContext.BaseDirectory, "Demo", fileName);
         var report = await exchange.ImportAsync(path, new ProgressRecorder(), token);
         Assert.Equal(54, report.Added);
         Assert.Equal(0, report.Duplicates);

@@ -11,7 +11,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Include="../../docs/demo/observations.json" Link="Demo/observations.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../docs/demo/observations-*.json" Link="Demo/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" Version="10.11.1" />
     <PackageReference Include="xunit.v3" Version="4.0.3" />
     <PackageReference Include="Xunit.StaFact" Version="4.0.24" />
