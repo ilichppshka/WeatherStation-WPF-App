@@ -2,6 +2,7 @@ using System.IO;
 using System.Text;
 using System.Text.Json.Nodes;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Time.Testing;
 using WeatherStation.Cities.Infrastructure;
 using WeatherStation.Core.Persistence;
 using WeatherStation.Observations.Application;
@@ -127,6 +128,62 @@ public sealed class JournalExchangeTests : IDisposable
         Assert.Equal(0, report.Added);
         Assert.Equal(2, report.Duplicates);
         Assert.Equal("Моя правка", (await restored.FindAsync(manual.Id, token))?.Observation.Data.Note);
+    }
+
+    [Fact]
+    public async Task ShippedDemoFileSupportsImportFilteringAndAllChartPeriods()
+    {
+        var token = TestContext.Current.CancellationToken;
+        using var factory = new DatabaseFactory(InDirectory("demo.db"));
+        var catalog = new SqliteCityCatalog(factory);
+        var kazan = Assert.Single(await catalog.SearchAsync("Казань", token));
+        var moscow = Assert.Single(await catalog.SearchAsync("Москва", token));
+        Assert.Empty(await catalog.SearchAsync("Великий Новгород", token));
+
+        var clock = new FakeTimeProvider(new DateTimeOffset(2026, 12, 5, 12, 0, 0, TimeSpan.FromHours(3)));
+        clock.SetLocalTimeZone(TimeZoneInfo.CreateCustomTimeZone("UTC+03", TimeSpan.FromHours(3), "UTC+03", "UTC+03"));
+        var store = new SqliteObservationStore(factory, clock);
+        var exchange = new JournalExchange(store);
+        var path = Path.Combine(AppContext.BaseDirectory, "Demo", "observations.json");
+        var report = await exchange.ImportAsync(path, new ProgressRecorder(), token);
+        Assert.Equal(54, report.Added);
+        Assert.Equal(0, report.Duplicates);
+        Assert.False(report.Cancelled);
+        Assert.Empty(report.Errors);
+
+        Assert.Equal(kazan, Assert.Single(await catalog.SearchAsync("Казань", token)));
+        Assert.Equal(moscow, Assert.Single(await catalog.SearchAsync("Москва", token)));
+        var novgorod = Assert.Single(await catalog.SearchAsync("Великий Новгород", token));
+        Assert.Equal("Новгородская область", novgorod.Region);
+        var entries = await store.ListAsync(new(), token);
+        var groups = entries.GroupBy(entry => entry.Observation.Data.CityId).ToDictionary(group => group.Key, group => group.Count());
+        Assert.Equal(3, groups.Count);
+        Assert.Equal(18, groups[kazan.Id]);
+        Assert.Equal(18, groups[moscow.Id]);
+        Assert.Equal(18, groups[novgorod.Id]);
+
+        var filtered = await store.ListAsync(new(CityId: kazan.Id, Source: ObservationSource.Manual, Tag: "Утро"), token);
+        Assert.NotEmpty(filtered);
+        Assert.All(filtered, entry =>
+        {
+            Assert.Equal(kazan.Id, entry.Observation.Data.CityId);
+            Assert.Equal(ObservationSource.Manual, entry.Observation.Source);
+            Assert.Contains("Утро", entry.Observation.Data.Tags);
+        });
+
+        var chart = new ObservationChartQuery(store, clock);
+        var week = await chart.LoadAsync(kazan.Id, 7, ObservationMetric.Temperature, token);
+        Assert.Equal(6, week.Points.Count);
+        Assert.Contains(week.Points.GroupBy(point => point.ObservedAt.Date),
+            day => day.Select(point => point.ObservedAt).Distinct().Count() > 1);
+        Assert.Equal(12, (await chart.LoadAsync(kazan.Id, 30, ObservationMetric.Temperature, token)).Points.Count);
+        Assert.Equal(18, (await chart.LoadAsync(kazan.Id, 90, ObservationMetric.Temperature, token)).Points.Count);
+
+        var repeated = await exchange.ImportAsync(path, new ProgressRecorder(), token);
+        Assert.Equal(0, repeated.Added);
+        Assert.Equal(54, repeated.Duplicates);
+        Assert.False(repeated.Cancelled);
+        Assert.Empty(repeated.Errors);
     }
 
     [Fact]
