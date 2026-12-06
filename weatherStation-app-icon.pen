@@ -1,0 +1,3112 @@
+{
+  "version": "2.26",
+  "children": [
+    {
+      "type": "page",
+      "id": "page",
+      "name": "Page 1",
+      "children": [
+        {
+          "type": "frame",
+          "id": "ahiCR",
+          "x": 0,
+          "y": 0,
+          "name": "WeatherStation — варианты иконки",
+          "width": 1072,
+          "height": 1078,
+          "fill": "#F5F7FB",
+          "cornerRadius": 24,
+          "layout": "none",
+          "children": [
+            {
+              "type": "text",
+              "id": "GwiMH",
+              "x": 56,
+              "y": 34,
+              "name": "Название приложения",
+              "fill": "#192539",
+              "content": "WeatherStation",
+              "fontFamily": "Inter",
+              "fontSize": 40,
+              "fontWeight": "650"
+            },
+            {
+              "type": "text",
+              "id": "eompf",
+              "x": 58,
+              "y": 87,
+              "name": "Подзаголовок",
+              "fill": "#53637A",
+              "content": "Варианты иконки для Windows",
+              "fontFamily": "Inter",
+              "fontSize": 16,
+              "fontWeight": "500"
+            },
+            {
+              "type": "frame",
+              "id": "r6jTa",
+              "x": 56,
+              "y": 128,
+              "name": "Просвет",
+              "width": 256,
+              "height": 256,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 58,
+                  "id": "M9zAY",
+                  "x": 6,
+                  "y": 6,
+                  "name": "Скруглённая плашка",
+                  "fill": {
+                    "type": "gradient",
+                    "gradientType": "linear",
+                    "enabled": true,
+                    "rotation": 180,
+                    "size": {
+                      "height": 1
+                    },
+                    "colors": [
+                      {
+                        "color": "#4996F6",
+                        "position": 0
+                      },
+                      {
+                        "color": "#2156CA",
+                        "position": 1
+                      }
+                    ]
+                  },
+                  "width": 244,
+                  "height": 244,
+                  "stroke": "#FFFFFF3D",
+                  "strokeWidth": 1.5,
+                  "strokeAlignment": "inner"
+                },
+                {
+                  "type": "ellipse",
+                  "id": "PTduB",
+                  "x": 124,
+                  "y": 58,
+                  "name": "Солнечный диск",
+                  "fill": {
+                    "type": "gradient",
+                    "gradientType": "linear",
+                    "enabled": true,
+                    "rotation": 180,
+                    "size": {
+                      "height": 1
+                    },
+                    "colors": [
+                      {
+                        "color": "#FFE797",
+                        "position": 0
+                      },
+                      {
+                        "color": "#FFAD55",
+                        "position": 1
+                      }
+                    ]
+                  },
+                  "width": 80,
+                  "height": 80
+                },
+                {
+                  "type": "path",
+                  "id": "odUSX",
+                  "x": 45,
+                  "y": 104,
+                  "name": "Облако",
+                  "context": "Google Material Icons, cloud (Apache-2.0)",
+                  "geometry": "M19.35 10.04c-0.68-3.45-3.71-6.04-7.35-6.04-2.89 0-5.4 1.64-6.65 4.04-3.01 0.32-5.35 2.86-5.35 5.96 0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z",
+                  "viewBox": [
+                    0,
+                    4,
+                    24,
+                    16
+                  ],
+                  "fill": {
+                    "type": "gradient",
+                    "gradientType": "linear",
+                    "enabled": true,
+                    "rotation": 180,
+                    "size": {
+                      "height": 1
+                    },
+                    "colors": [
+                      {
+                        "color": "#FFFFFF",
+                        "position": 0
+                      },
+                      {
+                        "color": "#DDEAFE",
+                        "position": 1
+                      }
+                    ]
+                  },
+                  "width": 163,
+                  "height": 109
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "PHgFM",
+              "x": 62,
+              "y": 397,
+              "name": "Просвет — подпись",
+              "fill": "#192539",
+              "content": "Просвет",
+              "fontFamily": "Inter",
+              "fontSize": 23,
+              "fontWeight": "650"
+            },
+            {
+              "type": "text",
+              "id": "WH5ZU",
+              "x": 62,
+              "y": 430,
+              "name": "Просвет — описание",
+              "fill": "#53637A",
+              "content": "Солнце и облако",
+              "fontFamily": "Inter",
+              "fontSize": 14,
+              "fontWeight": "500"
+            },
+            {
+              "type": "rectangle",
+              "id": "wKn69",
+              "x": 62,
+              "y": 458,
+              "name": "Просвет — разделитель",
+              "fill": "#D8E0EB",
+              "width": 244,
+              "height": 1
+            },
+            {
+              "type": "frame",
+              "id": "vPjAz",
+              "x": 78,
+              "y": 503,
+              "name": "Просвет 16 px",
+              "width": 16,
+              "height": 16,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 3.625,
+                  "id": "uH9vm",
+                  "x": 0.375,
+                  "y": 0.375,
+                  "name": "Скруглённая плашка",
+                  "fill": {
+                    "type": "gradient",
+                    "gradientType": "linear",
+                    "enabled": true,
+                    "rotation": 180,
+                    "size": {
+                      "height": 1
+                    },
+                    "colors": [
+                      {
+                        "color": "#4996F6",
+                        "position": 0
+                      },
+                      {
+                        "color": "#2156CA",
+                        "position": 1
+                      }
+                    ]
+                  },
+                  "width": 15.25,
+                  "height": 15.25,
+                  "stroke": "#FFFFFF3D",
+                  "strokeWidth": 0.09375,
+                  "strokeAlignment": "inner"
+                },
+                {
+                  "type": "ellipse",
+                  "id": "EedKF",
+                  "x": 7.75,
+                  "y": 3.625,
+                  "name": "Солнечный диск",
+                  "fill": {
+                    "type": "gradient",
+                    "gradientType": "linear",
+                    "enabled": true,
+                    "rotation": 180,
+                    "size": {
+                      "height": 1
+                    },
+                    "colors": [
+                      {
+                        "color": "#FFE797",
+                        "position": 0
+                      },
+                      {
+                        "color": "#FFAD55",
+                        "position": 1
+                      }
+                    ]
+                  },
+                  "width": 5,
+                  "height": 5
+                },
+                {
+                  "type": "path",
+                  "id": "mgGez",
+                  "x": 2.8125,
+                  "y": 6.5,
+                  "name": "Облако",
+                  "context": "Google Material Icons, cloud (Apache-2.0)",
+                  "geometry": "M19.35 10.04c-0.68-3.45-3.71-6.04-7.35-6.04-2.89 0-5.4 1.64-6.65 4.04-3.01 0.32-5.35 2.86-5.35 5.96 0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z",
+                  "viewBox": [
+                    0,
+                    4,
+                    24,
+                    16
+                  ],
+                  "fill": {
+                    "type": "gradient",
+                    "gradientType": "linear",
+                    "enabled": true,
+                    "rotation": 180,
+                    "size": {
+                      "height": 1
+                    },
+                    "colors": [
+                      {
+                        "color": "#FFFFFF",
+                        "position": 0
+                      },
+                      {
+                        "color": "#DDEAFE",
+                        "position": 1
+                      }
+                    ]
+                  },
+                  "width": 10.1875,
+                  "height": 6.8125
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "FNajC",
+              "x": 78,
+              "y": 526,
+              "name": "Просвет — размер 16",
+              "fill": "#53637A",
+              "content": "16",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500"
+            },
+            {
+              "type": "frame",
+              "id": "qD0E2",
+              "x": 138,
+              "y": 495,
+              "name": "Просвет 24 px",
+              "width": 24,
+              "height": 24,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 5.4375,
+                  "id": "PxXMN",
+                  "x": 0.5625,
+                  "y": 0.5625,
+                  "name": "Скруглённая плашка",
+                  "fill": {
+                    "type": "gradient",
+                    "gradientType": "linear",
+                    "enabled": true,
+                    "rotation": 180,
+                    "size": {
+                      "height": 1
+                    },
+                    "colors": [
+                      {
+                        "color": "#4996F6",
+                        "position": 0
+                      },
+                      {
+                        "color": "#2156CA",
+                        "position": 1
+                      }
+                    ]
+                  },
+                  "width": 22.875,
+                  "height": 22.875,
+                  "stroke": "#FFFFFF3D",
+                  "strokeWidth": 0.140625,
+                  "strokeAlignment": "inner"
+                },
+                {
+                  "type": "ellipse",
+                  "id": "uzTca",
+                  "x": 11.625,
+                  "y": 5.4375,
+                  "name": "Солнечный диск",
+                  "fill": {
+                    "type": "gradient",
+                    "gradientType": "linear",
+                    "enabled": true,
+                    "rotation": 180,
+                    "size": {
+                      "height": 1
+                    },
+                    "colors": [
+                      {
+                        "color": "#FFE797",
+                        "position": 0
+                      },
+                      {
+                        "color": "#FFAD55",
+                        "position": 1
+                      }
+                    ]
+                  },
+                  "width": 7.5,
+                  "height": 7.5
+                },
+                {
+                  "type": "path",
+                  "id": "ElPgm",
+                  "x": 4.21875,
+                  "y": 9.75,
+                  "name": "Облако",
+                  "context": "Google Material Icons, cloud (Apache-2.0)",
+                  "geometry": "M19.35 10.04c-0.68-3.45-3.71-6.04-7.35-6.04-2.89 0-5.4 1.64-6.65 4.04-3.01 0.32-5.35 2.86-5.35 5.96 0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z",
+                  "viewBox": [
+                    0,
+                    4,
+                    24,
+                    16
+                  ],
+                  "fill": {
+                    "type": "gradient",
+                    "gradientType": "linear",
+                    "enabled": true,
+                    "rotation": 180,
+                    "size": {
+                      "height": 1
+                    },
+                    "colors": [
+                      {
+                        "color": "#FFFFFF",
+                        "position": 0
+                      },
+                      {
+                        "color": "#DDEAFE",
+                        "position": 1
+                      }
+                    ]
+                  },
+                  "width": 15.28125,
+                  "height": 10.21875
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "QpGAA",
+              "x": 142,
+              "y": 526,
+              "name": "Просвет — размер 24",
+              "fill": "#53637A",
+              "content": "24",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500"
+            },
+            {
+              "type": "frame",
+              "id": "m9PbBh",
+              "x": 198,
+              "y": 487,
+              "name": "Просвет 32 px",
+              "width": 32,
+              "height": 32,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 7.25,
+                  "id": "Uf5Ix",
+                  "x": 0.75,
+                  "y": 0.75,
+                  "name": "Скруглённая плашка",
+                  "fill": {
+                    "type": "gradient",
+                    "gradientType": "linear",
+                    "enabled": true,
+                    "rotation": 180,
+                    "size": {
+                      "height": 1
+                    },
+                    "colors": [
+                      {
+                        "color": "#4996F6",
+                        "position": 0
+                      },
+                      {
+                        "color": "#2156CA",
+                        "position": 1
+                      }
+                    ]
+                  },
+                  "width": 30.5,
+                  "height": 30.5,
+                  "stroke": "#FFFFFF3D",
+                  "strokeWidth": 0.1875,
+                  "strokeAlignment": "inner"
+                },
+                {
+                  "type": "ellipse",
+                  "id": "b0eVy",
+                  "x": 15.5,
+                  "y": 7.25,
+                  "name": "Солнечный диск",
+                  "fill": {
+                    "type": "gradient",
+                    "gradientType": "linear",
+                    "enabled": true,
+                    "rotation": 180,
+                    "size": {
+                      "height": 1
+                    },
+                    "colors": [
+                      {
+                        "color": "#FFE797",
+                        "position": 0
+                      },
+                      {
+                        "color": "#FFAD55",
+                        "position": 1
+                      }
+                    ]
+                  },
+                  "width": 10,
+                  "height": 10
+                },
+                {
+                  "type": "path",
+                  "id": "NxPxt",
+                  "x": 5.625,
+                  "y": 13,
+                  "name": "Облако",
+                  "context": "Google Material Icons, cloud (Apache-2.0)",
+                  "geometry": "M19.35 10.04c-0.68-3.45-3.71-6.04-7.35-6.04-2.89 0-5.4 1.64-6.65 4.04-3.01 0.32-5.35 2.86-5.35 5.96 0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z",
+                  "viewBox": [
+                    0,
+                    4,
+                    24,
+                    16
+                  ],
+                  "fill": {
+                    "type": "gradient",
+                    "gradientType": "linear",
+                    "enabled": true,
+                    "rotation": 180,
+                    "size": {
+                      "height": 1
+                    },
+                    "colors": [
+                      {
+                        "color": "#FFFFFF",
+                        "position": 0
+                      },
+                      {
+                        "color": "#DDEAFE",
+                        "position": 1
+                      }
+                    ]
+                  },
+                  "width": 20.375,
+                  "height": 13.625
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "e9jgBp",
+              "x": 206,
+              "y": 526,
+              "name": "Просвет — размер 32",
+              "fill": "#53637A",
+              "content": "32",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500"
+            },
+            {
+              "type": "frame",
+              "id": "Kaqhu",
+              "x": 254,
+              "y": 471,
+              "name": "Просвет 48 px",
+              "width": 48,
+              "height": 48,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 10.875,
+                  "id": "XUMFw",
+                  "x": 1.125,
+                  "y": 1.125,
+                  "name": "Скруглённая плашка",
+                  "fill": {
+                    "type": "gradient",
+                    "gradientType": "linear",
+                    "enabled": true,
+                    "rotation": 180,
+                    "size": {
+                      "height": 1
+                    },
+                    "colors": [
+                      {
+                        "color": "#4996F6",
+                        "position": 0
+                      },
+                      {
+                        "color": "#2156CA",
+                        "position": 1
+                      }
+                    ]
+                  },
+                  "width": 45.75,
+                  "height": 45.75,
+                  "stroke": "#FFFFFF3D",
+                  "strokeWidth": 0.28125,
+                  "strokeAlignment": "inner"
+                },
+                {
+                  "type": "ellipse",
+                  "id": "UbF4f",
+                  "x": 23.25,
+                  "y": 10.875,
+                  "name": "Солнечный диск",
+                  "fill": {
+                    "type": "gradient",
+                    "gradientType": "linear",
+                    "enabled": true,
+                    "rotation": 180,
+                    "size": {
+                      "height": 1
+                    },
+                    "colors": [
+                      {
+                        "color": "#FFE797",
+                        "position": 0
+                      },
+                      {
+                        "color": "#FFAD55",
+                        "position": 1
+                      }
+                    ]
+                  },
+                  "width": 15,
+                  "height": 15
+                },
+                {
+                  "type": "path",
+                  "id": "t6zin",
+                  "x": 8.4375,
+                  "y": 19.5,
+                  "name": "Облако",
+                  "context": "Google Material Icons, cloud (Apache-2.0)",
+                  "geometry": "M19.35 10.04c-0.68-3.45-3.71-6.04-7.35-6.04-2.89 0-5.4 1.64-6.65 4.04-3.01 0.32-5.35 2.86-5.35 5.96 0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z",
+                  "viewBox": [
+                    0,
+                    4,
+                    24,
+                    16
+                  ],
+                  "fill": {
+                    "type": "gradient",
+                    "gradientType": "linear",
+                    "enabled": true,
+                    "rotation": 180,
+                    "size": {
+                      "height": 1
+                    },
+                    "colors": [
+                      {
+                        "color": "#FFFFFF",
+                        "position": 0
+                      },
+                      {
+                        "color": "#DDEAFE",
+                        "position": 1
+                      }
+                    ]
+                  },
+                  "width": 30.5625,
+                  "height": 20.4375
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "dtEdR",
+              "x": 270,
+              "y": 526,
+              "name": "Просвет — размер 48",
+              "fill": "#53637A",
+              "content": "48",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500"
+            },
+            {
+              "type": "frame",
+              "id": "FdkGB",
+              "x": 406,
+              "y": 128,
+              "name": "Ветер",
+              "width": 256,
+              "height": 256,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 58,
+                  "id": "lT2w2",
+                  "x": 6,
+                  "y": 6,
+                  "name": "Скруглённая плашка",
+                  "fill": {
+                    "type": "gradient",
+                    "gradientType": "linear",
+                    "enabled": true,
+                    "rotation": 180,
+                    "size": {
+                      "height": 1
+                    },
+                    "colors": [
+                      {
+                        "color": "#37A99E",
+                        "position": 0
+                      },
+                      {
+                        "color": "#09756D",
+                        "position": 1
+                      }
+                    ]
+                  },
+                  "width": 244,
+                  "height": 244,
+                  "stroke": "#FFFFFF3D",
+                  "strokeWidth": 1.5,
+                  "strokeAlignment": "inner"
+                },
+                {
+                  "type": "icon",
+                  "id": "TiVjt",
+                  "x": 40,
+                  "y": 40,
+                  "name": "Порыв ветра",
+                  "width": 176,
+                  "height": 176,
+                  "icon": "air",
+                  "library": "Material Symbols Rounded",
+                  "weight": 600,
+                  "fill": "#F2FFFC"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "uVWuY",
+              "x": 412,
+              "y": 397,
+              "name": "Ветер — подпись",
+              "fill": "#192539",
+              "content": "Ветер",
+              "fontFamily": "Inter",
+              "fontSize": 23,
+              "fontWeight": "650"
+            },
+            {
+              "type": "text",
+              "id": "whdAv",
+              "x": 412,
+              "y": 430,
+              "name": "Ветер — описание",
+              "fill": "#53637A",
+              "content": "Три линии ветра",
+              "fontFamily": "Inter",
+              "fontSize": 14,
+              "fontWeight": "500"
+            },
+            {
+              "type": "rectangle",
+              "id": "H088N",
+              "x": 412,
+              "y": 458,
+              "name": "Ветер — разделитель",
+              "fill": "#D8E0EB",
+              "width": 244,
+              "height": 1
+            },
+            {
+              "type": "frame",
+              "id": "NyNRQ",
+              "x": 428,
+              "y": 503,
+              "name": "Ветер 16 px",
+              "width": 16,
+              "height": 16,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 3.625,
+                  "id": "fdQkG",
+                  "x": 0.375,
+                  "y": 0.375,
+                  "name": "Скруглённая плашка",
+                  "fill": {
+                    "type": "gradient",
+                    "gradientType": "linear",
+                    "enabled": true,
+                    "rotation": 180,
+                    "size": {
+                      "height": 1
+                    },
+                    "colors": [
+                      {
+                        "color": "#37A99E",
+                        "position": 0
+                      },
+                      {
+                        "color": "#09756D",
+                        "position": 1
+                      }
+                    ]
+                  },
+                  "width": 15.25,
+                  "height": 15.25,
+                  "stroke": "#FFFFFF3D",
+                  "strokeWidth": 0.09375,
+                  "strokeAlignment": "inner"
+                },
+                {
+                  "type": "icon",
+                  "id": "QlzDN",
+                  "x": 2.5,
+                  "y": 2.5,
+                  "name": "Порыв ветра",
+                  "width": 11,
+                  "height": 11,
+                  "icon": "air",
+                  "library": "Material Symbols Rounded",
+                  "weight": 600,
+                  "fill": "#F2FFFC"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "u0dvcu",
+              "x": 428,
+              "y": 526,
+              "name": "Ветер — размер 16",
+              "fill": "#53637A",
+              "content": "16",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500"
+            },
+            {
+              "type": "frame",
+              "id": "J7xuuy",
+              "x": 488,
+              "y": 495,
+              "name": "Ветер 24 px",
+              "width": 24,
+              "height": 24,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 5.4375,
+                  "id": "nt5MY",
+                  "x": 0.5625,
+                  "y": 0.5625,
+                  "name": "Скруглённая плашка",
+                  "fill": {
+                    "type": "gradient",
+                    "gradientType": "linear",
+                    "enabled": true,
+                    "rotation": 180,
+                    "size": {
+                      "height": 1
+                    },
+                    "colors": [
+                      {
+                        "color": "#37A99E",
+                        "position": 0
+                      },
+                      {
+                        "color": "#09756D",
+                        "position": 1
+                      }
+                    ]
+                  },
+                  "width": 22.875,
+                  "height": 22.875,
+                  "stroke": "#FFFFFF3D",
+                  "strokeWidth": 0.140625,
+                  "strokeAlignment": "inner"
+                },
+                {
+                  "type": "icon",
+                  "id": "J9G70",
+                  "x": 3.75,
+                  "y": 3.75,
+                  "name": "Порыв ветра",
+                  "width": 16.5,
+                  "height": 16.5,
+                  "icon": "air",
+                  "library": "Material Symbols Rounded",
+                  "weight": 600,
+                  "fill": "#F2FFFC"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "Wz4Wh",
+              "x": 492,
+              "y": 526,
+              "name": "Ветер — размер 24",
+              "fill": "#53637A",
+              "content": "24",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500"
+            },
+            {
+              "type": "frame",
+              "id": "H8qXCB",
+              "x": 548,
+              "y": 487,
+              "name": "Ветер 32 px",
+              "width": 32,
+              "height": 32,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 7.25,
+                  "id": "yZxxD",
+                  "x": 0.75,
+                  "y": 0.75,
+                  "name": "Скруглённая плашка",
+                  "fill": {
+                    "type": "gradient",
+                    "gradientType": "linear",
+                    "enabled": true,
+                    "rotation": 180,
+                    "size": {
+                      "height": 1
+                    },
+                    "colors": [
+                      {
+                        "color": "#37A99E",
+                        "position": 0
+                      },
+                      {
+                        "color": "#09756D",
+                        "position": 1
+                      }
+                    ]
+                  },
+                  "width": 30.5,
+                  "height": 30.5,
+                  "stroke": "#FFFFFF3D",
+                  "strokeWidth": 0.1875,
+                  "strokeAlignment": "inner"
+                },
+                {
+                  "type": "icon",
+                  "id": "Z5icn",
+                  "x": 5,
+                  "y": 5,
+                  "name": "Порыв ветра",
+                  "width": 22,
+                  "height": 22,
+                  "icon": "air",
+                  "library": "Material Symbols Rounded",
+                  "weight": 600,
+                  "fill": "#F2FFFC"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "KBrsU",
+              "x": 556,
+              "y": 526,
+              "name": "Ветер — размер 32",
+              "fill": "#53637A",
+              "content": "32",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500"
+            },
+            {
+              "type": "frame",
+              "id": "v7oG4q",
+              "x": 604,
+              "y": 471,
+              "name": "Ветер 48 px",
+              "width": 48,
+              "height": 48,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 10.875,
+                  "id": "Vr38j",
+                  "x": 1.125,
+                  "y": 1.125,
+                  "name": "Скруглённая плашка",
+                  "fill": {
+                    "type": "gradient",
+                    "gradientType": "linear",
+                    "enabled": true,
+                    "rotation": 180,
+                    "size": {
+                      "height": 1
+                    },
+                    "colors": [
+                      {
+                        "color": "#37A99E",
+                        "position": 0
+                      },
+                      {
+                        "color": "#09756D",
+                        "position": 1
+                      }
+                    ]
+                  },
+                  "width": 45.75,
+                  "height": 45.75,
+                  "stroke": "#FFFFFF3D",
+                  "strokeWidth": 0.28125,
+                  "strokeAlignment": "inner"
+                },
+                {
+                  "type": "icon",
+                  "id": "tVeIk",
+                  "x": 7.5,
+                  "y": 7.5,
+                  "name": "Порыв ветра",
+                  "width": 33,
+                  "height": 33,
+                  "icon": "air",
+                  "library": "Material Symbols Rounded",
+                  "weight": 600,
+                  "fill": "#F2FFFC"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "s7NDV",
+              "x": 620,
+              "y": 526,
+              "name": "Ветер — размер 48",
+              "fill": "#53637A",
+              "content": "48",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500"
+            },
+            {
+              "type": "frame",
+              "id": "B7F5s",
+              "x": 0,
+              "y": 569,
+              "name": "Новые варианты иконки",
+              "width": 1072,
+              "height": 509,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "id": "su7rZ",
+                  "x": 62,
+                  "y": 0,
+                  "name": "Разделитель между рядами",
+                  "fill": "#D8E0EB",
+                  "width": 948,
+                  "height": 1
+                },
+                {
+                  "type": "text",
+                  "id": "o3fCr3",
+                  "x": 62,
+                  "y": 20,
+                  "name": "Заголовок второго ряда",
+                  "fill": "#192539",
+                  "content": "Новые варианты",
+                  "fontFamily": "Inter",
+                  "fontSize": 20,
+                  "fontWeight": "650"
+                },
+                {
+                  "type": "frame",
+                  "id": "qs7px",
+                  "x": 56,
+                  "y": 58,
+                  "name": "Солнечно",
+                  "width": 256,
+                  "height": 256,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 58,
+                      "id": "aUrEC",
+                      "x": 6,
+                      "y": 6,
+                      "name": "Скруглённая плашка",
+                      "fill": {
+                        "type": "gradient",
+                        "gradientType": "linear",
+                        "enabled": true,
+                        "rotation": 180,
+                        "size": {
+                          "height": 1
+                        },
+                        "colors": [
+                          {
+                            "color": "#FFF3D0",
+                            "position": 0
+                          },
+                          {
+                            "color": "#FFC568",
+                            "position": 1
+                          }
+                        ]
+                      },
+                      "width": 244,
+                      "height": 244,
+                      "stroke": "#FFFFFF86",
+                      "strokeWidth": 1.5,
+                      "strokeAlignment": "inner"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "VUK2w",
+                      "x": 29,
+                      "y": 29,
+                      "name": "Солнечный знак",
+                      "width": 198,
+                      "height": 198,
+                      "icon": "sunny",
+                      "library": "Material Symbols Rounded",
+                      "weight": 675,
+                      "fill": "#A64E08"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "gqho8",
+                  "x": 62,
+                  "y": 328,
+                  "name": "Солнечно — подпись",
+                  "fill": "#192539",
+                  "content": "Солнечно",
+                  "fontFamily": "Inter",
+                  "fontSize": 23,
+                  "fontWeight": "650"
+                },
+                {
+                  "type": "text",
+                  "id": "KjZhN",
+                  "x": 62,
+                  "y": 361,
+                  "name": "Солнечно — описание",
+                  "fill": "#53637A",
+                  "content": "Янтарное солнце на светлой плашке",
+                  "fontFamily": "Inter",
+                  "fontSize": 14,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "p7ycmj",
+                  "x": 62,
+                  "y": 389,
+                  "name": "Солнечно — разделитель",
+                  "fill": "#D8E0EB",
+                  "width": 244,
+                  "height": 1
+                },
+                {
+                  "type": "frame",
+                  "id": "C4jX0A",
+                  "x": 78,
+                  "y": 434,
+                  "name": "Солнечно 16 px",
+                  "width": 16,
+                  "height": 16,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 3.625,
+                      "id": "Hzr2U",
+                      "x": 0.375,
+                      "y": 0.375,
+                      "name": "Скруглённая плашка",
+                      "fill": {
+                        "type": "gradient",
+                        "gradientType": "linear",
+                        "enabled": true,
+                        "rotation": 180,
+                        "size": {
+                          "height": 1
+                        },
+                        "colors": [
+                          {
+                            "color": "#FFF3D0",
+                            "position": 0
+                          },
+                          {
+                            "color": "#FFC568",
+                            "position": 1
+                          }
+                        ]
+                      },
+                      "width": 15.25,
+                      "height": 15.25,
+                      "stroke": "#FFFFFF86",
+                      "strokeWidth": 0.09375,
+                      "strokeAlignment": "inner"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "N14HRY",
+                      "x": 1.8125,
+                      "y": 1.8125,
+                      "name": "Солнечный знак",
+                      "width": 12.375,
+                      "height": 12.375,
+                      "icon": "sunny",
+                      "library": "Material Symbols Rounded",
+                      "weight": 675,
+                      "fill": "#A64E08"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "itXkR",
+                  "x": 78,
+                  "y": 457,
+                  "name": "Солнечно — размер 16",
+                  "fill": "#53637A",
+                  "content": "16",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "frame",
+                  "id": "iACUN",
+                  "x": 138,
+                  "y": 426,
+                  "name": "Солнечно 24 px",
+                  "width": 24,
+                  "height": 24,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 5.4375,
+                      "id": "EIDdU",
+                      "x": 0.5625,
+                      "y": 0.5625,
+                      "name": "Скруглённая плашка",
+                      "fill": {
+                        "type": "gradient",
+                        "gradientType": "linear",
+                        "enabled": true,
+                        "rotation": 180,
+                        "size": {
+                          "height": 1
+                        },
+                        "colors": [
+                          {
+                            "color": "#FFF3D0",
+                            "position": 0
+                          },
+                          {
+                            "color": "#FFC568",
+                            "position": 1
+                          }
+                        ]
+                      },
+                      "width": 22.875,
+                      "height": 22.875,
+                      "stroke": "#FFFFFF86",
+                      "strokeWidth": 0.140625,
+                      "strokeAlignment": "inner"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "TLd6v",
+                      "x": 2.71875,
+                      "y": 2.71875,
+                      "name": "Солнечный знак",
+                      "width": 18.5625,
+                      "height": 18.5625,
+                      "icon": "sunny",
+                      "library": "Material Symbols Rounded",
+                      "weight": 675,
+                      "fill": "#A64E08"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "cImYQ",
+                  "x": 142,
+                  "y": 457,
+                  "name": "Солнечно — размер 24",
+                  "fill": "#53637A",
+                  "content": "24",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "frame",
+                  "id": "RoXtv",
+                  "x": 198,
+                  "y": 418,
+                  "name": "Солнечно 32 px",
+                  "width": 32,
+                  "height": 32,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 7.25,
+                      "id": "iusZW",
+                      "x": 0.75,
+                      "y": 0.75,
+                      "name": "Скруглённая плашка",
+                      "fill": {
+                        "type": "gradient",
+                        "gradientType": "linear",
+                        "enabled": true,
+                        "rotation": 180,
+                        "size": {
+                          "height": 1
+                        },
+                        "colors": [
+                          {
+                            "color": "#FFF3D0",
+                            "position": 0
+                          },
+                          {
+                            "color": "#FFC568",
+                            "position": 1
+                          }
+                        ]
+                      },
+                      "width": 30.5,
+                      "height": 30.5,
+                      "stroke": "#FFFFFF86",
+                      "strokeWidth": 0.1875,
+                      "strokeAlignment": "inner"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "qLaTX",
+                      "x": 3.625,
+                      "y": 3.625,
+                      "name": "Солнечный знак",
+                      "width": 24.75,
+                      "height": 24.75,
+                      "icon": "sunny",
+                      "library": "Material Symbols Rounded",
+                      "weight": 675,
+                      "fill": "#A64E08"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "Y5oNi",
+                  "x": 206,
+                  "y": 457,
+                  "name": "Солнечно — размер 32",
+                  "fill": "#53637A",
+                  "content": "32",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "frame",
+                  "id": "SCmzY",
+                  "x": 254,
+                  "y": 402,
+                  "name": "Солнечно 48 px",
+                  "width": 48,
+                  "height": 48,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 10.875,
+                      "id": "RFvvd",
+                      "x": 1.125,
+                      "y": 1.125,
+                      "name": "Скруглённая плашка",
+                      "fill": {
+                        "type": "gradient",
+                        "gradientType": "linear",
+                        "enabled": true,
+                        "rotation": 180,
+                        "size": {
+                          "height": 1
+                        },
+                        "colors": [
+                          {
+                            "color": "#FFF3D0",
+                            "position": 0
+                          },
+                          {
+                            "color": "#FFC568",
+                            "position": 1
+                          }
+                        ]
+                      },
+                      "width": 45.75,
+                      "height": 45.75,
+                      "stroke": "#FFFFFF86",
+                      "strokeWidth": 0.28125,
+                      "strokeAlignment": "inner"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "c7GEN0",
+                      "x": 5.4375,
+                      "y": 5.4375,
+                      "name": "Солнечный знак",
+                      "width": 37.125,
+                      "height": 37.125,
+                      "icon": "sunny",
+                      "library": "Material Symbols Rounded",
+                      "weight": 675,
+                      "fill": "#A64E08"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "kNUHy",
+                  "x": 270,
+                  "y": 457,
+                  "name": "Солнечно — размер 48",
+                  "fill": "#53637A",
+                  "content": "48",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "frame",
+                  "id": "bbkij",
+                  "x": 406,
+                  "y": 58,
+                  "name": "Снег",
+                  "width": 256,
+                  "height": 256,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 58,
+                      "id": "sSLuT",
+                      "x": 6,
+                      "y": 6,
+                      "name": "Скруглённая плашка",
+                      "fill": {
+                        "type": "gradient",
+                        "gradientType": "linear",
+                        "enabled": true,
+                        "rotation": 180,
+                        "size": {
+                          "height": 1
+                        },
+                        "colors": [
+                          {
+                            "color": "#E7F7FA",
+                            "position": 0
+                          },
+                          {
+                            "color": "#9DCEDF",
+                            "position": 1
+                          }
+                        ]
+                      },
+                      "width": 244,
+                      "height": 244,
+                      "stroke": "#FFFFFF8A",
+                      "strokeWidth": 1.5,
+                      "strokeAlignment": "inner"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "AgXPW",
+                      "x": 29,
+                      "y": 29,
+                      "name": "Снежинка",
+                      "width": 198,
+                      "height": 198,
+                      "icon": "ac_unit",
+                      "library": "Material Symbols Rounded",
+                      "weight": 675,
+                      "fill": "#17566F"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "h11KNc",
+                  "x": 412,
+                  "y": 328,
+                  "name": "Снег — подпись",
+                  "fill": "#192539",
+                  "content": "Снег",
+                  "fontFamily": "Inter",
+                  "fontSize": 23,
+                  "fontWeight": "650"
+                },
+                {
+                  "type": "text",
+                  "id": "bR4zT",
+                  "x": 412,
+                  "y": 361,
+                  "name": "Снег — описание",
+                  "fill": "#53637A",
+                  "content": "Снежинка на ледяном фоне",
+                  "fontFamily": "Inter",
+                  "fontSize": 14,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "xWTRc",
+                  "x": 412,
+                  "y": 389,
+                  "name": "Снег — разделитель",
+                  "fill": "#D8E0EB",
+                  "width": 244,
+                  "height": 1
+                },
+                {
+                  "type": "frame",
+                  "id": "T8plW9",
+                  "x": 428,
+                  "y": 434,
+                  "name": "Снег 16 px",
+                  "width": 16,
+                  "height": 16,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 3.625,
+                      "id": "NzDgM",
+                      "x": 0.375,
+                      "y": 0.375,
+                      "name": "Скруглённая плашка",
+                      "fill": {
+                        "type": "gradient",
+                        "gradientType": "linear",
+                        "enabled": true,
+                        "rotation": 180,
+                        "size": {
+                          "height": 1
+                        },
+                        "colors": [
+                          {
+                            "color": "#E7F7FA",
+                            "position": 0
+                          },
+                          {
+                            "color": "#9DCEDF",
+                            "position": 1
+                          }
+                        ]
+                      },
+                      "width": 15.25,
+                      "height": 15.25,
+                      "stroke": "#FFFFFF8A",
+                      "strokeWidth": 0.09375,
+                      "strokeAlignment": "inner"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "XLiRQ",
+                      "x": 1.8125,
+                      "y": 1.8125,
+                      "name": "Снежинка",
+                      "width": 12.375,
+                      "height": 12.375,
+                      "icon": "ac_unit",
+                      "library": "Material Symbols Rounded",
+                      "weight": 675,
+                      "fill": "#17566F"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "R9f3u",
+                  "x": 428,
+                  "y": 457,
+                  "name": "Снег — размер 16",
+                  "fill": "#53637A",
+                  "content": "16",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "frame",
+                  "id": "L2sYrU",
+                  "x": 488,
+                  "y": 426,
+                  "name": "Снег 24 px",
+                  "width": 24,
+                  "height": 24,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 5.4375,
+                      "id": "fZV6J",
+                      "x": 0.5625,
+                      "y": 0.5625,
+                      "name": "Скруглённая плашка",
+                      "fill": {
+                        "type": "gradient",
+                        "gradientType": "linear",
+                        "enabled": true,
+                        "rotation": 180,
+                        "size": {
+                          "height": 1
+                        },
+                        "colors": [
+                          {
+                            "color": "#E7F7FA",
+                            "position": 0
+                          },
+                          {
+                            "color": "#9DCEDF",
+                            "position": 1
+                          }
+                        ]
+                      },
+                      "width": 22.875,
+                      "height": 22.875,
+                      "stroke": "#FFFFFF8A",
+                      "strokeWidth": 0.140625,
+                      "strokeAlignment": "inner"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "zFbFR",
+                      "x": 2.71875,
+                      "y": 2.71875,
+                      "name": "Снежинка",
+                      "width": 18.5625,
+                      "height": 18.5625,
+                      "icon": "ac_unit",
+                      "library": "Material Symbols Rounded",
+                      "weight": 675,
+                      "fill": "#17566F"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "GWH6t",
+                  "x": 492,
+                  "y": 457,
+                  "name": "Снег — размер 24",
+                  "fill": "#53637A",
+                  "content": "24",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "frame",
+                  "id": "LX4DP",
+                  "x": 548,
+                  "y": 418,
+                  "name": "Снег 32 px",
+                  "width": 32,
+                  "height": 32,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 7.25,
+                      "id": "Dykpl",
+                      "x": 0.75,
+                      "y": 0.75,
+                      "name": "Скруглённая плашка",
+                      "fill": {
+                        "type": "gradient",
+                        "gradientType": "linear",
+                        "enabled": true,
+                        "rotation": 180,
+                        "size": {
+                          "height": 1
+                        },
+                        "colors": [
+                          {
+                            "color": "#E7F7FA",
+                            "position": 0
+                          },
+                          {
+                            "color": "#9DCEDF",
+                            "position": 1
+                          }
+                        ]
+                      },
+                      "width": 30.5,
+                      "height": 30.5,
+                      "stroke": "#FFFFFF8A",
+                      "strokeWidth": 0.1875,
+                      "strokeAlignment": "inner"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "rghPL",
+                      "x": 3.625,
+                      "y": 3.625,
+                      "name": "Снежинка",
+                      "width": 24.75,
+                      "height": 24.75,
+                      "icon": "ac_unit",
+                      "library": "Material Symbols Rounded",
+                      "weight": 675,
+                      "fill": "#17566F"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "sLEub",
+                  "x": 556,
+                  "y": 457,
+                  "name": "Снег — размер 32",
+                  "fill": "#53637A",
+                  "content": "32",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "frame",
+                  "id": "P47oxu",
+                  "x": 604,
+                  "y": 402,
+                  "name": "Снег 48 px",
+                  "width": 48,
+                  "height": 48,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 10.875,
+                      "id": "ClQ98",
+                      "x": 1.125,
+                      "y": 1.125,
+                      "name": "Скруглённая плашка",
+                      "fill": {
+                        "type": "gradient",
+                        "gradientType": "linear",
+                        "enabled": true,
+                        "rotation": 180,
+                        "size": {
+                          "height": 1
+                        },
+                        "colors": [
+                          {
+                            "color": "#E7F7FA",
+                            "position": 0
+                          },
+                          {
+                            "color": "#9DCEDF",
+                            "position": 1
+                          }
+                        ]
+                      },
+                      "width": 45.75,
+                      "height": 45.75,
+                      "stroke": "#FFFFFF8A",
+                      "strokeWidth": 0.28125,
+                      "strokeAlignment": "inner"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "W06hy",
+                      "x": 5.4375,
+                      "y": 5.4375,
+                      "name": "Снежинка",
+                      "width": 37.125,
+                      "height": 37.125,
+                      "icon": "ac_unit",
+                      "library": "Material Symbols Rounded",
+                      "weight": 675,
+                      "fill": "#17566F"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "MCTrp",
+                  "x": 620,
+                  "y": 457,
+                  "name": "Снег — размер 48",
+                  "fill": "#53637A",
+                  "content": "48",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "frame",
+                  "id": "BgNzt",
+                  "x": 756,
+                  "y": 58,
+                  "name": "Изобары",
+                  "width": 256,
+                  "height": 256,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 58,
+                      "id": "GulkD",
+                      "x": 6,
+                      "y": 6,
+                      "name": "Скруглённая плашка",
+                      "fill": {
+                        "type": "gradient",
+                        "gradientType": "linear",
+                        "enabled": true,
+                        "rotation": 180,
+                        "size": {
+                          "height": 1
+                        },
+                        "colors": [
+                          {
+                            "color": "#335564",
+                            "position": 0
+                          },
+                          {
+                            "color": "#152E3B",
+                            "position": 1
+                          }
+                        ]
+                      },
+                      "width": 244,
+                      "height": 244,
+                      "stroke": "#FFFFFF3D",
+                      "strokeWidth": 1.5,
+                      "strokeAlignment": "inner"
+                    },
+                    {
+                      "type": "path",
+                      "id": "AHEQ5",
+                      "x": 36,
+                      "y": 40,
+                      "name": "Внешний контур",
+                      "geometry": "M18 105c-9-34 14-53 44-66 24-11 28-30 59-26 30 4 37 24 45 49 8 25 13 50-8 73-21 23-49 11-74 15-30 6-57-10-66-45z",
+                      "viewBox": [
+                        0,
+                        0,
+                        180,
+                        166
+                      ],
+                      "width": 181,
+                      "height": 176,
+                      "stroke": "#91E2CB",
+                      "strokeWidth": 10,
+                      "strokeLinejoin": "round"
+                    },
+                    {
+                      "type": "path",
+                      "id": "y2dT33",
+                      "x": 65,
+                      "y": 67,
+                      "name": "Внутренний контур",
+                      "geometry": "M18 105c-9-34 14-53 44-66 24-11 28-30 59-26 30 4 37 24 45 49 8 25 13 50-8 73-21 23-49 11-74 15-30 6-57-10-66-45z",
+                      "viewBox": [
+                        0,
+                        0,
+                        180,
+                        166
+                      ],
+                      "width": 125,
+                      "height": 124,
+                      "stroke": "#A7EBD9",
+                      "strokeWidth": 10,
+                      "strokeLinejoin": "round"
+                    },
+                    {
+                      "type": "path",
+                      "id": "vVZv9",
+                      "x": 96,
+                      "y": 95,
+                      "name": "Центр",
+                      "geometry": "M18 105c-9-34 14-53 44-66 24-11 28-30 59-26 30 4 37 24 45 49 8 25 13 50-8 73-21 23-49 11-74 15-30 6-57-10-66-45z",
+                      "viewBox": [
+                        0,
+                        0,
+                        180,
+                        166
+                      ],
+                      "fill": {
+                        "type": "gradient",
+                        "gradientType": "linear",
+                        "enabled": true,
+                        "rotation": 180,
+                        "size": {
+                          "height": 1
+                        },
+                        "colors": [
+                          {
+                            "color": "#B0F6DC",
+                            "position": 0
+                          },
+                          {
+                            "color": "#75D2BC",
+                            "position": 1
+                          }
+                        ]
+                      },
+                      "width": 65,
+                      "height": 67
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "t2SkE",
+                  "x": 762,
+                  "y": 328,
+                  "name": "Изобары — подпись",
+                  "fill": "#192539",
+                  "content": "Изобары",
+                  "fontFamily": "Inter",
+                  "fontSize": 23,
+                  "fontWeight": "650"
+                },
+                {
+                  "type": "text",
+                  "id": "cIxHN",
+                  "x": 762,
+                  "y": 361,
+                  "name": "Изобары — описание",
+                  "fill": "#53637A",
+                  "content": "Контуры с погодной карты",
+                  "fontFamily": "Inter",
+                  "fontSize": 14,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "HGiL4",
+                  "x": 762,
+                  "y": 389,
+                  "name": "Изобары — разделитель",
+                  "fill": "#D8E0EB",
+                  "width": 244,
+                  "height": 1
+                },
+                {
+                  "type": "frame",
+                  "id": "gcmDS",
+                  "x": 778,
+                  "y": 434,
+                  "name": "Изобары 16 px",
+                  "width": 16,
+                  "height": 16,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 3.625,
+                      "id": "VY8ik",
+                      "x": 0.375,
+                      "y": 0.375,
+                      "name": "Скруглённая плашка",
+                      "fill": {
+                        "type": "gradient",
+                        "gradientType": "linear",
+                        "enabled": true,
+                        "rotation": 180,
+                        "size": {
+                          "height": 1
+                        },
+                        "colors": [
+                          {
+                            "color": "#335564",
+                            "position": 0
+                          },
+                          {
+                            "color": "#152E3B",
+                            "position": 1
+                          }
+                        ]
+                      },
+                      "width": 15.25,
+                      "height": 15.25,
+                      "stroke": "#FFFFFF3D",
+                      "strokeWidth": 0.09375,
+                      "strokeAlignment": "inner"
+                    },
+                    {
+                      "type": "path",
+                      "id": "JEAaR",
+                      "x": 2.25,
+                      "y": 2.5,
+                      "name": "Внешний контур",
+                      "geometry": "M18 105c-9-34 14-53 44-66 24-11 28-30 59-26 30 4 37 24 45 49 8 25 13 50-8 73-21 23-49 11-74 15-30 6-57-10-66-45z",
+                      "viewBox": [
+                        0,
+                        0,
+                        180,
+                        166
+                      ],
+                      "width": 11.3125,
+                      "height": 11,
+                      "stroke": "#91E2CB",
+                      "strokeWidth": 0.85,
+                      "strokeLinejoin": "round"
+                    },
+                    {
+                      "type": "path",
+                      "id": "Yw0gC",
+                      "x": 4.0625,
+                      "y": 4.1875,
+                      "name": "Внутренний контур",
+                      "geometry": "M18 105c-9-34 14-53 44-66 24-11 28-30 59-26 30 4 37 24 45 49 8 25 13 50-8 73-21 23-49 11-74 15-30 6-57-10-66-45z",
+                      "viewBox": [
+                        0,
+                        0,
+                        180,
+                        166
+                      ],
+                      "width": 7.8125,
+                      "height": 7.75,
+                      "stroke": "#A7EBD9",
+                      "strokeWidth": 0.85,
+                      "strokeLinejoin": "round"
+                    },
+                    {
+                      "type": "path",
+                      "id": "Z4wLm9",
+                      "x": 6,
+                      "y": 5.9375,
+                      "name": "Центр",
+                      "geometry": "M18 105c-9-34 14-53 44-66 24-11 28-30 59-26 30 4 37 24 45 49 8 25 13 50-8 73-21 23-49 11-74 15-30 6-57-10-66-45z",
+                      "viewBox": [
+                        0,
+                        0,
+                        180,
+                        166
+                      ],
+                      "fill": {
+                        "type": "gradient",
+                        "gradientType": "linear",
+                        "enabled": true,
+                        "rotation": 180,
+                        "size": {
+                          "height": 1
+                        },
+                        "colors": [
+                          {
+                            "color": "#B0F6DC",
+                            "position": 0
+                          },
+                          {
+                            "color": "#75D2BC",
+                            "position": 1
+                          }
+                        ]
+                      },
+                      "width": 4.0625,
+                      "height": 4.1875
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "JqqMZ",
+                  "x": 778,
+                  "y": 457,
+                  "name": "Изобары — размер 16",
+                  "fill": "#53637A",
+                  "content": "16",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "frame",
+                  "id": "pa8DM",
+                  "x": 838,
+                  "y": 426,
+                  "name": "Изобары 24 px",
+                  "width": 24,
+                  "height": 24,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 5.4375,
+                      "id": "XOx2p",
+                      "x": 0.5625,
+                      "y": 0.5625,
+                      "name": "Скруглённая плашка",
+                      "fill": {
+                        "type": "gradient",
+                        "gradientType": "linear",
+                        "enabled": true,
+                        "rotation": 180,
+                        "size": {
+                          "height": 1
+                        },
+                        "colors": [
+                          {
+                            "color": "#335564",
+                            "position": 0
+                          },
+                          {
+                            "color": "#152E3B",
+                            "position": 1
+                          }
+                        ]
+                      },
+                      "width": 22.875,
+                      "height": 22.875,
+                      "stroke": "#FFFFFF3D",
+                      "strokeWidth": 0.140625,
+                      "strokeAlignment": "inner"
+                    },
+                    {
+                      "type": "path",
+                      "id": "Bsqw1",
+                      "x": 3.375,
+                      "y": 3.75,
+                      "name": "Внешний контур",
+                      "geometry": "M18 105c-9-34 14-53 44-66 24-11 28-30 59-26 30 4 37 24 45 49 8 25 13 50-8 73-21 23-49 11-74 15-30 6-57-10-66-45z",
+                      "viewBox": [
+                        0,
+                        0,
+                        180,
+                        166
+                      ],
+                      "width": 16.96875,
+                      "height": 16.5,
+                      "stroke": "#91E2CB",
+                      "strokeWidth": 0.9375,
+                      "strokeLinejoin": "round"
+                    },
+                    {
+                      "type": "path",
+                      "id": "U2ZKv9",
+                      "x": 6.09375,
+                      "y": 6.28125,
+                      "name": "Внутренний контур",
+                      "geometry": "M18 105c-9-34 14-53 44-66 24-11 28-30 59-26 30 4 37 24 45 49 8 25 13 50-8 73-21 23-49 11-74 15-30 6-57-10-66-45z",
+                      "viewBox": [
+                        0,
+                        0,
+                        180,
+                        166
+                      ],
+                      "width": 11.71875,
+                      "height": 11.625,
+                      "stroke": "#A7EBD9",
+                      "strokeWidth": 0.9375,
+                      "strokeLinejoin": "round"
+                    },
+                    {
+                      "type": "path",
+                      "id": "B5wl9",
+                      "x": 9,
+                      "y": 8.90625,
+                      "name": "Центр",
+                      "geometry": "M18 105c-9-34 14-53 44-66 24-11 28-30 59-26 30 4 37 24 45 49 8 25 13 50-8 73-21 23-49 11-74 15-30 6-57-10-66-45z",
+                      "viewBox": [
+                        0,
+                        0,
+                        180,
+                        166
+                      ],
+                      "fill": {
+                        "type": "gradient",
+                        "gradientType": "linear",
+                        "enabled": true,
+                        "rotation": 180,
+                        "size": {
+                          "height": 1
+                        },
+                        "colors": [
+                          {
+                            "color": "#B0F6DC",
+                            "position": 0
+                          },
+                          {
+                            "color": "#75D2BC",
+                            "position": 1
+                          }
+                        ]
+                      },
+                      "width": 6.09375,
+                      "height": 6.28125
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "VrwQX",
+                  "x": 842,
+                  "y": 457,
+                  "name": "Изобары — размер 24",
+                  "fill": "#53637A",
+                  "content": "24",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "frame",
+                  "id": "xnem7",
+                  "x": 898,
+                  "y": 418,
+                  "name": "Изобары 32 px",
+                  "width": 32,
+                  "height": 32,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 7.25,
+                      "id": "pCpII",
+                      "x": 0.75,
+                      "y": 0.75,
+                      "name": "Скруглённая плашка",
+                      "fill": {
+                        "type": "gradient",
+                        "gradientType": "linear",
+                        "enabled": true,
+                        "rotation": 180,
+                        "size": {
+                          "height": 1
+                        },
+                        "colors": [
+                          {
+                            "color": "#335564",
+                            "position": 0
+                          },
+                          {
+                            "color": "#152E3B",
+                            "position": 1
+                          }
+                        ]
+                      },
+                      "width": 30.5,
+                      "height": 30.5,
+                      "stroke": "#FFFFFF3D",
+                      "strokeWidth": 0.1875,
+                      "strokeAlignment": "inner"
+                    },
+                    {
+                      "type": "path",
+                      "id": "n8ItDX",
+                      "x": 4.5,
+                      "y": 5,
+                      "name": "Внешний контур",
+                      "geometry": "M18 105c-9-34 14-53 44-66 24-11 28-30 59-26 30 4 37 24 45 49 8 25 13 50-8 73-21 23-49 11-74 15-30 6-57-10-66-45z",
+                      "viewBox": [
+                        0,
+                        0,
+                        180,
+                        166
+                      ],
+                      "width": 22.625,
+                      "height": 22,
+                      "stroke": "#91E2CB",
+                      "strokeWidth": 1.25,
+                      "strokeLinejoin": "round"
+                    },
+                    {
+                      "type": "path",
+                      "id": "oOuJS",
+                      "x": 8.125,
+                      "y": 8.375,
+                      "name": "Внутренний контур",
+                      "geometry": "M18 105c-9-34 14-53 44-66 24-11 28-30 59-26 30 4 37 24 45 49 8 25 13 50-8 73-21 23-49 11-74 15-30 6-57-10-66-45z",
+                      "viewBox": [
+                        0,
+                        0,
+                        180,
+                        166
+                      ],
+                      "width": 15.625,
+                      "height": 15.5,
+                      "stroke": "#A7EBD9",
+                      "strokeWidth": 1.25,
+                      "strokeLinejoin": "round"
+                    },
+                    {
+                      "type": "path",
+                      "id": "ZgDXk",
+                      "x": 12,
+                      "y": 11.875,
+                      "name": "Центр",
+                      "geometry": "M18 105c-9-34 14-53 44-66 24-11 28-30 59-26 30 4 37 24 45 49 8 25 13 50-8 73-21 23-49 11-74 15-30 6-57-10-66-45z",
+                      "viewBox": [
+                        0,
+                        0,
+                        180,
+                        166
+                      ],
+                      "fill": {
+                        "type": "gradient",
+                        "gradientType": "linear",
+                        "enabled": true,
+                        "rotation": 180,
+                        "size": {
+                          "height": 1
+                        },
+                        "colors": [
+                          {
+                            "color": "#B0F6DC",
+                            "position": 0
+                          },
+                          {
+                            "color": "#75D2BC",
+                            "position": 1
+                          }
+                        ]
+                      },
+                      "width": 8.125,
+                      "height": 8.375
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "ygMBK",
+                  "x": 906,
+                  "y": 457,
+                  "name": "Изобары — размер 32",
+                  "fill": "#53637A",
+                  "content": "32",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "frame",
+                  "id": "O8fuo",
+                  "x": 954,
+                  "y": 402,
+                  "name": "Изобары 48 px",
+                  "width": 48,
+                  "height": 48,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 10.875,
+                      "id": "lyVUb",
+                      "x": 1.125,
+                      "y": 1.125,
+                      "name": "Скруглённая плашка",
+                      "fill": {
+                        "type": "gradient",
+                        "gradientType": "linear",
+                        "enabled": true,
+                        "rotation": 180,
+                        "size": {
+                          "height": 1
+                        },
+                        "colors": [
+                          {
+                            "color": "#335564",
+                            "position": 0
+                          },
+                          {
+                            "color": "#152E3B",
+                            "position": 1
+                          }
+                        ]
+                      },
+                      "width": 45.75,
+                      "height": 45.75,
+                      "stroke": "#FFFFFF3D",
+                      "strokeWidth": 0.28125,
+                      "strokeAlignment": "inner"
+                    },
+                    {
+                      "type": "path",
+                      "id": "xy8XP",
+                      "x": 6.75,
+                      "y": 7.5,
+                      "name": "Внешний контур",
+                      "geometry": "M18 105c-9-34 14-53 44-66 24-11 28-30 59-26 30 4 37 24 45 49 8 25 13 50-8 73-21 23-49 11-74 15-30 6-57-10-66-45z",
+                      "viewBox": [
+                        0,
+                        0,
+                        180,
+                        166
+                      ],
+                      "width": 33.9375,
+                      "height": 33,
+                      "stroke": "#91E2CB",
+                      "strokeWidth": 1.875,
+                      "strokeLinejoin": "round"
+                    },
+                    {
+                      "type": "path",
+                      "id": "c6Ksp",
+                      "x": 12.1875,
+                      "y": 12.5625,
+                      "name": "Внутренний контур",
+                      "geometry": "M18 105c-9-34 14-53 44-66 24-11 28-30 59-26 30 4 37 24 45 49 8 25 13 50-8 73-21 23-49 11-74 15-30 6-57-10-66-45z",
+                      "viewBox": [
+                        0,
+                        0,
+                        180,
+                        166
+                      ],
+                      "width": 23.4375,
+                      "height": 23.25,
+                      "stroke": "#A7EBD9",
+                      "strokeWidth": 1.875,
+                      "strokeLinejoin": "round"
+                    },
+                    {
+                      "type": "path",
+                      "id": "F3dvSd",
+                      "x": 18,
+                      "y": 17.8125,
+                      "name": "Центр",
+                      "geometry": "M18 105c-9-34 14-53 44-66 24-11 28-30 59-26 30 4 37 24 45 49 8 25 13 50-8 73-21 23-49 11-74 15-30 6-57-10-66-45z",
+                      "viewBox": [
+                        0,
+                        0,
+                        180,
+                        166
+                      ],
+                      "fill": {
+                        "type": "gradient",
+                        "gradientType": "linear",
+                        "enabled": true,
+                        "rotation": 180,
+                        "size": {
+                          "height": 1
+                        },
+                        "colors": [
+                          {
+                            "color": "#B0F6DC",
+                            "position": 0
+                          },
+                          {
+                            "color": "#75D2BC",
+                            "position": 1
+                          }
+                        ]
+                      },
+                      "width": 12.1875,
+                      "height": 12.5625
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "SyRKy",
+                  "x": 970,
+                  "y": 457,
+                  "name": "Изобары — размер 48",
+                  "fill": "#53637A",
+                  "content": "48",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "500"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "BTPzq",
+              "x": 756,
+              "y": 128,
+              "name": "Горизонт",
+              "width": 256,
+              "height": 256,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 58,
+                  "id": "euXSd",
+                  "x": 6,
+                  "y": 6,
+                  "name": "Скруглённая плашка",
+                  "fill": {
+                    "type": "gradient",
+                    "gradientType": "linear",
+                    "enabled": true,
+                    "rotation": 180,
+                    "size": {
+                      "height": 1
+                    },
+                    "colors": [
+                      {
+                        "color": "#E88661",
+                        "position": 0
+                      },
+                      {
+                        "color": "#BC5252",
+                        "position": 0.5
+                      },
+                      {
+                        "color": "#813B5B",
+                        "position": 1
+                      }
+                    ]
+                  },
+                  "width": 244,
+                  "height": 244,
+                  "stroke": "#FFFFFF3D",
+                  "strokeWidth": 1.5,
+                  "strokeAlignment": "inner"
+                },
+                {
+                  "type": "frame",
+                  "id": "g0vHk",
+                  "x": 70,
+                  "y": 60,
+                  "name": "Солнце на горизонте",
+                  "clip": true,
+                  "width": 116,
+                  "height": 77,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "G3OKl",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Солнечный диск",
+                      "fill": {
+                        "type": "gradient",
+                        "gradientType": "linear",
+                        "enabled": true,
+                        "rotation": 180,
+                        "size": {
+                          "height": 1
+                        },
+                        "colors": [
+                          {
+                            "color": "#FFF5CB",
+                            "position": 0
+                          },
+                          {
+                            "color": "#FFC37B",
+                            "position": 1
+                          }
+                        ]
+                      },
+                      "width": 116,
+                      "height": 116
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 6,
+                  "id": "r9XET",
+                  "x": 43,
+                  "y": 149,
+                  "name": "Линия горизонта",
+                  "fill": "#FFE5AE",
+                  "width": 170,
+                  "height": 11
+                },
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 5,
+                  "id": "zXZ1W",
+                  "x": 92,
+                  "y": 177,
+                  "name": "Отражение",
+                  "fill": "#FFC489",
+                  "width": 72,
+                  "height": 9
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "vh6PL",
+              "x": 762,
+              "y": 398,
+              "name": "Горизонт — подпись",
+              "fill": "#192539",
+              "content": "Горизонт",
+              "fontFamily": "Inter",
+              "fontSize": 23,
+              "fontWeight": "650"
+            },
+            {
+              "type": "text",
+              "id": "P0v5fY",
+              "x": 762,
+              "y": 431,
+              "name": "Горизонт — описание",
+              "fill": "#53637A",
+              "content": "Солнце над горизонтом",
+              "fontFamily": "Inter",
+              "fontSize": 14,
+              "fontWeight": "500"
+            },
+            {
+              "type": "rectangle",
+              "id": "Cheup",
+              "x": 762,
+              "y": 459,
+              "name": "Горизонт — разделитель",
+              "fill": "#D8E0EB",
+              "width": 244,
+              "height": 1
+            },
+            {
+              "type": "frame",
+              "id": "tbbOd",
+              "x": 778,
+              "y": 504,
+              "name": "Горизонт 16 px",
+              "width": 16,
+              "height": 16,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 3.625,
+                  "id": "TJuFQ",
+                  "x": 0.375,
+                  "y": 0.375,
+                  "name": "Скруглённая плашка",
+                  "fill": {
+                    "type": "gradient",
+                    "gradientType": "linear",
+                    "enabled": true,
+                    "rotation": 180,
+                    "size": {
+                      "height": 1
+                    },
+                    "colors": [
+                      {
+                        "color": "#E88661",
+                        "position": 0
+                      },
+                      {
+                        "color": "#BC5252",
+                        "position": 0.5
+                      },
+                      {
+                        "color": "#813B5B",
+                        "position": 1
+                      }
+                    ]
+                  },
+                  "width": 15.25,
+                  "height": 15.25,
+                  "stroke": "#FFFFFF3D",
+                  "strokeWidth": 0.09375,
+                  "strokeAlignment": "inner"
+                },
+                {
+                  "type": "frame",
+                  "id": "MXu4N",
+                  "x": 4.375,
+                  "y": 3.75,
+                  "name": "Солнце на горизонте",
+                  "clip": true,
+                  "width": 7.25,
+                  "height": 4.8125,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "M3ttnz",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Солнечный диск",
+                      "fill": {
+                        "type": "gradient",
+                        "gradientType": "linear",
+                        "enabled": true,
+                        "rotation": 180,
+                        "size": {
+                          "height": 1
+                        },
+                        "colors": [
+                          {
+                            "color": "#FFF5CB",
+                            "position": 0
+                          },
+                          {
+                            "color": "#FFC37B",
+                            "position": 1
+                          }
+                        ]
+                      },
+                      "width": 7.25,
+                      "height": 7.25
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 0.375,
+                  "id": "ekt7f",
+                  "x": 2.6875,
+                  "y": 9.3125,
+                  "name": "Линия горизонта",
+                  "fill": "#FFE5AE",
+                  "width": 10.625,
+                  "height": 0.9
+                },
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 0.3125,
+                  "id": "y619O",
+                  "x": 5.75,
+                  "y": 11.0625,
+                  "name": "Отражение",
+                  "fill": "#FFC489",
+                  "width": 4.5,
+                  "height": 0.7
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "TsqlJ",
+              "x": 778,
+              "y": 527,
+              "name": "Горизонт — размер 16",
+              "fill": "#53637A",
+              "content": "16",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500"
+            },
+            {
+              "type": "frame",
+              "id": "nde2k",
+              "x": 838,
+              "y": 496,
+              "name": "Горизонт 24 px",
+              "width": 24,
+              "height": 24,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 5.4375,
+                  "id": "nQOVy",
+                  "x": 0.5625,
+                  "y": 0.5625,
+                  "name": "Скруглённая плашка",
+                  "fill": {
+                    "type": "gradient",
+                    "gradientType": "linear",
+                    "enabled": true,
+                    "rotation": 180,
+                    "size": {
+                      "height": 1
+                    },
+                    "colors": [
+                      {
+                        "color": "#E88661",
+                        "position": 0
+                      },
+                      {
+                        "color": "#BC5252",
+                        "position": 0.5
+                      },
+                      {
+                        "color": "#813B5B",
+                        "position": 1
+                      }
+                    ]
+                  },
+                  "width": 22.875,
+                  "height": 22.875,
+                  "stroke": "#FFFFFF3D",
+                  "strokeWidth": 0.140625,
+                  "strokeAlignment": "inner"
+                },
+                {
+                  "type": "frame",
+                  "id": "ko8rf",
+                  "x": 6.5625,
+                  "y": 5.625,
+                  "name": "Солнце на горизонте",
+                  "clip": true,
+                  "width": 10.875,
+                  "height": 7.21875,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "LL4Qq",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Солнечный диск",
+                      "fill": {
+                        "type": "gradient",
+                        "gradientType": "linear",
+                        "enabled": true,
+                        "rotation": 180,
+                        "size": {
+                          "height": 1
+                        },
+                        "colors": [
+                          {
+                            "color": "#FFF5CB",
+                            "position": 0
+                          },
+                          {
+                            "color": "#FFC37B",
+                            "position": 1
+                          }
+                        ]
+                      },
+                      "width": 10.875,
+                      "height": 10.875
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 0.5625,
+                  "id": "phJXN",
+                  "x": 4.03125,
+                  "y": 13.96875,
+                  "name": "Линия горизонта",
+                  "fill": "#FFE5AE",
+                  "width": 15.9375,
+                  "height": 1.03125
+                },
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 0.46875,
+                  "id": "a1pCke",
+                  "x": 8.625,
+                  "y": 16.59375,
+                  "name": "Отражение",
+                  "fill": "#FFC489",
+                  "width": 6.75,
+                  "height": 0.84375
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "s0oGV1",
+              "x": 842,
+              "y": 527,
+              "name": "Горизонт — размер 24",
+              "fill": "#53637A",
+              "content": "24",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500"
+            },
+            {
+              "type": "frame",
+              "id": "v0BwjJ",
+              "x": 898,
+              "y": 488,
+              "name": "Горизонт 32 px",
+              "width": 32,
+              "height": 32,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 7.25,
+                  "id": "UYYXC",
+                  "x": 0.75,
+                  "y": 0.75,
+                  "name": "Скруглённая плашка",
+                  "fill": {
+                    "type": "gradient",
+                    "gradientType": "linear",
+                    "enabled": true,
+                    "rotation": 180,
+                    "size": {
+                      "height": 1
+                    },
+                    "colors": [
+                      {
+                        "color": "#E88661",
+                        "position": 0
+                      },
+                      {
+                        "color": "#BC5252",
+                        "position": 0.5
+                      },
+                      {
+                        "color": "#813B5B",
+                        "position": 1
+                      }
+                    ]
+                  },
+                  "width": 30.5,
+                  "height": 30.5,
+                  "stroke": "#FFFFFF3D",
+                  "strokeWidth": 0.1875,
+                  "strokeAlignment": "inner"
+                },
+                {
+                  "type": "frame",
+                  "id": "kT8Tq",
+                  "x": 8.75,
+                  "y": 7.5,
+                  "name": "Солнце на горизонте",
+                  "clip": true,
+                  "width": 14.5,
+                  "height": 9.625,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "XqnSa",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Солнечный диск",
+                      "fill": {
+                        "type": "gradient",
+                        "gradientType": "linear",
+                        "enabled": true,
+                        "rotation": 180,
+                        "size": {
+                          "height": 1
+                        },
+                        "colors": [
+                          {
+                            "color": "#FFF5CB",
+                            "position": 0
+                          },
+                          {
+                            "color": "#FFC37B",
+                            "position": 1
+                          }
+                        ]
+                      },
+                      "width": 14.5,
+                      "height": 14.5
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 0.75,
+                  "id": "YAJtx",
+                  "x": 5.375,
+                  "y": 18.625,
+                  "name": "Линия горизонта",
+                  "fill": "#FFE5AE",
+                  "width": 21.25,
+                  "height": 1.375
+                },
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 0.625,
+                  "id": "c8RIV",
+                  "x": 11.5,
+                  "y": 22.125,
+                  "name": "Отражение",
+                  "fill": "#FFC489",
+                  "width": 9,
+                  "height": 1.125
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "hgIwq",
+              "x": 906,
+              "y": 527,
+              "name": "Горизонт — размер 32",
+              "fill": "#53637A",
+              "content": "32",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500"
+            },
+            {
+              "type": "frame",
+              "id": "EApXB",
+              "x": 954,
+              "y": 472,
+              "name": "Горизонт 48 px",
+              "width": 48,
+              "height": 48,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 10.875,
+                  "id": "hCaKt",
+                  "x": 1.125,
+                  "y": 1.125,
+                  "name": "Скруглённая плашка",
+                  "fill": {
+                    "type": "gradient",
+                    "gradientType": "linear",
+                    "enabled": true,
+                    "rotation": 180,
+                    "size": {
+                      "height": 1
+                    },
+                    "colors": [
+                      {
+                        "color": "#E88661",
+                        "position": 0
+                      },
+                      {
+                        "color": "#BC5252",
+                        "position": 0.5
+                      },
+                      {
+                        "color": "#813B5B",
+                        "position": 1
+                      }
+                    ]
+                  },
+                  "width": 45.75,
+                  "height": 45.75,
+                  "stroke": "#FFFFFF3D",
+                  "strokeWidth": 0.28125,
+                  "strokeAlignment": "inner"
+                },
+                {
+                  "type": "frame",
+                  "id": "RQLbX",
+                  "x": 13.125,
+                  "y": 11.25,
+                  "name": "Солнце на горизонте",
+                  "clip": true,
+                  "width": 21.75,
+                  "height": 14.4375,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "jFaFp",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Солнечный диск",
+                      "fill": {
+                        "type": "gradient",
+                        "gradientType": "linear",
+                        "enabled": true,
+                        "rotation": 180,
+                        "size": {
+                          "height": 1
+                        },
+                        "colors": [
+                          {
+                            "color": "#FFF5CB",
+                            "position": 0
+                          },
+                          {
+                            "color": "#FFC37B",
+                            "position": 1
+                          }
+                        ]
+                      },
+                      "width": 21.75,
+                      "height": 21.75
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 1.125,
+                  "id": "jtvRz",
+                  "x": 8.0625,
+                  "y": 27.9375,
+                  "name": "Линия горизонта",
+                  "fill": "#FFE5AE",
+                  "width": 31.875,
+                  "height": 2.0625
+                },
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 0.9375,
+                  "id": "nuTvp",
+                  "x": 17.25,
+                  "y": 33.1875,
+                  "name": "Отражение",
+                  "fill": "#FFC489",
+                  "width": 13.5,
+                  "height": 1.6875
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "koxMS",
+              "x": 970,
+              "y": 527,
+              "name": "Горизонт — размер 48",
+              "fill": "#53637A",
+              "content": "48",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "fileToken": "87b76531-c5e1-457c-9bd5-caff96d11529"
+}

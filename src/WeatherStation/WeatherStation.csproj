@@ -8,7 +8,13 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
     <StartupObject>WeatherStation.Program</StartupObject>
+    <ApplicationIcon>Shared\Assets\WeatherStation.ico</ApplicationIcon>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="$(ApplicationIcon)" />
+    <None Update="Shared\Assets\WeatherStation.icon-license.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
