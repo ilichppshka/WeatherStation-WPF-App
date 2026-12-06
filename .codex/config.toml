@@ -1,0 +1,3 @@
+[mcp_servers.pencil]
+command = 'C:\Users\ilya\AppData\Local\Programs\Pen\resources\app.asar.unpacked\out\mcp-server-windows-x64.exe'
+args = ["--app", "desktop", "--agent", "codexCLI"]

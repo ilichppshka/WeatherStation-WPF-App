@@ -9,10 +9,15 @@
                  xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
                  xml:lang="ru-RU"
                  Title="WeatherStation"
+                 Icon="/WeatherStation;component/Shared/Assets/WeatherStation.ico"
                  Width="850" Height="510" MinWidth="620" MinHeight="380"
                  ExtendsContentIntoTitleBar="True">
     <DockPanel Background="{DynamicResource WeatherStationWindowBrush}">
-        <ui:TitleBar DockPanel.Dock="Top" Title="WeatherStation" />
+        <ui:TitleBar DockPanel.Dock="Top" Title="WeatherStation">
+            <ui:TitleBar.Icon>
+                <ui:ImageIcon Source="{Binding Icon, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" />
+            </ui:TitleBar.Icon>
+        </ui:TitleBar>
         <ui:NavigationView x:Name="Navigation"
                            Loaded="OnNavigationLoaded"
                            IsBackButtonVisible="Collapsed"
