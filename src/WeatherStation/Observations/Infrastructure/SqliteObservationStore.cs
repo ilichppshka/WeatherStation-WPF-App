@@ -128,7 +128,11 @@ internal sealed class SqliteObservationStore(DatabaseFactory databases, TimeProv
         {
             await using var transaction = await database.Database.BeginTransactionAsync(cancellationToken);
             var row = isNew
-                ? database.Observations.Add(new ObservationRow { Id = observation.Id }).Entity
+                ? database.Observations.Add(new ObservationRow
+                {
+                    Id = observation.Id,
+                    AddedAtUtcTicks = observation.Source == ObservationSource.Manual ? clock.GetUtcNow().UtcTicks : null,
+                }).Entity
                 : await database.Observations.Include(item => item.TagLinks)
                     .SingleOrDefaultAsync(item => item.Id == observation.Id, cancellationToken)
                     ?? throw new ObservationException("Наблюдение больше не существует.");
@@ -226,6 +230,10 @@ internal sealed class SqliteObservationStore(DatabaseFactory databases, TimeProv
         var observedAt = new DateTimeOffset(row.ObservedAtUtcTicks, TimeSpan.Zero).ToOffset(TimeSpan.FromMinutes(row.OffsetMinutes));
         var draft = new ObservationDraft(row.CityId, observedAt, new(row.Temperature, row.Humidity, row.WindSpeed), row.Note,
             [.. row.TagLinks.Select(link => link.Tag.Name).Order()]);
-        return new JournalEntry(new Observation(row.Id, (ObservationSource)row.Source, draft), row.City.Name, row.City.Region);
+        var observation = new Observation(row.Id, (ObservationSource)row.Source, draft)
+        {
+            AddedAt = row.AddedAtUtcTicks is { } ticks ? new DateTimeOffset(ticks, TimeSpan.Zero) : null,
+        };
+        return new JournalEntry(observation, row.City.Name, row.City.Region);
     }
 }

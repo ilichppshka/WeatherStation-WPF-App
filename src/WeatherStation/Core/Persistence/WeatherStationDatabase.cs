@@ -77,6 +77,7 @@ internal sealed class ObservationRow
     public int CityId { get; set; }
     public CityRow City { get; set; } = null!;
     public long ObservedAtUtcTicks { get; set; }
+    public long? AddedAtUtcTicks { get; set; }
     public int OffsetMinutes { get; set; }
     public int Source { get; set; }
     public double? Temperature { get; set; }

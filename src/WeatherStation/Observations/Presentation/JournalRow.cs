@@ -14,6 +14,8 @@ internal sealed class JournalRow(JournalEntry entry)
     public long ObservedAtUtcTicks => Observation.Data.ObservedAt.UtcTicks;
     public string LocalTime => Observation.Data.ObservedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm", Culture);
     public string OriginalTime => Observation.Data.ObservedAt.ToString("dd.MM.yyyy HH:mm:ss 'UTC'zzz", Culture);
+    public bool IsManual => Observation.Source == ObservationSource.Manual;
+    public string AddedAt => Observation.AddedAt?.ToLocalTime().ToString("dd.MM.yyyy HH:mm:ss 'UTC'zzz", Culture) ?? "Неизвестно";
     public string Source => Observation.Source == ObservationSource.OpenMeteo ? "Open-Meteo" : "Ручной замер";
     public string Temperature => FormatValue(Observation.Data.Measurements.Temperature, "°C");
     public string Humidity => FormatValue(Observation.Data.Measurements.Humidity, "%");

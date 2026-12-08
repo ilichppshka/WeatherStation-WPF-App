@@ -20,11 +20,13 @@ public sealed class SqliteObservationStoreTests : IDisposable
     {
         var token = TestContext.Current.CancellationToken;
         var date = new DateTimeOffset(2026, 12, 1, 21, 12, 30, TimeSpan.FromHours(10));
+        var addedAt = date.AddDays(1).ToUniversalTime();
+        var clock = new FakeTimeProvider(addedAt);
         Guid manualId;
         Guid weatherId;
         using (var factory = CreateFactory())
         {
-            var store = new SqliteObservationStore(factory, TimeProvider.System);
+            var store = new SqliteObservationStore(factory, clock);
             var journal = new ObservationJournal(store);
             await journal.AddManualAsync(new(1, date, new(-5, null, null), "Вечер", []), token);
             await journal.SaveWeatherAsync(5, date.AddMinutes(10), new(1, null, 2), token);
@@ -39,13 +41,16 @@ public sealed class SqliteObservationStoreTests : IDisposable
         Assert.Equal("Владивосток", weather.CityName);
         Assert.True(date.AddMinutes(10).EqualsExact(weather.Observation.Data.ObservedAt));
         Assert.Equal(new WeatherMeasurements(1, null, 2), weather.Observation.Data.Measurements);
+        Assert.Null(weather.Observation.AddedAt);
         var manual = Assert.IsType<JournalEntry>(await reopenedStore.FindAsync(manualId, token));
+        Assert.Equal(addedAt, manual.Observation.AddedAt);
         await new ObservationJournal(reopenedStore).EditAsync(manualId,
             manual.Observation.Data with { Measurements = new(0, 60, null) }, token);
         var updated = Assert.IsType<JournalEntry>(await reopenedStore.FindAsync(manualId, token));
         Assert.Equal(new WeatherMeasurements(0, 60, null), updated.Observation.Data.Measurements);
         Assert.True(date.EqualsExact(updated.Observation.Data.ObservedAt));
         Assert.Equal(ObservationSource.Manual, updated.Observation.Source);
+        Assert.Equal(addedAt, updated.Observation.AddedAt);
 
         await reopenedStore.DeleteAsync(manualId, token);
         Assert.Null(await reopenedStore.FindAsync(manualId, token));
