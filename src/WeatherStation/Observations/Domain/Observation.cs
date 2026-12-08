@@ -26,4 +26,7 @@ internal sealed record ObservationDraft(
     string Note,
     IReadOnlyList<string> Tags);
 
-internal sealed record Observation(Guid Id, ObservationSource Source, ObservationDraft Data);
+internal sealed record Observation(Guid Id, ObservationSource Source, ObservationDraft Data)
+{
+    public DateTimeOffset? AddedAt { get; init; }
+}

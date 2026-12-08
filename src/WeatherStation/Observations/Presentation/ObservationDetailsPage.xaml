@@ -4,6 +4,9 @@
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
       Title="Подробности наблюдения" Background="{DynamicResource WeatherStationWindowBrush}" Loaded="OnLoaded">
+    <Page.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibility" />
+    </Page.Resources>
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="24,20">
             <ui:Button x:Name="BackButton" Content="К журналу" Click="OnBack" />
@@ -13,6 +16,8 @@
                 <StackPanel DataContext="{Binding Details}" TextElement.Foreground="{DynamicResource WeatherStationTextBrush}">
                     <TextBlock Text="{Binding City}" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap" />
                     <TextBlock Text="{Binding OriginalTime}" Margin="0,6,0,0" />
+                    <TextBlock Text="{Binding AddedAt, StringFormat='Добавлено в журнал — {0}'}" TextWrapping="Wrap"
+                               Visibility="{Binding IsManual, Converter={StaticResource BooleanToVisibility}}" />
                     <TextBlock Text="{Binding Source, StringFormat='Источник — {0}'}" />
                     <TextBlock Text="{Binding Temperature, StringFormat='Температура — {0}'}" Margin="0,12,0,0" />
                     <TextBlock Text="{Binding Humidity, StringFormat='Влажность — {0}'}" />

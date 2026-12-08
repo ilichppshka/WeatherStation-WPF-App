@@ -275,7 +275,9 @@ public partial class MainWindowTests
         Assert.Single(Descendants(page).OfType<Button>(), button => Equals(button.Content, "Удалить"))
             .RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
         await dismiss;
-        Assert.NotNull(await store.FindAsync(id, token));
+        var saved = Assert.IsType<JournalEntry>(await store.FindAsync(id, token));
+        var addedAt = Assert.IsType<DateTimeOffset>(saved.Observation.AddedAt);
+        var addedAtText = $"Добавлено в журнал — {addedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm:ss 'UTC'zzz", JournalRow.Culture)}";
 
         foreach (var source in new[] { "Ручной замер", "Open-Meteo" })
         {
@@ -285,9 +287,18 @@ public partial class MainWindowTests
             Assert.Single(Descendants(page).OfType<Button>(), button => Equals(button.Content, "Подробнее"))
                 .RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
             var details = await GetPageAsync<ObservationDetailsPage>(window);
-            var text = Descendants(details).OfType<TextBlock>().Select(block => block.Text).ToArray();
+            var text = Descendants(details).OfType<TextBlock>().Where(block => block.IsVisible).Select(block => block.Text).ToArray();
             Assert.Contains($"Источник — {source}", text);
-            Assert.Contains(text, line => line.EndsWith("UTC+10:00", StringComparison.Ordinal));
+            Assert.Contains(observedAt.ToString("dd.MM.yyyy HH:mm:ss 'UTC'zzz", JournalRow.Culture), text);
+            if (source == "Ручной замер")
+            {
+                Assert.Contains(addedAtText, text);
+            }
+            else
+            {
+                Assert.DoesNotContain(text, line => line.StartsWith("Добавлено в журнал", StringComparison.Ordinal));
+            }
+
             Assert.Contains(text, line => line.Contains("Нет данных", StringComparison.Ordinal));
             Assert.Single(Descendants(details).OfType<Button>(), button => Equals(button.Content, "К журналу"))
                 .RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));

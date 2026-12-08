@@ -28,13 +28,14 @@ public sealed class SqliteSensorTests : IDisposable
         await using (var oldDatabase = new WeatherStationDatabase(DatabaseFactory.CreateOptions(path)))
         {
             await oldDatabase.Database.MigrateAsync("20261201000000_AddObservations", token);
-            oldDatabase.Observations.Add(new ObservationRow
+            await oldDatabase.Database.ExecuteSqlInterpolatedAsync($"""
+                INSERT INTO Observations (Id, CityId, ObservedAtUtcTicks, OffsetMinutes, Source, Temperature, Note, NoteKey)
+                VALUES ({observationId}, 3, 0, 0, {(int)ObservationSource.Manual}, -2, '', '')
+                """, token);
+            oldDatabase.Set<ObservationTagRow>().Add(new ObservationTagRow
             {
-                Id = observationId,
-                CityId = 3,
-                Source = (int)ObservationSource.Manual,
-                Temperature = -2,
-                TagLinks = [new ObservationTagRow { Tag = new TagRow { Name = "Мороз", NameKey = "МОРОЗ" } }],
+                ObservationId = observationId,
+                Tag = new TagRow { Name = "Мороз", NameKey = "МОРОЗ" },
             });
             await oldDatabase.SaveChangesAsync(token);
         }
@@ -45,6 +46,7 @@ public sealed class SqliteSensorTests : IDisposable
         var observation = await database.Observations.Include(row => row.TagLinks).ThenInclude(link => link.Tag).SingleAsync(token);
         Assert.Equal(observationId, observation.Id);
         Assert.Equal(-2, observation.Temperature);
+        Assert.Null(observation.AddedAtUtcTicks);
         Assert.Equal("Мороз", Assert.Single(observation.TagLinks).Tag.Name);
         Assert.Empty(await database.Alerts.ToListAsync(token));
 

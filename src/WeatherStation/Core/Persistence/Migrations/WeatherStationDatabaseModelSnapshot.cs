@@ -32,6 +32,7 @@ internal sealed class WeatherStationDatabaseModelSnapshot : ModelSnapshot
         modelBuilder.Entity(observation, entity =>
         {
             entity.Property<Guid>("Id").ValueGeneratedOnAdd().HasColumnType("TEXT");
+            entity.Property<long?>("AddedAtUtcTicks").HasColumnType("INTEGER");
             entity.Property<int>("CityId").HasColumnType("INTEGER");
             entity.Property<double?>("Humidity").HasColumnType("REAL");
             entity.Property<string>("Note").IsRequired().HasColumnType("TEXT");
